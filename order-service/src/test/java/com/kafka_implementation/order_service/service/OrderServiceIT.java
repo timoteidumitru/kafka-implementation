@@ -20,7 +20,6 @@ import com.kafka_implementation.shared_events.order.OrderCompletedEvent;
 import com.kafka_implementation.shared_events.order.OrderCreatedEvent;
 import com.kafka_implementation.shared_events.order.OrderFailedEvent;
 import com.kafka_implementation.shared_events.payment.PaymentFailedEvent;
-import com.kafka_implementation.order_service.service.ProcessingOutcomeRecorder;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.jackson.JacksonAutoConfiguration;
