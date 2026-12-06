@@ -558,7 +558,14 @@ Expected focus:
 
 ## Transactional Outbox
 
-For at least one critical path:
+Order already commits business state and outbox records atomically in
+MySQL. Claim, relay, acknowledgement and lease recovery components exist.
+Automatic dispatch through production wiring remains open under
+[AI-001-01 / CSA-21](audit/order-service.md#ai-001-01--csa-21--automatic-outbox-dispatch)
+and is tracked by the existing `createOrder_shouldPublishOrderCreatedEvent`
+acceptance item below.
+
+Target flow for a critical path:
 
 ``` text
 Business Transaction
@@ -683,7 +690,15 @@ Infrastructure:
 
 Important tests:
 
--   [ ] `createOrder_shouldPublishOrderCreatedEvent`
+-   [ ] `createOrder_shouldPublishOrderCreatedEvent` (AI-001-01 / CSA-21)
+    - Exercise HTTP Order creation with real MySQL and Kafka. Verify automatic
+      publication through production wiring with the original event ID and
+      order ID as the partition key.
+    - Verify claim commit before send, acknowledgement-driven publication
+      state, and bounded batches and in-flight sends.
+    - Exercise failed sends, restart, lease expiry, competing workers, stale
+      callbacks and duplicate publication after an ambiguous acknowledgement.
+      Verify duplicate publications preserve the original event identity.
 -   [ ] Payment processing happy path
 -   [ ] Inventory reservation happy path
 -   [ ] Duplicate event does not duplicate side effects

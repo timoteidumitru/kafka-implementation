@@ -160,7 +160,15 @@ configuration/constants.
 Topic ownership should be standardized across all services rather than
 solved differently inside Notification.
 
-**Priority:** Critical
+**Historical priority:** Critical.
+
+**AI-001-05 / N-01 · Medium · OPEN (6 December 2026).** The listener still
+subscribes to the three legacy topics above, while the saga uses the
+versioned Order, Payment and Inventory topics. This mismatch is confirmed
+in source. Deployments may miss saga notifications, depending on their
+actual topic provisioning and traffic. Verify the intended subscriptions
+and mixed event-type deserialization and handling with a real broker and
+production consumer configuration. The Medium severity applies to the specific subscription mismatch identified in December. N-01 retains its historical Critical priority and remains open.
 
 ------------------------------------------------------------------------
 
