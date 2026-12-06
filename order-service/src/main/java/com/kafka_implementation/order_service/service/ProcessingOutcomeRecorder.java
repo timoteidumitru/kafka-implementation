@@ -1,7 +1,6 @@
 package com.kafka_implementation.order_service.service;
 
 import com.kafka_implementation.order_service.reconciliation.ProcessingOutcome;
-
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Propagation;
