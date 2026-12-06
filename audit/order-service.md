@@ -19,13 +19,13 @@
 - **Not established:** end-to-end exactly-once Kafka delivery; a single integration test combining *real database processor* with *real Kafka broker* for a conflict (these layers were tested separately); operator reconciliation/replay safety; complete production profile configuration audit; authoritative price validation; resolution of all Phase 0 issues.
 - **Audit hygiene:** retain historical findings with their original IDs, but work only from the **OPEN/PARTIAL** actions below. When closing an item, add code references, test names, regression command, date and suggested commit.
 
-### Current architecture (Phase 1 understanding)
+### Current architecture (6 December 2026 source baseline)
 
 ```text
 POST /api/orders via API Gateway
     -> OrderController / transactional Order creation
     -> orders + outbox_event in same MySQL transaction
-    -> OutboxRelay / Kafka publisher -> order.events.v1
+    -> automatic dispatch to order.events.v1 remains open (AI-001-01 / CSA-21)
 
 payment.events.v1 / inventory.events.v1
     -> OrderEventListener (Kafka adapter)
@@ -34,8 +34,7 @@ payment.events.v1 / inventory.events.v1
          -> OrderService.complete/cancel(orderId)
          -> domain transition indicates changed / already terminal / invalid
          -> OutboxWriter.store(lifecycleEvent) ONLY when changed
-    -> transaction commits claim + Order update + outgoing outbox together
-    -> relay publishes pending outbox records (at-least-once publication possible)
+    -> transaction commits claim + processing outcome + any Order update and outbox write
 ```
 
 **Important:** the above reflects reviewed application flow. Kafka topic processing order across different topics is not globally guaranteed. Incompatible committed terminal outcomes now throw `InvalidOrderStateTransitionException`; the listener propagates it and the Kafka handler treats it as non-retryable, publishing to the appropriate `.DLT` when recovery succeeds. **DLT delivery does not reconcile the contradictory business outcome.**
@@ -83,18 +82,18 @@ payment.events.v1 / inventory.events.v1
 
 | Work item | Implementation / decision | Verification | Status |
 |---|---|---|---|
-| Consumer atomicity | `OrderEventProcessor` is the transaction boundary; `IdempotencyGuard.tryClaim` joins existing transaction (`MANDATORY`). Claim, Order mutation, and outbox write commit/rollback together. | `OrderServiceIT.shouldAllowEventToBeClaimedAgainAfterRollback`, duplicate/redelivery tests, outbox-failure rollback tests. | ✅ Verified for tested paths |
+| Consumer atomicity | `OrderEventProcessor` is the transaction boundary; `IdempotencyGuard.tryClaim` joins existing transaction (`MANDATORY`). Claim, Order mutation and outbox write commit or roll back together. Current source also records the processing outcome in that transaction. | `OrderServiceIT.shouldAllowEventToBeClaimedAgainAfterRollback`, duplicate/redelivery tests, outbox-failure rollback tests. | ✅ Verified for tested paths |
 | Atomic event-ID dedup | MySQL uniqueness with `INSERT IGNORE`; distinguishes duplicate-key warning `1062` from unexpected SQL warnings; does **not** use unsafe `existsById` before insert. | `IdempotencyGuardTest` four warning-classification tests; `OrderServiceIT.shouldAllowOnlyOneConcurrentAtomicClaim`, `shouldAtomicallyClaimIncomingEventOnlyOnce`, `shouldEnforceUniqueProcessedEventIdAcrossTransactions`. | ✅ Verified |
-| Transactional outbox for creation | Order + outgoing created event saved in one local DB transaction; relay publishes independently. | `shouldRollbackOrderCreationWhenOutboxWritingFails` and existing outbox tests. | ✅ Verified for DB atomicity |
+| Transactional outbox for creation | Order + outgoing created event saved in one local DB transaction. Automatic relay invocation remains open. | `shouldRollbackOrderCreationWhenOutboxWritingFails` and existing outbox tests. | ✅ Verified for DB atomicity |
 | Transactional outbox for terminal outcomes | Order status mutation + `OrderCompletedEvent` / `OrderFailedEvent` outbox storage in one local transaction. | `shouldRollbackOrderAndOutboxWhenOutboxWritingFails`; relevant duplicate and relay tests. | ✅ Verified for tested paths |
-| Outbox relay/recovery/fencing | Dedicated `OutboxWriter`, `OutboxClaimService`, `OutboxKafkaPublisher`, `OutboxPublicationStateService`, `OutboxRecoveryService`, `OutboxRecoveryScheduler`, `OutboxRelay`; tests for claim/lease/recovery behavior. | `OutboxRelayTest`, `OutboxRecoveryScheduler*Test`, `OutboxKafkaPublisherTest`, service IT outbox lease/fencing cases. | ✅ Existing tested capability; operational review remains |
+| Outbox relay/recovery/fencing | Dedicated `OutboxWriter`, `OutboxClaimService`, `OutboxKafkaPublisher`, `OutboxPublicationStateService`, `OutboxRecoveryService`, `OutboxRecoveryScheduler`, `OutboxRelay`; tests for claim/lease/recovery behavior. The scheduler recovers expired claims. Automatic dispatch remains open. | `OutboxRelayTest`, `OutboxRecoveryScheduler*Test`, `OutboxKafkaPublisherTest`, service IT outbox lease/fencing cases. | ✅ Existing tested capability; operational review remains |
 | Domain invariants | `markCompleted()` / `markCancelled()` allow only transition from `CREATED`; same-target terminal returns no change; incompatible terminal state throws. | `OrderTest`, `OrderServiceIT` domain tests. | ✅ Verified |
 | Optimistic locking | `Order` has `@Version Long version`, detecting stale concurrent writes. | `shouldAllowOnlyOneConcurrentTerminalTransitionToCommit` (2 threads, distinct transactions, latch-coordinated reads/flush; MySQL GREEN). | ✅ Verified at entity/JPA layer |
 | **CSA-04A.8 — processor-level concurrent rollback** | Two distinct incoming event IDs race (`InventoryReservedEvent` vs `PaymentFailedEvent`) against one `CREATED` Order; `@SpyBean OutboxWriter` + two latches align the competing transactions at terminal outbox write without adding production hooks. Exactly one transaction commits; loser rolls back claim, Order mutation and outbox insert. | `OrderServiceIT.shouldRollbackLosingClaimAndOutboxOnConcurrentTerminalTransitions` — focused MySQL Testcontainers integration test GREEN (30 Oct 2026), followed by full suite GREEN. | ✅ **VERIFIED** for tested concurrent workflow |
 | **Business-effect idempotency** | Domain transition returns `boolean transitioned`; `OrderService.complete/cancel` propagate it; `OrderEventProcessor` stores lifecycle outbox event only if `transitioned=true`; incoming distinct event ID still claimed when same outcome already committed. | Characterization GREEN (two completion events), desired RED (expected one, got two), fixed GREEN `shouldCreateOnlyOneCompletionEventForDistinctIncomingEventIds`; `shouldCreateOnlyOneFailureEventForDistinctPaymentFailureEventIds`; `shouldNotCreateAnotherFailureEventWhenPaymentFailsAfterInventoryFailure`. | ✅ Verified sequential cases (29 Oct) |
 | Kafka DLT/offset resilience | Spring Kafka `DefaultErrorHandler`/recoverer tested for failure and retry behavior, including DLT publication failure and offset safety. | `KafkaDltRecoveryTest`, `OrderKafkaDltIT`, `OrderKafkaDltOffsetSafetyIT`, `OrderKafkaListenerIT`. | ✅ Test evidence; review retry-annotation policy |
 | **CSA-04A.9 — permanent domain conflicts** | `Order.markCompleted/markCancelled` throw `InvalidOrderStateTransitionException extends IllegalStateException` for incompatible terminal transitions. `KafkaConsumerConfig` classifies it non-retryable while retaining `FixedBackOff(1000L, 3L)` for ordinary retryable exceptions. Real listener routes simulated `PaymentFailedEvent` conflict to `payment.events.v1.DLT` on first processing attempt. | `OrderTest.shouldThrowSpecificExceptionWhenCancellingCompletedOrder`; `OrderServiceIT.shouldRejectPaymentFailureAfterOrderCompletedWithoutSideEffects`; `KafkaDltRecoveryTest.shouldSendInvalidOrderStateTransitionToDltWithoutRetries`; `OrderKafkaDltIT.shouldSendTerminalStateConflictToPaymentDltWithoutRetries`; complete 127-test regression (31 Oct). | ✅ **VERIFIED** for tested technical recovery paths; operational reconciliation OPEN |
-| Schema migrations | Flyway migration scripts `V1__create_order_service_schema.sql` and `V2__processed_event_timestamp_not_null.sql`; MySQL Testcontainers migration tests. | `FlywayChecksumIT`, `FlywayPartialMigrationIT`, full suite. | ✅ Verified migration test coverage |
+| Schema migrations | Flyway scripts `V1__create_order_service_schema.sql`, `V2__processed_event_timestamp_not_null.sql` and `V3__add_processed_event_outcome.sql`. V3 adds nullable `processed_event.outcome`. Historical rows retain `NULL` where their outcomes are unknown. | `FlywayChecksumIT`, `FlywayPartialMigrationIT` and the historical full suite remain evidence for their original baseline. | V3 confirmed in current source. |
 
 ### Business-effect idempotency: exact tested contract
 
@@ -162,7 +161,17 @@ The `ERROR` stack traces in `KafkaDltRecoveryTest` for `Simulated DLT broker fai
 
 **Boundary:** `OrderKafkaDltIT` uses `@MockBean OrderEventProcessor`; it does not independently verify real DB rollback. The DB-backed test verifies that separately. Neither test defines DLT replay/compensation policy or guarantees a human/operator notices the record.
 
+### AI-001-01 / CSA-21 — Automatic outbox dispatch
+
+**Critical · OPEN.** AI-002 confirmed the production wiring gap in source. Inspection on 6 December 2026 checked that finding against baseline `bca7938bd57c488d16ad5b49e9978aeae0cee87f`. `OutboxClaimService` claims bounded batches, `OutboxRelay` publishes an already-claimed record, and `OutboxPublicationStateService` fences acknowledgement and failure updates by claim token. `OutboxRecoveryScheduler` invokes lease recovery. Production source has no caller that claims pending records and hands them to the relay for automatic publication. Runtime reproduction remains outstanding. Inspection found no existing test that proves HTTP order creation followed by automatic Kafka publication through production wiring. Existing component tests cover relay callbacks, leases, recovery and fencing alongside the atomic persistence tests.
+
+`OrderServiceIT.shouldPersistPublishedStatusAfterKafkaAcknowledgement` directly calls `stateService.markPublished` with a claim token and reloads the row. It verifies database persistence of the publication-state transition. Its name can be read as covering a real Kafka acknowledgement, which the test does not exercise.
+
+Acceptance belongs to [the existing roadmap item](../SYSTEM_IMPROVE_ROADMAP.md) `createOrder_shouldPublishOrderCreatedEvent`. Through normal HTTP order creation with real MySQL and Kafka, verify automatic publication through production wiring, the original event ID and order ID partition key, claim commit before Kafka send, and acknowledgement-driven state updates. Verify bounded batches and in-flight sends, failed sends, restart, lease expiry, competing workers and stale callbacks. Exercise ambiguous acknowledgement outcomes that can lead to duplicate publication and verify both copies preserve event identity.
+
 ### P0 — CSA-04A.10: DLT reconciliation and safe replay (**NEXT**)
+
+**AI-001-06 / CSA-04A.10 · High · OPEN.** Source inspection on 6 December 2026 at baseline `bca7938bd57c488d16ad5b49e9978aeae0cee87f` confirmed that the current processor records outcomes through `ProcessingOutcomeRecorder` in the same transaction as processing. `ReplayEvidenceCollector` reads marker presence and current Order status, and `ReplayPolicy` returns `REQUIRES_INVESTIGATION`. That decision is an intentional conservative safety boundary and must be preserved. Marker presence, correlation ID and terminal state alone cannot establish which event caused the business outcome. Sufficient causal linkage, operational replay authorisation and compensation are still open. See CSA-05 and CSA-23 in the [cross-service audit](cross-service-architecture%26deployment-integration.md) for payment reversal and broader saga compensation.
 
 **Scenario:** a conflict record is safely preserved in `.DLT`, but replaying it against an unchanged terminal Order will reproduce the same contradiction. Decide whether it represents an obsolete event, incorrect upstream status, duplicate business action, or a real payment/inventory inconsistency.
 
@@ -237,8 +246,10 @@ order-service/src/main/java/com/kafka_implementation/order_service/
   outbox/service/OutboxPublicationStateService.java
   outbox/service/OutboxRecoveryService.java
   outbox/service/OutboxRecoveryScheduler.java
-  resources/db/migration/V1__create_order_service_schema.sql
-  resources/db/migration/V2__processed_event_timestamp_not_null.sql
+order-service/src/main/resources/db/migration/
+  V1__create_order_service_schema.sql
+  V2__processed_event_timestamp_not_null.sql
+  V3__add_processed_event_outcome.sql
 
 order-service/src/test/java/com/kafka_implementation/order_service/
   service/OrderServiceIT.java                    # MySQL/Testcontainers regressions
