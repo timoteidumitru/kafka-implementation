@@ -1,0 +1,180 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  maven-verify:
+    name: Maven verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Java 21
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+          cache-dependency-path: |
+            **/pom.xml
+            .mvn/wrapper/maven-wrapper.properties
+
+      - name: Check tool versions and Docker availability
+        run: |
+          set -euo pipefail
+
+          mkdir -p ci-diagnostics
+          (
+            java -version &&
+            bash ./mvnw -B -ntp --version &&
+            timeout --kill-after=5s 30s docker version
+          ) 2>&1 | tee ci-diagnostics/tool-versions.log
+
+      - name: Verify Maven reactor
+        id: maven
+        run: |
+          set -euo pipefail
+
+          mkdir -p ci-diagnostics
+
+          bash ./mvnw -B -ntp clean verify \
+              2>&1 | tee ci-diagnostics/maven-verify.log
+
+      - name: Validate and summarise test reports
+        if: ${{ !cancelled() }}
+        env:
+          MAVEN_OUTCOME: ${{ steps.maven.outcome }}
+        run: |
+          set -euo pipefail
+
+          python3 - <<'PY'
+          import os
+          import xml.etree.ElementTree as ET
+          from collections import Counter
+          from pathlib import Path
+
+          def read_suite(report):
+              suite = ET.parse(report).getroot()
+              if suite.tag != "testsuite":
+                  raise ValueError("expected a testsuite root")
+
+              fields = ("tests", "failures", "errors", "skipped")
+              counts = Counter({field: int(suite.attrib[field]) for field in fields})
+              if any(count < 0 for count in counts.values()):
+                  raise ValueError("negative suite counter")
+              if sum(counts[field] for field in fields[1:]) > counts["tests"]:
+                  raise ValueError("failure, error and skipped counts exceed total tests")
+
+              observed = Counter()
+              for case in suite.findall("testcase"):
+                  observed["tests"] += 1
+                  outcomes = [
+                      child.tag for child in case
+                      if child.tag in {"failure", "error", "skipped"}
+                  ]
+                  if len(outcomes) > 1:
+                      raise ValueError("testcase has multiple outcomes")
+                  if outcomes:
+                      field = {"failure": "failures", "error": "errors", "skipped": "skipped"}
+                      observed[field[outcomes[0]]] += 1
+              if any(observed[field] != counts[field] for field in fields):
+                  raise ValueError("suite counters disagree with testcase elements")
+
+              counts["executed"] = counts["tests"] - counts["skipped"]
+              return counts
+
+          maven_succeeded = os.environ["MAVEN_OUTCOME"] == "success"
+          summary = ["## Maven test reports", ""]
+          if not maven_succeeded:
+              summary.extend(["Available reports are potentially partial after an earlier failure.", ""])
+          summary.extend([
+              "| Plugin | Scope | Files | Valid files | Tests | Executed | Failures | Errors | Skipped |",
+              "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+          ])
+          issues = []
+          root = Path(".")
+          for plugin in ("surefire", "failsafe"):
+              reports = sorted(root.glob(f"**/target/{plugin}-reports/TEST-*.xml"))
+              reactor = Counter()
+              order = Counter()
+              for report in reports:
+                  is_order = report.parents[2] == root / "order-service"
+                  reactor["files"] += 1
+                  if is_order:
+                      order["files"] += 1
+                  try:
+                      counts = read_suite(report)
+                  except (ET.ParseError, OSError, KeyError, ValueError) as exc:
+                      issues.append(f"{report}: {exc}")
+                      continue
+
+                  counts["valid"] = 1
+                  reactor.update(counts)
+                  if is_order:
+                      order.update(counts)
+
+              for scope, counts in (("Reactor", reactor), ("Order Service", order)):
+                  columns = ("files", "valid", "tests", "executed", "failures", "errors", "skipped")
+                  values = " | ".join(str(counts[column]) for column in columns)
+                  summary.append(f"| {plugin} | {scope} | {values} |")
+                  if counts["executed"] == 0:
+                      issues.append(f"{plugin} / {scope}: no executed tests reported")
+              if reactor["failures"] or reactor["errors"]:
+                  issues.append(f"{plugin}: reports contain test failures or errors")
+
+          if issues:
+              summary.extend(["", "### Report issues", ""])
+              summary.extend(f"- {issue}" for issue in issues)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as output:
+              output.write("\n".join(summary) + "\n")
+          if issues and maven_succeeded:
+              raise SystemExit("Test report validation failed. See the job summary.")
+          PY
+
+      - name: Collect bounded Docker failure diagnostics
+        if: ${{ failure() && !cancelled() }}
+        run: |
+          set -euo pipefail
+
+          mkdir -p ci-diagnostics
+          {
+            timeout --kill-after=5s 15s docker version || printf 'Docker version unavailable\n'
+            timeout --kill-after=5s 15s docker ps -a -n 20 --format '{{.Image}}\t{{.Status}}' \
+              || printf 'Docker container list unavailable\n'
+          } >ci-diagnostics/docker-failure.log 2>&1
+
+      - name: Upload verification evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: maven-verification
+          retention-days: 7
+          if-no-files-found: warn
+          path: |
+            ci-diagnostics/tool-versions.log
+            ci-diagnostics/maven-verify.log
+            ci-diagnostics/docker-failure.log
+            **/target/surefire-reports/TEST-*.xml
+            **/target/surefire-reports/*.txt
+            **/target/failsafe-reports/TEST-*.xml
+            **/target/failsafe-reports/*.txt
+            **/target/failsafe-reports/failsafe-summary.xml
