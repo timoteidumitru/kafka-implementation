@@ -31,6 +31,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Import;
 import org.springframework.core.env.ConfigurableEnvironment;
 import org.springframework.core.env.Environment;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
@@ -54,8 +55,10 @@ import java.util.NoSuchElementException;
 import java.util.function.Consumer;
 import java.util.concurrent.*;
 import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.sql.Timestamp;
 import java.time.Instant;
+import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
 import java.util.Map;
@@ -1357,124 +1360,37 @@ class OrderServiceIT {
     }
 
     @Test
-    void shouldEnforceUniqueProcessedEventIdAcrossTransactions()
-            throws Exception {
-
+    void shouldEnforceUniqueProcessedEventIdAcrossTransactions() {
         UUID eventId = UUID.randomUUID();
+        LocalDateTime originalTimestamp = LocalDateTime.of(2025, 1, 1, 0, 0, 0, 123_456_000);
+        LocalDateTime duplicateTimestamp = LocalDateTime.of(2025, 1, 1, 0, 0, 1, 654_321_000);
+        String insert = """
+                INSERT INTO processed_event (event_id, processed_at)
+                VALUES (UUID_TO_BIN(?), ?)
+                """;
+        TransactionTemplate transaction = new TransactionTemplate(transactionManager);
 
-        CountDownLatch firstInserted = new CountDownLatch(1);
-        CountDownLatch allowFirstCommit = new CountDownLatch(1);
-        CountDownLatch secondStarted = new CountDownLatch(1);
+        // Commit the first insert before testing the primary key in a separate transaction.
+        transaction.executeWithoutResult(status ->
+                assertThat(jdbcTemplate.update(insert, eventId.toString(), originalTimestamp))
+                        .isEqualTo(1));
 
-        ExecutorService executor = Executors.newFixedThreadPool(2);
-
-        try {
-            Future<Boolean> workerA = executor.submit(() -> {
-
-                TransactionTemplate tx =
-                        new TransactionTemplate(transactionManager);
-
-                return tx.execute(status -> {
-
-                    // Use Hibernate's existing UUID mapping.
-                    processedEventRepository.saveAndFlush(
-                            new ProcessedEvent(eventId, Instant.now())
-                    );
-
-                    // The INSERT has reached MySQL,
-                    // but the transaction is still open.
-                    firstInserted.countDown();
-
-                    try {
-                        if (!allowFirstCommit.await(
-                                15, TimeUnit.SECONDS)) {
-                            throw new IllegalStateException(
-                                    "First transaction release timed out"
-                            );
-                        }
-                    } catch (InterruptedException ex) {
-                        Thread.currentThread().interrupt();
-                        throw new IllegalStateException(ex);
+        assertThatThrownBy(() -> transaction.executeWithoutResult(status ->
+                jdbcTemplate.update(insert, eventId.toString(), duplicateTimestamp)))
+                .isInstanceOfSatisfying(DuplicateKeyException.class, exception -> {
+                    Throwable cause = exception.getCause();
+                    while (cause != null && !(cause instanceof SQLException)) {
+                        cause = cause.getCause();
                     }
-
-                    return true;
+                    assertThat(cause).isInstanceOfSatisfying(SQLException.class,
+                            sqlException -> assertThat(sqlException.getErrorCode()).isEqualTo(1062));
                 });
-            });
 
-            // Confirm the first INSERT actually happened.
-            boolean inserted = firstInserted.await(
-                    15, TimeUnit.SECONDS
-            );
-
-            if (!inserted) {
-                // Surface the underlying worker exception
-                // instead of reporting only a latch timeout.
-                workerA.get(1, TimeUnit.SECONDS);
-
-                throw new AssertionError(
-                        "First worker did not reach the INSERT checkpoint"
-                );
-            }
-
-            Future<Boolean> workerB = executor.submit(() -> {
-
-                TransactionTemplate tx =
-                        new TransactionTemplate(transactionManager);
-
-                secondStarted.countDown();
-
-                try {
-                    tx.executeWithoutResult(status -> {
-
-                        processedEventRepository.saveAndFlush(
-                                new ProcessedEvent(
-                                        eventId,
-                                        Instant.now()
-                                )
-                        );
-                    });
-
-                    return true;
-
-                } catch (
-                        org.springframework.dao.DataIntegrityViolationException ex
-                ) {
-                    // The primary-key constraint rejected
-                    // the competing INSERT.
-                    return false;
-                }
-            });
-
-            assertThat(
-                    secondStarted.await(10, TimeUnit.SECONDS)
-            ).isTrue();
-
-            // Release the first transaction so MySQL
-            // can resolve the duplicate-key conflict.
-            allowFirstCommit.countDown();
-
-            boolean resultA = workerA.get(
-                    20, TimeUnit.SECONDS
-            );
-
-            boolean resultB = workerB.get(
-                    20, TimeUnit.SECONDS
-            );
-
-            assertThat(resultA).isTrue();
-            assertThat(resultB).isFalse();
-
-            // Only one committed marker must remain.
-            assertThat(processedEventRepository.existsById(eventId))
-                    .isTrue();
-
-            assertThat(processedEventRepository.count())
-                    .isEqualTo(1);
-
-        } finally {
-            allowFirstCommit.countDown();
-            executor.shutdownNow();
-        }
+        List<LocalDateTime> committedTimestamps = jdbcTemplate.query(
+                "SELECT processed_at FROM processed_event WHERE event_id = UUID_TO_BIN(?)",
+                (rs, rowNum) -> rs.getObject("processed_at", LocalDateTime.class),
+                eventId.toString());
+        assertThat(committedTimestamps).containsExactly(originalTimestamp);
     }
 
     @Test
