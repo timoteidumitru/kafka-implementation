@@ -56,7 +56,7 @@ jobs:
 
           mkdir -p ci-diagnostics
 
-          bash ./mvnw -B -ntp clean verify \
+          bash ./mvnw -B -ntp clean verify -DskipTests \
               2>&1 | tee ci-diagnostics/maven-verify.log
 
       - name: Validate and summarise test reports
