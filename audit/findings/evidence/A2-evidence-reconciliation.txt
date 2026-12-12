@@ -1,0 +1,72 @@
+
+## SECTION 1 — Repository baseline verification
+
+AI-0.5.6-A.2 — Architectural Evidence Reconciliation and Discovery Closure
+
+| Check | Result |
+|---|---|
+| Working directory | C:\Development\kafka-implementation-master |
+| Branch | master |
+| HEAD | 95cc44656bd96d896f29429e7eeb39b20527d63c |
+| Initial working tree | Clean. No staged, unstaged or untracked entries. |
+| Divergence from A.1 | None observed in branch, HEAD or working tree status. |
+
+The Git reads used the same repository-specific, command-scoped ownership exception as A.1. Status checks used --no-optional-locks. Both initial checks returned exit code 0.
+
+## SECTION 2 — AI-015 evidence reconciliation matrix
+
+The supervisor’s recovered conversation summary records AI-015 as accepted on 9 December 2026 at 95cc446, with 12/12 criteria satisfied, four proposed assignments, zero repository modifications and an integrity result of PASS. Issues #8–#11 corroborate the four assignments and cite the same full commit. The original assessment and its acceptance checklist remain unavailable. The historical DONE status concerns the AI-015 assessment itself. Issue #8 (https://github.com/timoteidumitru/kafka-implementation/issues/8) · Issue #9 (https://github.com/timoteidumitru/kafka-implementation/issues/9) · Issue #10 (https://github.com/timoteidumitru/kafka-implementation/issues/10) · Issue #11 (https://github.com/timoteidumitru/kafka-implementation/issues/11)
+
+| Recovered conclusion | Reconciliation and evidence class | Existing representation | Remaining limit |
+|---|---|---|---|
+| 1. Order atomic outbox persistence, claiming, relay and recovery were implemented. | Consistent. Historical implementation claim supported by the S02 implementation ledger and named tests, the dated S01 follow-up, S12 and the commit-pinned source references in S17–S18. | #8 and #9 include these components as existing foundations. | Historical verification is limited to the paths exercised. Assembled automatic publication remains a separate requirement. |
+| 2. Automatic production dispatch was missing. | Consistent. Source observation documented in S02 and carried forward by S01, S12 and S17–S18. A targeted HEAD search found the claimPendingBatch declaration and identified the existing scheduler as expired-lease recovery. | #9 is the implementation assignment under #8. | Scope is the production call path at this commit. Deployed impact and affected orders remain unestablished. |
+| 3. Integrated HTTP-to-MySQL-to-Kafka publication and recovery remained unverified. | Consistent. Outstanding verification requirement in S02, S12 and S19. S02 explains that the test named for Kafka acknowledgement calls the state update directly. S19 identifies separate component coverage and the missing normal-entry-point evidence. | #10 covers integrated verification under #8 and depends on #9. | No integrated result or underlying execution artifacts recovered. |
+| 4. Inventory assigned-ID saveAndFlush raised a potential JPA merge concern. | Incomplete. S20 supplies the assigned-ID premise and merge hypothesis. The saveAndFlush(new ProcessedEvent(eventId)) call is visible at HEAD. S01’s description of the operation as an insert is more definite than the available evidence supports. S04 gives historical context for the claim boundary. | #11 explicitly covers sequential and concurrent marker behaviour. | Actual insert or merge behaviour, guard results and transaction outcomes remain unverified. |
+| 5. Inventory transaction separation and asynchronous publication raised additional failure hypotheses. | Consistent. Source observations about separate boundaries and unobserved send results are recorded in S01 and S20. S04 and S06 supply the historical dual-write and reliability context. Marker survival, retry eligibility and lost-outcome scenarios remain runtime hypotheses. | #11 covers Inventory within its investigation scope. | Payment has related observations in S01, but its behaviour is outside #11. Effective Inventory retry, rollback and publication outcomes still need evidence. |
+| 6. Duplicate stock reservation was unconfirmed. | Consistent. S20 explicitly records the evidentiary limit. S04 identifies the historical risks and proposes duplicate and concurrency scenarios. | #11 is the existing investigation. | The record establishes neither that a duplicate occurred nor that the implementation prevents one. |
+| 7a. Kafka wire compatibility was retained for follow-up. | Consistent. S01’s AI-001-02/CSA-16 and S06’s INF-38/40 record serializer, type-header and routing concerns. These are source observations with an outstanding interoperability verification requirement. | #8 and #10 cover immediate downstream compatibility for Order publication. | The wider producer-consumer matrix exceeds that scope. No standalone issue for the full matrix was identified in the representative cohort. |
+| 7b. Docker schema policy was retained for follow-up. | Consistent. S06 records the proposed schema ownership policy. S18–S19 preserve the AI-015 discrepancy. At HEAD, services-compose.yml sets Order’s SPRING_JPA_HIBERNATE_DDL_AUTO to update, while the Order application and profiles specify validate. | #9 and #10 carry the discrepancy as an environment consideration. | Effective deployed configuration, approved policy and any standalone remediation disposition remain unestablished. |
+
+## SECTION 3 — Evidence gap register
+
+| ID | Missing evidence and available support | Claims that remain unestablished | Step B impact | Migration impact and recommended resolution |
+|---|---|---|---|---|
+| ME-01 | Original AI-015 report. The supervisor summary, S17–S20 and commit-pinned references preserve selected conclusions. | Complete assessment coverage, original evidence trail and independent confirmation of all 12 criteria. | Carry forward. Consolidate traceable excerpts with the provenance gap recorded. | Retrieve the original report or an owner-held export. Where unavailable, cite the actual substitute and omit claims supported only by the missing report. |
+| ME-02 | Original AI-001, AI-002 and AI-010 records. Later audit sections, the Order ledger and issues retain references and summaries. | Full historical scope, evidence and dispositions beyond the preserved references. | Carry forward. Use the identifiers to trace overlap and flag ambiguous matches. | Recover the original records or substantiate each proposed item from accessible evidence before relying on a historical identifier as proof of scope or status. |
+| ME-03 | Comprehensive ADRs and deferral approvals. Audits and the roadmap preserve decisions and proposals. #12 provides an explicit governance acceptance within its own scope. | Approval, applicability and continuing authority of undocumented architecture deferrals. | Carry forward. Mark approval unknown where no decision record exists. | Locate the relevant ADR or obtain explicit owner confirmation before migrating an item with an approved-deferral or accepted-risk disposition. |
+| ME-04 | Live GitHub Project fields and owner-side screenshots. Current issue reads and #12’s final acceptance comment support issue state and record prior Project observations. | Current Project classifications, lifecycle fields, view membership and screenshot contents. | Carry forward. Issue-level records suffice for representative deduplication. | Verify live fields and relationships through authorised read access or dated owner-side evidence before any migration that depends on them. |
+| ME-05 | Original runtime and test execution artifacts. Test names, historical ledger results and issue evidence boundaries remain available. | Deployed behaviour, results outside the cited test assertions, integrated Order publication and Inventory failure outcomes. | Carry forward. Preserve hypotheses and verification requirements without promoting them to confirmed runtime findings. | Retrieve original reports where available. Obtain separately authorised verification when a migration disposition depends on runtime proof. |
+
+## SECTION 4 — Representative backlog preservation
+
+| Issue | Issue-level verification | Project evidence |
+|---|---|---|
+| #8 — REP-01 (https://github.com/timoteidumitru/kafka-implementation/issues/8) | Open. Existing epic for reliable automatic Order publication. | #12 records Backlog. |
+| #9 — REP-02 (https://github.com/timoteidumitru/kafka-implementation/issues/9) | Open. Existing automatic dispatch implementation assignment under #8. | #12 records Backlog. |
+| #10 — REP-03 (https://github.com/timoteidumitru/kafka-implementation/issues/10) | Open. Existing integrated verification assignment. Its body and lifecycle comment identify #9 as the blocker. The comment also records that the native dependency was established. | #12 records Blocked by #9. |
+| #11 — REP-04 (https://github.com/timoteidumitru/kafka-implementation/issues/11) | Open. Existing Inventory investigation covering duplicate processing and transactional idempotency. The issue records it as independent of the Order assignments. | #12 records Backlog. |
+| #12 — REP-05 (https://github.com/timoteidumitru/kafka-implementation/issues/12) | Closed, reason completed, at 2026-12-11T23:44:52Z. Final acceptance is recorded in the issue thread. | Final acceptance records Done and Completed Work membership from owner-side verification. |
+
+The repository issue states match the A.1 evidence. The Project values above come from #12’s recorded owner-side verification. This assignment did not independently query live Project fields or the native dependency edge. #10 blocking comment (https://github.com/timoteidumitru/kafka-implementation/issues/10#issuecomment-7546089010) · #12 final acceptance (https://github.com/timoteidumitru/kafka-implementation/issues/12#issuecomment-7639188173)
+
+## SECTION 5 — Conflicts, limitations and unresolved questions
+
+- Inventory persistence terminology needs qualification. S01 describes an insert-and-flush path. Issue #11 shows why the exact operation remains open for an assigned identifier. The observed call and the possible JPA merge outcome should remain distinct. Inventory investigation (https://github.com/timoteidumitru/kafka-implementation/issues/11)
+- The older system audit predates the Order implementation ledger. S01’s October statements about the absence of an outbox and automated tests are historical. Its December follow-up and S02 document subsequent implementation and bounded verification.
+- Two scopes remain open beyond the representative issue coverage. The full Kafka compatibility matrix extends beyond immediate Order downstream decoding. The Docker schema-policy discrepancy appears as an environment consideration, with no separately established remediation disposition. Order publication epic (https://github.com/timoteidumitru/kafka-implementation/issues/8) · Integrated verification assignment (https://github.com/timoteidumitru/kafka-implementation/issues/10)
+- AI-015 acceptance is known through the supplied historical summary. The matching baseline and issue mapping corroborate selected elements. The full report, acceptance record and runtime artifacts remain evidence gaps.
+
+## SECTION 6 — Discovery closure recommendation
+
+READY_WITH_DOCUMENTED_LIMITATIONS
+
+The dated audits, Order implementation ledger, roadmap and existing issues provide enough traceable evidence to begin Step B after supervisor acceptance. They support deduplication against #8–#11 and preserve the distinction between historical implementation, source observations, runtime hypotheses and outstanding verification.
+
+Mandatory prerequisites for Step B are explicit supervisor acceptance of this closure report and carrying ME-01–ME-05 forward with their claim and scope limits. Consolidation must preserve the existing issue mappings, flag partial coverage and require evidence before treating historical observations as current defects or undocumented deferrals as approved. No missing artifact identified here blocks that limited consolidation scope.
+
+## SECTION 7 — Final repository and external-state integrity report
+
+The repository remained unchanged and clean. Final inspection reported master...origin/master and HEAD 95cc44656bd96d896f29429e7eeb39b20527d63c, with no staged, unstaged or untracked entries. Final status, HEAD resolution, unstaged diff and staged diff each returned exit code 0.
+
+This assignment made only read calls to GitHub. It made no changes to repository files, documentation, configuration, branches, commits, issues or Project records. No builds, tests or runtime operations were performed. Step B remains pending engineering supervisor review and acceptance.

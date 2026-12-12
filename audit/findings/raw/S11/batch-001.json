@@ -1,0 +1,1270 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "S11-batch-001",
+  "assignmentId": "AI-0.5.6-B.1",
+  "sourceGroupId": "S11",
+  "originalReportReference": "audit/findings/evidence/B1-continuation-01.txt",
+  "originalReportSha256": "4803478AA70773DDC2A94B5BD9B51D45B3A87D8240B7E652336C1DF7A2681B95",
+  "extractionCommit": "95cc44656bd96d896f29429e7eeb39b20527d63c",
+  "persistenceBaseCommit": "95cc44656bd96d896f29429e7eeb39b20527d63c",
+  "continuationCommit": null,
+  "reviewReference": null,
+  "coverage": "B1-continuation-01.txt lines 174–191 inclusive, S11 complete register",
+  "recordCount": 18,
+  "limitations": [
+    "No post-import review or subsequent restart commit yet. See report sections 4–7 for overlap, issue boundaries, chronology and limitations.",
+    "Empty arrays mean no separate entries extracted. Mixed fields are preserved together. Dates and component detail may exist only in source prose. ME-01 through ME-05 apply where relevant."
+  ],
+  "occurrences": [
+    {
+      "rawId": "RAW-S11-001",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S11",
+          "path": "audit/repository&build.md",
+          "heading": "KEEP",
+          "lines": [
+            4,
+            5
+          ],
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      ],
+      "title": "Multi-module Maven structure provides a clear repository boundary.",
+      "affectedComponents": [
+        "Repository and build"
+      ],
+      "originalText": "Multi-module Maven structure provides a clear repository boundary.",
+      "observation": "Multi-module Maven structure provides a clear repository boundary.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 174",
+        "audit/repository&build.md lines 4–5",
+        "Keep. Reactor structure cited. Related S01."
+      ],
+      "originalClassification": "SOURCE_OBSERVATION",
+      "primaryClassification": "SOURCE_OBSERVATION",
+      "documentedStatus": "Keep. Reactor structure cited. Related S01.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "Keep. Reactor structure cited. Related S01."
+      ],
+      "limitations": [
+        "Keep. Reactor structure cited. Related S01.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S11-001",
+        "Original ID": "—",
+        "Location": "KEEP, 4–5",
+        "Component and documented observation or consequence": "Multi-module Maven structure provides a clear repository boundary.",
+        "Primary evidence": "SOURCE_OBSERVATION",
+        "Status, support and relationship": "Keep. Reactor structure cited. Related S01.",
+        "_context": {
+          "reportLine": 174,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S11-001 | — | KEEP, 4–5 | Multi-module Maven structure provides a clear repository boundary. | SOURCE_OBSERVATION | Keep. Reactor structure cited. Related S01. |",
+          "section": "### S11 — audit/repository&build.md",
+          "notes": [
+            "KEEP entries record positive observations at the audit baseline. Their cited architectural feature is the supporting evidence available in this source."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S11-002",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S11",
+          "path": "audit/repository&build.md",
+          "heading": "KEEP",
+          "lines": [
+            7,
+            7
+          ],
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      ],
+      "title": "Business services are separate modules.",
+      "affectedComponents": [
+        "Repository and build"
+      ],
+      "originalText": "Business services are separate modules.",
+      "observation": "Business services are separate modules.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 175",
+        "audit/repository&build.md lines 7",
+        "Keep. Module layout cited. Related S01."
+      ],
+      "originalClassification": "SOURCE_OBSERVATION",
+      "primaryClassification": "SOURCE_OBSERVATION",
+      "documentedStatus": "Keep. Module layout cited. Related S01.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "Keep. Module layout cited. Related S01."
+      ],
+      "limitations": [
+        "Keep. Module layout cited. Related S01.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S11-002",
+        "Original ID": "—",
+        "Location": "KEEP, 7",
+        "Component and documented observation or consequence": "Business services are separate modules.",
+        "Primary evidence": "SOURCE_OBSERVATION",
+        "Status, support and relationship": "Keep. Module layout cited. Related S01.",
+        "_context": {
+          "reportLine": 175,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S11-002 | — | KEEP, 7 | Business services are separate modules. | SOURCE_OBSERVATION | Keep. Module layout cited. Related S01. |",
+          "section": "### S11 — audit/repository&build.md",
+          "notes": [
+            "KEEP entries record positive observations at the audit baseline. Their cited architectural feature is the supporting evidence available in this source."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S11-003",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S11",
+          "path": "audit/repository&build.md",
+          "heading": "KEEP",
+          "lines": [
+            9,
+            9
+          ],
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      ],
+      "title": "Platform services are separated.",
+      "affectedComponents": [
+        "Repository and build"
+      ],
+      "originalText": "Platform services are separated.",
+      "observation": "Platform services are separated.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 176",
+        "audit/repository&build.md lines 9",
+        "Keep. Module layout cited. Related S01."
+      ],
+      "originalClassification": "SOURCE_OBSERVATION",
+      "primaryClassification": "SOURCE_OBSERVATION",
+      "documentedStatus": "Keep. Module layout cited. Related S01.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "Keep. Module layout cited. Related S01."
+      ],
+      "limitations": [
+        "Keep. Module layout cited. Related S01.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S11-003",
+        "Original ID": "—",
+        "Location": "KEEP, 9",
+        "Component and documented observation or consequence": "Platform services are separated.",
+        "Primary evidence": "SOURCE_OBSERVATION",
+        "Status, support and relationship": "Keep. Module layout cited. Related S01.",
+        "_context": {
+          "reportLine": 176,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S11-003 | — | KEEP, 9 | Platform services are separated. | SOURCE_OBSERVATION | Keep. Module layout cited. Related S01. |",
+          "section": "### S11 — audit/repository&build.md",
+          "notes": [
+            "KEEP entries record positive observations at the audit baseline. Their cited architectural feature is the supporting evidence available in this source."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S11-004",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S11",
+          "path": "audit/repository&build.md",
+          "heading": "KEEP",
+          "lines": [
+            11,
+            11
+          ],
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      ],
+      "title": "Dedicated Shared Events module.",
+      "affectedComponents": [
+        "Repository and build",
+        "Shared Events"
+      ],
+      "originalText": "Dedicated Shared Events module.",
+      "observation": "Dedicated Shared Events module.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 177",
+        "audit/repository&build.md lines 11",
+        "Keep. Apparent duplicate of RAW-S07-001."
+      ],
+      "originalClassification": "SOURCE_OBSERVATION",
+      "primaryClassification": "SOURCE_OBSERVATION",
+      "documentedStatus": "Keep. Apparent duplicate of RAW-S07-001.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "| Apparent duplicate | RAW-S07-001/002 and RAW-S11-004/010 | Same module and package observations in different audits. Retain both occurrences. |",
+        "Keep. Apparent duplicate of RAW-S07-001."
+      ],
+      "limitations": [
+        "Keep. Apparent duplicate of RAW-S07-001.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [
+        "RAW-S07-001"
+      ],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S11-004",
+        "Original ID": "—",
+        "Location": "KEEP, 11",
+        "Component and documented observation or consequence": "Dedicated Shared Events module.",
+        "Primary evidence": "SOURCE_OBSERVATION",
+        "Status, support and relationship": "Keep. Apparent duplicate of RAW-S07-001.",
+        "_context": {
+          "reportLine": 177,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S11-004 | — | KEEP, 11 | Dedicated Shared Events module. | SOURCE_OBSERVATION | Keep. Apparent duplicate of RAW-S07-001. |",
+          "section": "### S11 — audit/repository&build.md",
+          "notes": [
+            "KEEP entries record positive observations at the audit baseline. Their cited architectural feature is the supporting evidence available in this source."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S11-005",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S11",
+          "path": "audit/repository&build.md",
+          "heading": "KEEP",
+          "lines": [
+            13,
+            13
+          ],
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      ],
+      "title": "Four-layer local deployment structure.",
+      "affectedComponents": [
+        "Repository and build"
+      ],
+      "originalText": "Four-layer local deployment structure.",
+      "observation": "Four-layer local deployment structure.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 178",
+        "audit/repository&build.md lines 13",
+        "Keep. Compose layout cited. Related S01/S06."
+      ],
+      "originalClassification": "SOURCE_OBSERVATION",
+      "primaryClassification": "SOURCE_OBSERVATION",
+      "documentedStatus": "Keep. Compose layout cited. Related S01/S06.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "Keep. Compose layout cited. Related S01/S06."
+      ],
+      "limitations": [
+        "Keep. Compose layout cited. Related S01/S06.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S11-005",
+        "Original ID": "—",
+        "Location": "KEEP, 13",
+        "Component and documented observation or consequence": "Four-layer local deployment structure.",
+        "Primary evidence": "SOURCE_OBSERVATION",
+        "Status, support and relationship": "Keep. Compose layout cited. Related S01/S06.",
+        "_context": {
+          "reportLine": 178,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S11-005 | — | KEEP, 13 | Four-layer local deployment structure. | SOURCE_OBSERVATION | Keep. Compose layout cited. Related S01/S06. |",
+          "section": "### S11 — audit/repository&build.md",
+          "notes": [
+            "KEEP entries record positive observations at the audit baseline. Their cited architectural feature is the supporting evidence available in this source."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S11-006",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S11",
+          "path": "audit/repository&build.md",
+          "heading": "KEEP",
+          "lines": [
+            15,
+            15
+          ],
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      ],
+      "title": "Spring Boot parent provides shared build configuration.",
+      "affectedComponents": [
+        "Repository and build"
+      ],
+      "originalText": "Spring Boot parent provides shared build configuration.",
+      "observation": "Spring Boot parent provides shared build configuration.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 179",
+        "audit/repository&build.md lines 15",
+        "Keep. Parent configuration cited."
+      ],
+      "originalClassification": "SOURCE_OBSERVATION",
+      "primaryClassification": "SOURCE_OBSERVATION",
+      "documentedStatus": "Keep. Parent configuration cited.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "Keep. Parent configuration cited."
+      ],
+      "limitations": [
+        "Keep. Parent configuration cited.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S11-006",
+        "Original ID": "—",
+        "Location": "KEEP, 15",
+        "Component and documented observation or consequence": "Spring Boot parent provides shared build configuration.",
+        "Primary evidence": "SOURCE_OBSERVATION",
+        "Status, support and relationship": "Keep. Parent configuration cited.",
+        "_context": {
+          "reportLine": 179,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S11-006 | — | KEEP, 15 | Spring Boot parent provides shared build configuration. | SOURCE_OBSERVATION | Keep. Parent configuration cited. |",
+          "section": "### S11 — audit/repository&build.md",
+          "notes": [
+            "KEEP entries record positive observations at the audit baseline. Their cited architectural feature is the supporting evidence available in this source."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S11-007",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S11",
+          "path": "audit/repository&build.md",
+          "heading": "KEEP",
+          "lines": [
+            17,
+            17
+          ],
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      ],
+      "title": "Spring Cloud BOM exists.",
+      "affectedComponents": [
+        "Repository and build"
+      ],
+      "originalText": "Spring Cloud BOM exists.",
+      "observation": "Spring Cloud BOM exists.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 180",
+        "audit/repository&build.md lines 17",
+        "Keep. BOM cited. Child ownership concerns in S08/S09 have distinct scope."
+      ],
+      "originalClassification": "SOURCE_OBSERVATION",
+      "primaryClassification": "SOURCE_OBSERVATION",
+      "documentedStatus": "Keep. BOM cited. Child ownership concerns in S08/S09 have distinct scope.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "Keep. BOM cited. Child ownership concerns in S08/S09 have distinct scope."
+      ],
+      "limitations": [
+        "Keep. BOM cited. Child ownership concerns in S08/S09 have distinct scope.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S11-007",
+        "Original ID": "—",
+        "Location": "KEEP, 17",
+        "Component and documented observation or consequence": "Spring Cloud BOM exists.",
+        "Primary evidence": "SOURCE_OBSERVATION",
+        "Status, support and relationship": "Keep. BOM cited. Child ownership concerns in S08/S09 have distinct scope.",
+        "_context": {
+          "reportLine": 180,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S11-007 | — | KEEP, 17 | Spring Cloud BOM exists. | SOURCE_OBSERVATION | Keep. BOM cited. Child ownership concerns in S08/S09 have distinct scope. |",
+          "section": "### S11 — audit/repository&build.md",
+          "notes": [
+            "KEEP entries record positive observations at the audit baseline. Their cited architectural feature is the supporting evidence available in this source."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S11-008",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S11",
+          "path": "audit/repository&build.md",
+          "heading": "KEEP",
+          "lines": [
+            19,
+            19
+          ],
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      ],
+      "title": "Boot and Cloud versions described as mutually compatible.",
+      "affectedComponents": [
+        "Repository and build"
+      ],
+      "originalText": "Boot and Cloud versions described as mutually compatible.",
+      "observation": "Boot and Cloud versions described as mutually compatible.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 181",
+        "audit/repository&build.md lines 19",
+        "Keep. Baseline claim. Supporting compatibility matrix or run artifacts absent. Compatibility and support lifecycle are separate concerns."
+      ],
+      "originalClassification": "SOURCE_OBSERVATION",
+      "primaryClassification": "SOURCE_OBSERVATION",
+      "documentedStatus": "Keep. Baseline claim. Supporting compatibility matrix or run artifacts absent. Compatibility and support lifecycle are separate concerns.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "Keep. Baseline claim. Supporting compatibility matrix or run artifacts absent. Compatibility and support lifecycle are separate concerns."
+      ],
+      "limitations": [
+        "Keep. Baseline claim. Supporting compatibility matrix or run artifacts absent. Compatibility and support lifecycle are separate concerns.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S11-008",
+        "Original ID": "—",
+        "Location": "KEEP, 19",
+        "Component and documented observation or consequence": "Boot and Cloud versions described as mutually compatible.",
+        "Primary evidence": "SOURCE_OBSERVATION",
+        "Status, support and relationship": "Keep. Baseline claim. Supporting compatibility matrix or run artifacts absent. Compatibility and support lifecycle are separate concerns.",
+        "_context": {
+          "reportLine": 181,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S11-008 | — | KEEP, 19 | Boot and Cloud versions described as mutually compatible. | SOURCE_OBSERVATION | Keep. Baseline claim. Supporting compatibility matrix or run artifacts absent. Compatibility and support lifecycle are separate concerns. |",
+          "section": "### S11 — audit/repository&build.md",
+          "notes": [
+            "KEEP entries record positive observations at the audit baseline. Their cited architectural feature is the supporting evidence available in this source."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S11-009",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S11",
+          "path": "audit/repository&build.md",
+          "heading": "KEEP",
+          "lines": [
+            21,
+            21
+          ],
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      ],
+      "title": "Java version centrally defined.",
+      "affectedComponents": [
+        "Repository and build"
+      ],
+      "originalText": "Java version centrally defined.",
+      "observation": "Java version centrally defined.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 182",
+        "audit/repository&build.md lines 21",
+        "Keep. Build configuration cited."
+      ],
+      "originalClassification": "SOURCE_OBSERVATION",
+      "primaryClassification": "SOURCE_OBSERVATION",
+      "documentedStatus": "Keep. Build configuration cited.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "Keep. Build configuration cited."
+      ],
+      "limitations": [
+        "Keep. Build configuration cited.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S11-009",
+        "Original ID": "—",
+        "Location": "KEEP, 21",
+        "Component and documented observation or consequence": "Java version centrally defined.",
+        "Primary evidence": "SOURCE_OBSERVATION",
+        "Status, support and relationship": "Keep. Build configuration cited.",
+        "_context": {
+          "reportLine": 182,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S11-009 | — | KEEP, 21 | Java version centrally defined. | SOURCE_OBSERVATION | Keep. Build configuration cited. |",
+          "section": "### S11 — audit/repository&build.md",
+          "notes": [
+            "KEEP entries record positive observations at the audit baseline. Their cited architectural feature is the supporting evidence available in this source."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S11-010",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S11",
+          "path": "audit/repository&build.md",
+          "heading": "KEEP",
+          "lines": [
+            23,
+            23
+          ],
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      ],
+      "title": "Contracts organised by domain.",
+      "affectedComponents": [
+        "Repository and build"
+      ],
+      "originalText": "Contracts organised by domain.",
+      "observation": "Contracts organised by domain.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 183",
+        "audit/repository&build.md lines 23",
+        "Keep. Apparent duplicate of RAW-S07-002."
+      ],
+      "originalClassification": "SOURCE_OBSERVATION",
+      "primaryClassification": "SOURCE_OBSERVATION",
+      "documentedStatus": "Keep. Apparent duplicate of RAW-S07-002.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "| Apparent duplicate | RAW-S07-001/002 and RAW-S11-004/010 | Same module and package observations in different audits. Retain both occurrences. |",
+        "Keep. Apparent duplicate of RAW-S07-002."
+      ],
+      "limitations": [
+        "Keep. Apparent duplicate of RAW-S07-002.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [
+        "RAW-S07-002"
+      ],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S11-010",
+        "Original ID": "—",
+        "Location": "KEEP, 23",
+        "Component and documented observation or consequence": "Contracts organised by domain.",
+        "Primary evidence": "SOURCE_OBSERVATION",
+        "Status, support and relationship": "Keep. Apparent duplicate of RAW-S07-002.",
+        "_context": {
+          "reportLine": 183,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S11-010 | — | KEEP, 23 | Contracts organised by domain. | SOURCE_OBSERVATION | Keep. Apparent duplicate of RAW-S07-002. |",
+          "section": "### S11 — audit/repository&build.md",
+          "notes": [
+            "KEEP entries record positive observations at the audit baseline. Their cited architectural feature is the supporting evidence available in this source."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S11-011",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S11",
+          "path": "audit/repository&build.md",
+          "heading": "IMPROVE / INVESTIGATE",
+          "lines": [
+            25,
+            26
+          ],
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      ],
+      "title": "Notification base package naming differs.",
+      "affectedComponents": [
+        "Repository and build",
+        "Notification"
+      ],
+      "originalText": "Notification base package naming differs.",
+      "observation": "Notification base package naming differs.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 184",
+        "audit/repository&build.md lines 25–26",
+        "Improve. aa50a5b records a subsequent naming change and is potential supersession."
+      ],
+      "originalClassification": "HISTORICAL_FINDING",
+      "primaryClassification": "HISTORICAL_FINDING",
+      "documentedStatus": "Improve. aa50a5b records a subsequent naming change and is potential supersession.",
+      "potentialSupersession": [
+        "Improve. aa50a5b records a subsequent naming change and is potential supersession."
+      ],
+      "overlapAndIssues": [
+        "Improve. aa50a5b records a subsequent naming change and is potential supersession."
+      ],
+      "limitations": [
+        "Improve. aa50a5b records a subsequent naming change and is potential supersession.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S11-011",
+        "Original ID": "—",
+        "Location": "IMPROVE / INVESTIGATE, 25–26",
+        "Component and documented observation or consequence": "Notification base package naming differs.",
+        "Primary evidence": "HISTORICAL_FINDING",
+        "Status, support and relationship": "Improve. aa50a5b records a subsequent naming change and is potential supersession.",
+        "_context": {
+          "reportLine": 184,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S11-011 | — | IMPROVE / INVESTIGATE, 25–26 | Notification base package naming differs. | HISTORICAL_FINDING | Improve. aa50a5b records a subsequent naming change and is potential supersession. |",
+          "section": "### S11 — audit/repository&build.md",
+          "notes": [
+            "KEEP entries record positive observations at the audit baseline. Their cited architectural feature is the supporting evidence available in this source."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S11-012",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S11",
+          "path": "audit/repository&build.md",
+          "heading": "IMPROVE / INVESTIGATE",
+          "lines": [
+            28,
+            28
+          ],
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      ],
+      "title": "Multiple module-level Maven wrappers were present.",
+      "affectedComponents": [
+        "Repository and build"
+      ],
+      "originalText": "Multiple module-level Maven wrappers were present.",
+      "observation": "Multiple module-level Maven wrappers were present.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 185",
+        "audit/repository&build.md lines 28",
+        "Improve. 7d6db91 records migration to the root wrapper. Related RAW-S11-013."
+      ],
+      "originalClassification": "HISTORICAL_FINDING",
+      "primaryClassification": "HISTORICAL_FINDING",
+      "documentedStatus": "Improve. 7d6db91 records migration to the root wrapper. Related RAW-S11-013.",
+      "potentialSupersession": [
+        "Improve. 7d6db91 records migration to the root wrapper. Related RAW-S11-013."
+      ],
+      "overlapAndIssues": [
+        "Improve. 7d6db91 records migration to the root wrapper. Related RAW-S11-013."
+      ],
+      "limitations": [
+        "Improve. 7d6db91 records migration to the root wrapper. Related RAW-S11-013.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [
+        "RAW-S11-013"
+      ],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S11-012",
+        "Original ID": "—",
+        "Location": "IMPROVE / INVESTIGATE, 28",
+        "Component and documented observation or consequence": "Multiple module-level Maven wrappers were present.",
+        "Primary evidence": "HISTORICAL_FINDING",
+        "Status, support and relationship": "Improve. 7d6db91 records migration to the root wrapper. Related RAW-S11-013.",
+        "_context": {
+          "reportLine": 185,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S11-012 | — | IMPROVE / INVESTIGATE, 28 | Multiple module-level Maven wrappers were present. | HISTORICAL_FINDING | Improve. 7d6db91 records migration to the root wrapper. Related RAW-S11-013. |",
+          "section": "### S11 — audit/repository&build.md",
+          "notes": [
+            "KEEP entries record positive observations at the audit baseline. Their cited architectural feature is the supporting evidence available in this source."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S11-013",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S11",
+          "path": "audit/repository&build.md",
+          "heading": "IMPROVE / INVESTIGATE",
+          "lines": [
+            30,
+            30
+          ],
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      ],
+      "title": "Root Maven wrapper was absent from the source snapshot.",
+      "affectedComponents": [
+        "Repository and build"
+      ],
+      "originalText": "Root Maven wrapper was absent from the source snapshot.",
+      "observation": "Root Maven wrapper was absent from the source snapshot.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 186",
+        "audit/repository&build.md lines 30",
+        "Improve. Superseded by recorded root wrapper migration at 7d6db91. Related S01 CSA-36 and S12."
+      ],
+      "originalClassification": "HISTORICAL_FINDING",
+      "primaryClassification": "HISTORICAL_FINDING",
+      "documentedStatus": "Improve. Superseded by recorded root wrapper migration at 7d6db91. Related S01 CSA-36 and S12.",
+      "potentialSupersession": [
+        "Improve. Superseded by recorded root wrapper migration at 7d6db91. Related S01 CSA-36 and S12."
+      ],
+      "overlapAndIssues": [
+        "Improve. Superseded by recorded root wrapper migration at 7d6db91. Related S01 CSA-36 and S12."
+      ],
+      "limitations": [
+        "Improve. Superseded by recorded root wrapper migration at 7d6db91. Related S01 CSA-36 and S12.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S11-013",
+        "Original ID": "—",
+        "Location": "IMPROVE / INVESTIGATE, 30",
+        "Component and documented observation or consequence": "Root Maven wrapper was absent from the source snapshot.",
+        "Primary evidence": "HISTORICAL_FINDING",
+        "Status, support and relationship": "Improve. Superseded by recorded root wrapper migration at 7d6db91. Related S01 CSA-36 and S12.",
+        "_context": {
+          "reportLine": 186,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S11-013 | — | IMPROVE / INVESTIGATE, 30 | Root Maven wrapper was absent from the source snapshot. | HISTORICAL_FINDING | Improve. Superseded by recorded root wrapper migration at 7d6db91. Related S01 CSA-36 and S12. |",
+          "section": "### S11 — audit/repository&build.md",
+          "notes": [
+            "KEEP entries record positive observations at the audit baseline. Their cited architectural feature is the supporting evidence available in this source."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S11-014",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S11",
+          "path": "audit/repository&build.md",
+          "heading": "IMPROVE / INVESTIGATE",
+          "lines": [
+            32,
+            32
+          ],
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      ],
+      "title": "Audit records Boot/Cloud baseline as end-of-life.",
+      "affectedComponents": [
+        "Repository and build"
+      ],
+      "originalText": "Audit records Boot/Cloud baseline as end-of-life.",
+      "observation": "Audit records Boot/Cloud baseline as end-of-life.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 187",
+        "audit/repository&build.md lines 32",
+        "Improve/investigate. No supporting lifecycle reference in this audit. Current upstream lifecycle was outside extraction."
+      ],
+      "originalClassification": "HISTORICAL_FINDING",
+      "primaryClassification": "HISTORICAL_FINDING",
+      "documentedStatus": "Improve/investigate. No supporting lifecycle reference in this audit. Current upstream lifecycle was outside extraction.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "Improve/investigate. No supporting lifecycle reference in this audit. Current upstream lifecycle was outside extraction."
+      ],
+      "limitations": [
+        "Improve/investigate. No supporting lifecycle reference in this audit. Current upstream lifecycle was outside extraction.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S11-014",
+        "Original ID": "—",
+        "Location": "IMPROVE / INVESTIGATE, 32",
+        "Component and documented observation or consequence": "Audit records Boot/Cloud baseline as end-of-life.",
+        "Primary evidence": "HISTORICAL_FINDING",
+        "Status, support and relationship": "Improve/investigate. No supporting lifecycle reference in this audit. Current upstream lifecycle was outside extraction.",
+        "_context": {
+          "reportLine": 187,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S11-014 | — | IMPROVE / INVESTIGATE, 32 | Audit records Boot/Cloud baseline as end-of-life. | HISTORICAL_FINDING | Improve/investigate. No supporting lifecycle reference in this audit. Current upstream lifecycle was outside extraction. |",
+          "section": "### S11 — audit/repository&build.md",
+          "notes": [
+            "KEEP entries record positive observations at the audit baseline. Their cited architectural feature is the supporting evidence available in this source."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S11-015",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S11",
+          "path": "audit/repository&build.md",
+          "heading": "IMPROVE / INVESTIGATE",
+          "lines": [
+            34,
+            34
+          ],
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      ],
+      "title": "Whether event serialization belongs in Shared Events needs review.",
+      "affectedComponents": [
+        "Repository and build",
+        "Shared Events"
+      ],
+      "originalText": "Whether event serialization belongs in Shared Events needs review.",
+      "observation": "Whether event serialization belongs in Shared Events needs review.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 188",
+        "audit/repository&build.md lines 34",
+        "Investigate ownership. Related S07 mapper review and S06 configuration."
+      ],
+      "originalClassification": "VERIFICATION_GAP",
+      "primaryClassification": "VERIFICATION_GAP",
+      "documentedStatus": "Investigate ownership. Related S07 mapper review and S06 configuration.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "Investigate ownership. Related S07 mapper review and S06 configuration."
+      ],
+      "limitations": [
+        "Investigate ownership. Related S07 mapper review and S06 configuration.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S11-015",
+        "Original ID": "—",
+        "Location": "IMPROVE / INVESTIGATE, 34",
+        "Component and documented observation or consequence": "Whether event serialization belongs in Shared Events needs review.",
+        "Primary evidence": "VERIFICATION_GAP",
+        "Status, support and relationship": "Investigate ownership. Related S07 mapper review and S06 configuration.",
+        "_context": {
+          "reportLine": 188,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S11-015 | — | IMPROVE / INVESTIGATE, 34 | Whether event serialization belongs in Shared Events needs review. | VERIFICATION_GAP | Investigate ownership. Related S07 mapper review and S06 configuration. |",
+          "section": "### S11 — audit/repository&build.md",
+          "notes": [
+            "KEEP entries record positive observations at the audit baseline. Their cited architectural feature is the supporting evidence available in this source."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S11-016",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S11",
+          "path": "audit/repository&build.md",
+          "heading": "IMPROVE / INVESTIGATE",
+          "lines": [
+            36,
+            36
+          ],
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      ],
+      "title": "Child POM consistency requires inspection.",
+      "affectedComponents": [
+        "Repository and build"
+      ],
+      "originalText": "Child POM consistency requires inspection.",
+      "observation": "Child POM consistency requires inspection.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 189",
+        "audit/repository&build.md lines 36",
+        "Investigate. Related S08/S09 and RAW-S01-082."
+      ],
+      "originalClassification": "VERIFICATION_GAP",
+      "primaryClassification": "VERIFICATION_GAP",
+      "documentedStatus": "Investigate. Related S08/S09 and RAW-S01-082.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "Investigate. Related S08/S09 and RAW-S01-082."
+      ],
+      "limitations": [
+        "Investigate. Related S08/S09 and RAW-S01-082.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [
+        "RAW-S01-082"
+      ],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S11-016",
+        "Original ID": "—",
+        "Location": "IMPROVE / INVESTIGATE, 36",
+        "Component and documented observation or consequence": "Child POM consistency requires inspection.",
+        "Primary evidence": "VERIFICATION_GAP",
+        "Status, support and relationship": "Investigate. Related S08/S09 and RAW-S01-082.",
+        "_context": {
+          "reportLine": 189,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S11-016 | — | IMPROVE / INVESTIGATE, 36 | Child POM consistency requires inspection. | VERIFICATION_GAP | Investigate. Related S08/S09 and RAW-S01-082. |",
+          "section": "### S11 — audit/repository&build.md",
+          "notes": [
+            "KEEP entries record positive observations at the audit baseline. Their cited architectural feature is the supporting evidence available in this source."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S11-017",
+      "originalFindingIds": [
+        "AI-F11"
+      ],
+      "sourceReferences": [
+        {
+          "sourceId": "S11",
+          "path": "audit/repository&build.md",
+          "heading": "Operational observation",
+          "lines": [
+            41,
+            55
+          ],
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      ],
+      "title": "Git ownership checks blocked historical sandbox reads in two specific working copies. Command-scoped authorisations were recorded.",
+      "affectedComponents": [
+        "Repository and build"
+      ],
+      "originalText": "Git ownership checks blocked historical sandbox reads in two specific working copies. Command-scoped authorisations were recorded.",
+      "observation": "Git ownership checks blocked historical sandbox reads in two specific working copies. Command-scoped authorisations were recorded.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 190",
+        "audit/repository&build.md lines 41–55",
+        "Operational observation. Scope limited to named repositories. Underlying identities not independently established in the source. No application defect alleged."
+      ],
+      "originalClassification": "HISTORICAL_FINDING",
+      "primaryClassification": "HISTORICAL_FINDING",
+      "documentedStatus": "Operational observation. Scope limited to named repositories. Underlying identities not independently established in the source. No application defect alleged.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "Operational observation. Scope limited to named repositories. Underlying identities not independently established in the source. No application defect alleged."
+      ],
+      "limitations": [
+        "Operational observation. Scope limited to named repositories. Underlying identities not independently established in the source. No application defect alleged.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "E",
+      "relatedRawIds": [],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S11-017",
+        "Original ID": "AI-F11",
+        "Location": "Operational observation, 41–55",
+        "Component and documented observation or consequence": "Git ownership checks blocked historical sandbox reads in two specific working copies. Command-scoped authorisations were recorded.",
+        "Primary evidence": "HISTORICAL_FINDING",
+        "Status, support and relationship": "Operational observation. Scope limited to named repositories. Underlying identities not independently established in the source. No application defect alleged.",
+        "_context": {
+          "reportLine": 190,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S11-017 | AI-F11 | Operational observation, 41–55 | Git ownership checks blocked historical sandbox reads in two specific working copies. Command-scoped authorisations were recorded. | HISTORICAL_FINDING | Operational observation. Scope limited to named repositories. Underlying identities not independently established in the source. No application defect alleged. |",
+          "section": "### S11 — audit/repository&build.md",
+          "notes": [
+            "KEEP entries record positive observations at the audit baseline. Their cited architectural feature is the supporting evidence available in this source."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S11-018",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S11",
+          "path": "audit/repository&build.md",
+          "heading": "LATER",
+          "lines": [
+            57,
+            58
+          ],
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      ],
+      "title": "Dependency/platform upgrade decision deferred.",
+      "affectedComponents": [
+        "Repository and build"
+      ],
+      "originalText": "Dependency/platform upgrade decision deferred.",
+      "observation": "Dependency/platform upgrade decision deferred.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 191",
+        "audit/repository&build.md lines 57–58",
+        "Later. Related RAW-S11-014 and S12. No independent approval record supplied."
+      ],
+      "originalClassification": "DOCUMENTED_DEFERRAL",
+      "primaryClassification": "DOCUMENTED_DEFERRAL",
+      "documentedStatus": "Later. Related RAW-S11-014 and S12. No independent approval record supplied.",
+      "potentialSupersession": [
+        "- RAW-S01-034/053, RAW-S07-020–024 and RAW-S11-018 preserve source deferrals or scope directions. RAW-S01-054–059 preserve pending ADR proposals. Separate approval evidence remains unavailable where indicated.",
+        "Later. Related RAW-S11-014 and S12. No independent approval record supplied."
+      ],
+      "overlapAndIssues": [
+        "Later. Related RAW-S11-014 and S12. No independent approval record supplied."
+      ],
+      "limitations": [
+        "Later. Related RAW-S11-014 and S12. No independent approval record supplied.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "D",
+      "relatedRawIds": [
+        "RAW-S11-014"
+      ],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S11-018",
+        "Original ID": "—",
+        "Location": "LATER, 57–58",
+        "Component and documented observation or consequence": "Dependency/platform upgrade decision deferred.",
+        "Primary evidence": "DOCUMENTED_DEFERRAL",
+        "Status, support and relationship": "Later. Related RAW-S11-014 and S12. No independent approval record supplied.",
+        "_context": {
+          "reportLine": 191,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S11-018 | — | LATER, 57–58 | Dependency/platform upgrade decision deferred. | DOCUMENTED_DEFERRAL | Later. Related RAW-S11-014 and S12. No independent approval record supplied. |",
+          "section": "### S11 — audit/repository&build.md",
+          "notes": [
+            "KEEP entries record positive observations at the audit baseline. Their cited architectural feature is the supporting evidence available in this source."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Repository and build audit baseline"
+        }
+      }
+    }
+  ]
+}

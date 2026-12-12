@@ -1,0 +1,84 @@
+## SECTION 1 — Repository baseline
+
+AI-0.5.6-A.1 — Architectural Findings Source Discovery. The read-only discovery is complete. The repository contains 11 architecture audit files, including a dated Order implementation ledger. GitHub issues #8–#11 preserve evidence attributed to AI-015 at the inspected commit. The full AI-015 assessment was not located.
+
+| Baseline item | Observed value |
+|---|---|
+| Working directory | C:\Development\kafka-implementation-master |
+| Branch | master |
+| HEAD | 95cc44656bd96d896f29429e7eeb39b20527d63c |
+| Working tree | Clean. No staged, unstaged, or untracked entries reported. |
+| Tracking branch | origin/master, with no divergence reported against the local tracking ref. |
+
+Initial Git commands returned exit code 1 because Git detected different repository ownership under the sandbox account. The successful checks used the repository-specific, command-scoped -c safe.directory=C:/Development/kafka-implementation-master exception documented in audit/repository&build.md. The status command used --no-optional-locks. Baseline status and HEAD checks returned 0.
+
+## SECTION 2 — Architectural source inventory
+
+The S numbers are inventory references. Status entries record what each source documents at its own baseline.
+
+### Repository audits and planning
+
+| ID | Repository-relative source | Type and scope | Findings and supporting evidence | Documented resolution and potential supersession |
+|---|---|---|---|---|
+| S01 | audit/cross-service-architecture&deployment-integration.md | System audit covering saga workflow, contracts, reliability, Gateway/Eureka, deployment and testing | Yes. CSA register, event ownership and failure matrices, and an explicit distinction between source-confirmed observations, risks and verification gaps. The 6 December follow-up identifies specific source and configuration evidence. | October baseline plus targeted December updates for Order outbox, Kafka wire compatibility, Payment/Inventory transaction safety and DLT provisioning. S02 and S17–S20 refine selected portions. |
+| S02 | audit/order-service.md | Architecture audit and implementation ledger covering Order state, idempotency, locking, persistence, outbox, Kafka recovery and reconciliation | Yes. Finding-to-status matrix, production classes, named tests and historical regression results with scope limits. | Records limited closure of CSA-04A.8 and CSA-04A.9 and supersedes the original Order consumer-claim and local dual-write findings. Records automatic dispatch and causal replay/reconciliation gaps separately. S17–S19 carry forward dispatch and integrated verification at the inspected HEAD. |
+| S03 | audit/payment-service.md | Service audit covering the payment model, business idempotency, transaction boundaries, DB/Kafka consistency, retry, DLT, contracts and configuration | Yes. Code excerpts, processing flows, named configuration and failure scenarios. | Audit marked complete. Remediation is mostly proposed. S01 refreshes selected transaction, publication and wire-compatibility observations in December. |
+| S04 | audit/inventory-service.md | Service audit covering stock reservation, locking, processed-event claims, outbox, failure classification and Kafka configuration | Yes. Transaction and locking walkthroughs, code/configuration examples and proposed failure tests. | Phase 0 baseline and proposed actions. S01 refreshes shared transaction risks. S20 refines the persistence question and records the runtime hypotheses separately. |
+| S05 | audit/notification-service.md | Service audit covering subscriptions, persistence and idempotency, retry/DLT, serialization, profiles and observability | Yes. Listener, producer and configuration examples, including a dated source comparison for the subscription mismatch. | The 6 December AI-001-05 follow-up refreshes the specific N-01 subscription mismatch. The broader Phase 0 register has no corresponding implementation ledger. |
+| S06 | audit/infrastructure&kafka-integration.md | Infrastructure and Kafka audit covering Compose, MySQL setup, topic provisioning, producer/consumer factories, serialization and configuration ownership | Yes. Input-file scope, INF register, topology tables, configuration matrix and proposed failure tests. | Phase 0 audit complete with runtime and profile checks listed as outstanding. S01 refreshes selected compatibility and DLT observations. S02 supersedes older Order-specific assumptions where its evidence applies. |
+| S07 | audit/shared-events.md | Contract audit covering metadata, event versions, event topology, mapper ownership and DLT constants | Yes. Named contract classes, constants and usage observations, plus a historical recompilation claim. | Records the event-version inheritance fix and explicit LATER and DO NOT CHANGE YET decisions. S01 and S06 provide later topology and wire-compatibility context. |
+| S08 | audit/api-gateway.md | Gateway audit covering routing and discovery, API boundaries, rate limiting, profiles, build, readiness and observability | Yes. AG findings backed by source, POM and Compose examples, with some cross-layer behaviour flagged for verification. | Proposes Phase 1 work and explicitly places authentication in planned scope. S01 overlaps on deployment and routing. No full later closure record located. |
+| S09 | audit/eureka-server.md | Discovery audit covering BOM ownership, profiles, health/readiness, container policy, tracing and local versus production assumptions | Yes. Reviewed-file list, configuration and POM examples, EU finding register and local/production distinctions. | Phase 0 complete with Phase 1 actions recorded. S01 adds integrated discovery and deployment context. No full later closure record located. |
+| S10 | audit/observability.md | Cross-cutting audit covering metrics, alerts, tracing, logging, dashboards and deployment configuration | Yes. OBS register and cross-service matrix based on supplied service and monitoring configuration, with proposed operational tests. | Historical findings and technology decisions, including deferred tooling. No comprehensive later implementation ledger located. |
+| S11 | audit/repository&build.md | Build audit covering modules, wrappers, version ownership and an operational Git ownership observation | Yes. Repository structure observations, named follow-ups and the AI-F11 operational record. | The historical missing-root-wrapper observation is superseded by the checked-in root wrapper. The platform upgrade is listed under LATER. AI-F11 is an operational observation. |
+| S12 | SYSTEM_IMPROVE_ROADMAP.md | Engineering roadmap covering Phase 0 review, reliability, testing, security, deployment, operations and proposed ADRs | Yes, mixed with planned work. Includes current-state notes, audit questions, checklists and links to Order dispatch evidence. | December reconciliation updates selected Order statements. Unchecked checklist items and proposed ADRs require separate evidence before they establish current status or approval. |
+
+### Architecture references and history
+
+| ID | Source | Type and scope | Findings and supporting evidence | Documented resolution and potential supersession |
+|---|---|---|---|---|
+| S13 | README.md | System overview covering services, Kafka saga, deployment and production-readiness roadmap | High-level capability statements and planned improvements. Descriptive diagrams and examples. | No item-level closure ledger. Use the dated audits and production source for specific guarantees. |
+| S14 | setup/docs/architecture.md | Repository and deployment map | No findings register. Provides a directory and event-class tree. | No closure status. Current repository paths and deployment configuration govern where the map has drifted. |
+| S15a–c | payment-service/diagram.md, inventory-service/diagram.md, notification-service/diagram.md | Service diagrams covering payment publication, stock outcomes and notification flow | No findings or verification evidence. Show intended workflow relationships. | No closure status. Read with the service audits, particularly S05 for actual Notification subscription evidence. |
+| S16 | Git history, 6e8adc3, merged in 4f9d431 | Dated architecture documentation reconciliation | Yes. The commit diff identifies the additions and revisions in the roadmap and selected audits. | Establishes which statements were revised on 6 December. The diff supplies documentation provenance. |
+| S22a–b | 92a2842^:setup/docs/roadmap.md, 92a2842^:setup/docs/saga-flows.md | Retired modernization roadmap and saga diagram | Historical milestones and schematic workflow. No runtime evidence identified. | Removed when the comprehensive service audits were introduced. The current roadmap and cross-service audit provide later context. |
+| S22c–g | 66079e4^:order-service/saga-flow.md, 4ce2ebd^:kafka-setup/Instructions.md, 4ce2ebd^:kafka-setup/kafka-configs.md, 5c8c58d^:order-service/project_structure.md, 6da7d94^:architecture.md | Retired Order saga and structure documents, Kafka setup notes, and early system topology | Historical orientation and setup material. No independent closure evidence identified. | Removed as the repository evolved. Current module paths, Compose configuration and audits provide later context. Git history also records the audits/ → audit/ and IMPROVE_ROADMAP.md → SYSTEM_IMPROVE_ROADMAP.md renames. |
+
+### Externally maintained evidence
+
+| ID | Available reference | Type and scope | Findings and supporting evidence | Documented resolution and potential supersession |
+|---|---|---|---|---|
+| S17 | GitHub #8 (https://github.com/timoteidumitru/kafka-implementation/issues/8) | Order automatic-publication epic | AI-015 excerpts and commit-pinned production links support atomic outbox persistence and the missing automatic invocation path. Identifies a downstream decoding question. | Open, pending implementation and integrated verification. Restates selected AI-001-01, AI-002 and CSA-21 evidence at the inspected HEAD. |
+| S18 | GitHub #9 (https://github.com/timoteidumitru/kafka-implementation/issues/9) | Automatic dispatch implementation assignment | AI-015 summary, named source files, failure windows and a Docker schema-policy reference. | Open, pending implementation authorisation. Carries the dispatch finding into a scoped assignment. |
+| S19 | GitHub #10 (https://github.com/timoteidumitru/kafka-implementation/issues/10) | Integrated Order publication and recovery verification | AI-015 summary distinguishes component tests and direct state updates from normal HTTP-to-MySQL-to-Kafka evidence. Also records the downstream compatibility and schema-policy verification gaps. | Open and explicitly blocked by #9. The issue contains proposed verification criteria and no integrated result. |
+| S20 | GitHub #11 (https://github.com/timoteidumitru/kafka-implementation/issues/11) | Inventory duplicate-processing and transaction investigation | AI-015 summary with named production files, transaction boundaries and hypotheses about JPA marker semantics, duplicate delivery, retry and asynchronous publication. | Open, pending execution authorisation. Refines AI-001-03, AI-010 and CSA-18/19. Records no confirmed duplicate stock reservation. |
+| S21 | GitHub #12 and final acceptance (https://github.com/timoteidumitru/kafka-implementation/issues/12#issuecomment-7639188173) | AI-0.5.5 backlog governance verification | Issue history records owner-side checks, independent review, classification corrections and the manual WIP capacity limitation. | Closed and accepted within governance scope. The thread records the preserved status of the representative issues and leaves broader integration lifecycle verification outside its completed scope. |
+
+## SECTION 3 — Source authority and potential supersession
+
+- Use the evidence closest to the claim. Production source, repository queries, migrations and effective configuration govern checked-in behaviour. Test source and results support the assertions actually exercised. Runtime observations establish deployed behaviour. Approved decisions establish intended design. Audit dates, baseline commits and scope determine how far a later document supersedes an earlier one.
+- Order persistence and automatic publication have distinct evidence. The Order ledger supersedes the October snapshot’s absence of local transactional outbox persistence and the earlier consumer-claim implementation. The December audit follow-up and GitHub #8–#10 preserve the separate automatic dispatch and integrated verification gaps. At this HEAD, a targeted production search found claimPendingBatch at its declaration and found the scheduler calling expired-lease recovery. Order publication epic (https://github.com/timoteidumitru/kafka-implementation/issues/8)
+- The later reviews are selective. The December follow-up revisits wire compatibility, Payment/Inventory transaction safety, DLT provisioning and the Notification subscription mismatch. The Inventory issue gives more specific persistence hypotheses without demonstrating a duplicate stock reservation. The Order Compose setting update and application profile setting validate were both present at HEAD. Their deployed effect was outside this discovery. Inventory investigation (https://github.com/timoteidumitru/kafka-implementation/issues/11) · Integrated verification assignment (https://github.com/timoteidumitru/kafka-implementation/issues/10)
+- Deferral records carry different levels of authority. The audits and roadmap preserve intentional scope decisions and proposals, including public-facing authentication, shared-event standardization and platform upgrades. The Order ledger records conservative replay handling as an intentional safety boundary. Issue #12 explicitly records acceptance of manual WIP capacity management. No standalone approval register was located for the broader architectural deferrals. Backlog governance acceptance (https://github.com/timoteidumitru/kafka-implementation/issues/12#issuecomment-7639188173)
+
+## SECTION 4 — Missing or inaccessible evidence
+
+| Evidence | Discovery result |
+|---|---|
+| Full AI-015 — Representative Backlog Finding Revalidation | No standalone report was located in the worktree, available local Git history, repository issue search or accessible Pages search. GitHub #8–#11 preserve extracts and references. The original report location, complete scope and any findings omitted from those issues remain unknown. |
+| Original AI-001, AI-002 and AI-010 investigation records | Later audits and issues cite these identifiers. Standalone original records were not identified in the inspected sources. |
+| Approved ADRs and deferral sign-offs | The roadmap lists candidate ADRs and the audits record scope decisions. A separate ADR collection or comprehensive approval record was not located. |
+| Live GitHub Project records and owner-side evidence | Issue #12 preserves owner-side observations, review and acceptance. Live Project fields and the cited screenshots were not independently retrieved during this discovery. |
+| Runtime and original test artifacts | The audits cite historical test outcomes and describe outstanding runtime checks. Original run artifacts and deployed evidence for broker interoperability, effective profiles, DLT/offset behaviour and end-to-end outbox publication were not inspected. |
+
+## SECTION 5 — Discovery limitations
+
+This inventory covers the checked-out repository, relevant history reachable from available local refs, repository-scoped GitHub issues and targeted searches of accessible Pages. It cannot establish completeness across private conversations, unlinked artifacts, or other external stores. An evidence gap leaves the corresponding claim unverified.
+
+Verification was limited to read-only inspection. No builds, tests, migrations, broker checks or container operations ran. Historical test results remain attributed to their source. No final priorities or migration dispositions were assigned.
+
+## SECTION 6 — Final repository integrity verification
+
+The Git working tree remained unchanged and clean. The final check reported master...origin/master, the same HEAD 95cc44656bd96d896f29429e7eeb39b20527d63c, and no staged, unstaged or untracked entries. Git status, HEAD resolution, the unstaged diff and the staged diff each returned exit code 0.
+
+No repository files, persistent configuration, branches, commits, GitHub issues or GitHub Project records were modified. The assignment ended at source discovery.
