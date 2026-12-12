@@ -1,0 +1,1695 @@
+{
+  "schemaVersion": "1.0.0",
+  "batchId": "S07-batch-001",
+  "assignmentId": "AI-0.5.6-B.1",
+  "sourceGroupId": "S07",
+  "originalReportReference": "audit/findings/evidence/B1-continuation-01.txt",
+  "originalReportSha256": "4803478AA70773DDC2A94B5BD9B51D45B3A87D8240B7E652336C1DF7A2681B95",
+  "extractionCommit": "95cc44656bd96d896f29429e7eeb39b20527d63c",
+  "persistenceBaseCommit": "95cc44656bd96d896f29429e7eeb39b20527d63c",
+  "continuationCommit": null,
+  "reviewReference": null,
+  "coverage": "B1-continuation-01.txt lines 143–166 inclusive, S07 complete register",
+  "recordCount": 24,
+  "limitations": [
+    "No post-import review or subsequent restart commit yet. See report sections 4–7 for overlap, issue boundaries, chronology and limitations.",
+    "Empty arrays mean no separate entries extracted. Mixed fields are preserved together. Dates and component detail may exist only in source prose. ME-01 through ME-05 apply where relevant."
+  ],
+  "occurrences": [
+    {
+      "rawId": "RAW-S07-001",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S07",
+          "path": "audit/shared-events.md",
+          "heading": "KEEP",
+          "lines": [
+            4,
+            5
+          ],
+          "historicalBaseline": "Phase 0 audit"
+        }
+      ],
+      "title": "Shared Events is a small dedicated contract module.",
+      "affectedComponents": [
+        "Shared Events"
+      ],
+      "originalText": "Shared Events is a small dedicated contract module.",
+      "observation": "Shared Events is a small dedicated contract module.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 143",
+        "audit/shared-events.md lines 4–5",
+        "Keep. Module boundary cited. Related S11 and S01 system map."
+      ],
+      "originalClassification": "SOURCE_OBSERVATION",
+      "primaryClassification": "SOURCE_OBSERVATION",
+      "documentedStatus": "Keep. Module boundary cited. Related S11 and S01 system map.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "| Apparent duplicate | RAW-S07-001/002 and RAW-S11-004/010 | Same module and package observations in different audits. Retain both occurrences. |",
+        "Keep. Module boundary cited. Related S11 and S01 system map."
+      ],
+      "limitations": [
+        "Keep. Module boundary cited. Related S11 and S01 system map.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S07-001",
+        "Original ID": "—",
+        "Location": "KEEP, 4–5",
+        "Component and documented observation or consequence": "Shared Events is a small dedicated contract module.",
+        "Primary evidence": "SOURCE_OBSERVATION",
+        "Status, support and relationship": "Keep. Module boundary cited. Related S11 and S01 system map.",
+        "_context": {
+          "reportLine": 143,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S07-001 | — | KEEP, 4–5 | Shared Events is a small dedicated contract module. | SOURCE_OBSERVATION | Keep. Module boundary cited. Related S11 and S01 system map. |",
+          "section": "### S07 — audit/shared-events.md",
+          "notes": [
+            "All source statuses below refer to the Phase 0 audit. KEEP entries record positive source observations with no adverse consequence stated."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Phase 0 audit"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S07-002",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S07",
+          "path": "audit/shared-events.md",
+          "heading": "KEEP",
+          "lines": [
+            7,
+            7
+          ],
+          "historicalBaseline": "Phase 0 audit"
+        }
+      ],
+      "title": "Event contracts grouped by domain.",
+      "affectedComponents": [
+        "Shared Events"
+      ],
+      "originalText": "Event contracts grouped by domain.",
+      "observation": "Event contracts grouped by domain.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 144",
+        "audit/shared-events.md lines 7",
+        "Keep. Package layout cited. Related S11."
+      ],
+      "originalClassification": "SOURCE_OBSERVATION",
+      "primaryClassification": "SOURCE_OBSERVATION",
+      "documentedStatus": "Keep. Package layout cited. Related S11.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "| Apparent duplicate | RAW-S07-001/002 and RAW-S11-004/010 | Same module and package observations in different audits. Retain both occurrences. |",
+        "Keep. Package layout cited. Related S11."
+      ],
+      "limitations": [
+        "Keep. Package layout cited. Related S11.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S07-002",
+        "Original ID": "—",
+        "Location": "KEEP, 7",
+        "Component and documented observation or consequence": "Event contracts grouped by domain.",
+        "Primary evidence": "SOURCE_OBSERVATION",
+        "Status, support and relationship": "Keep. Package layout cited. Related S11.",
+        "_context": {
+          "reportLine": 144,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S07-002 | — | KEEP, 7 | Event contracts grouped by domain. | SOURCE_OBSERVATION | Keep. Package layout cited. Related S11. |",
+          "section": "### S07 — audit/shared-events.md",
+          "notes": [
+            "All source statuses below refer to the Phase 0 audit. KEEP entries record positive source observations with no adverse consequence stated."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Phase 0 audit"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S07-003",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S07",
+          "path": "audit/shared-events.md",
+          "heading": "KEEP",
+          "lines": [
+            9,
+            9
+          ],
+          "historicalBaseline": "Phase 0 audit"
+        }
+      ],
+      "title": "Contracts use immutable records.",
+      "affectedComponents": [
+        "Shared Events"
+      ],
+      "originalText": "Contracts use immutable records.",
+      "observation": "Contracts use immutable records.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 145",
+        "audit/shared-events.md lines 9",
+        "Keep. Event records cited. Related S01."
+      ],
+      "originalClassification": "SOURCE_OBSERVATION",
+      "primaryClassification": "SOURCE_OBSERVATION",
+      "documentedStatus": "Keep. Event records cited. Related S01.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "Keep. Event records cited. Related S01."
+      ],
+      "limitations": [
+        "Keep. Event records cited. Related S01.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S07-003",
+        "Original ID": "—",
+        "Location": "KEEP, 9",
+        "Component and documented observation or consequence": "Contracts use immutable records.",
+        "Primary evidence": "SOURCE_OBSERVATION",
+        "Status, support and relationship": "Keep. Event records cited. Related S01.",
+        "_context": {
+          "reportLine": 145,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S07-003 | — | KEEP, 9 | Contracts use immutable records. | SOURCE_OBSERVATION | Keep. Event records cited. Related S01. |",
+          "section": "### S07 — audit/shared-events.md",
+          "notes": [
+            "All source statuses below refer to the Phase 0 audit. KEEP entries record positive source observations with no adverse consequence stated."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Phase 0 audit"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S07-004",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S07",
+          "path": "audit/shared-events.md",
+          "heading": "KEEP",
+          "lines": [
+            11,
+            11
+          ],
+          "historicalBaseline": "Phase 0 audit"
+        }
+      ],
+      "title": "Event identity carried as eventId.",
+      "affectedComponents": [
+        "Shared Events"
+      ],
+      "originalText": "Event identity carried as eventId.",
+      "observation": "Event identity carried as eventId.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 146",
+        "audit/shared-events.md lines 11",
+        "Keep. Metadata field cited. Related RAW-S01-088."
+      ],
+      "originalClassification": "SOURCE_OBSERVATION",
+      "primaryClassification": "SOURCE_OBSERVATION",
+      "documentedStatus": "Keep. Metadata field cited. Related RAW-S01-088.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "Keep. Metadata field cited. Related RAW-S01-088."
+      ],
+      "limitations": [
+        "Keep. Metadata field cited. Related RAW-S01-088.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [
+        "RAW-S01-088"
+      ],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S07-004",
+        "Original ID": "—",
+        "Location": "KEEP, 11",
+        "Component and documented observation or consequence": "Event identity carried as eventId.",
+        "Primary evidence": "SOURCE_OBSERVATION",
+        "Status, support and relationship": "Keep. Metadata field cited. Related RAW-S01-088.",
+        "_context": {
+          "reportLine": 146,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S07-004 | — | KEEP, 11 | Event identity carried as eventId. | SOURCE_OBSERVATION | Keep. Metadata field cited. Related RAW-S01-088. |",
+          "section": "### S07 — audit/shared-events.md",
+          "notes": [
+            "All source statuses below refer to the Phase 0 audit. KEEP entries record positive source observations with no adverse consequence stated."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Phase 0 audit"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S07-005",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S07",
+          "path": "audit/shared-events.md",
+          "heading": "KEEP",
+          "lines": [
+            13,
+            13
+          ],
+          "historicalBaseline": "Phase 0 audit"
+        }
+      ],
+      "title": "Correlation carried as correlationId.",
+      "affectedComponents": [
+        "Shared Events"
+      ],
+      "originalText": "Correlation carried as correlationId.",
+      "observation": "Correlation carried as correlationId.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 147",
+        "audit/shared-events.md lines 13",
+        "Keep. Metadata field cited. Related RAW-S01-088 and CSA-14."
+      ],
+      "originalClassification": "SOURCE_OBSERVATION",
+      "primaryClassification": "SOURCE_OBSERVATION",
+      "documentedStatus": "Keep. Metadata field cited. Related RAW-S01-088 and CSA-14.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "Keep. Metadata field cited. Related RAW-S01-088 and CSA-14."
+      ],
+      "limitations": [
+        "Keep. Metadata field cited. Related RAW-S01-088 and CSA-14.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [
+        "RAW-S01-088"
+      ],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S07-005",
+        "Original ID": "—",
+        "Location": "KEEP, 13",
+        "Component and documented observation or consequence": "Correlation carried as correlationId.",
+        "Primary evidence": "SOURCE_OBSERVATION",
+        "Status, support and relationship": "Keep. Metadata field cited. Related RAW-S01-088 and CSA-14.",
+        "_context": {
+          "reportLine": 147,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S07-005 | — | KEEP, 13 | Correlation carried as correlationId. | SOURCE_OBSERVATION | Keep. Metadata field cited. Related RAW-S01-088 and CSA-14. |",
+          "section": "### S07 — audit/shared-events.md",
+          "notes": [
+            "All source statuses below refer to the Phase 0 audit. KEEP entries record positive source observations with no adverse consequence stated."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Phase 0 audit"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S07-006",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S07",
+          "path": "audit/shared-events.md",
+          "heading": "KEEP",
+          "lines": [
+            15,
+            15
+          ],
+          "historicalBaseline": "Phase 0 audit"
+        }
+      ],
+      "title": "Occurrence time carried as occurredAt.",
+      "affectedComponents": [
+        "Shared Events"
+      ],
+      "originalText": "Occurrence time carried as occurredAt.",
+      "observation": "Occurrence time carried as occurredAt.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 148",
+        "audit/shared-events.md lines 15",
+        "Keep. Metadata field cited."
+      ],
+      "originalClassification": "SOURCE_OBSERVATION",
+      "primaryClassification": "SOURCE_OBSERVATION",
+      "documentedStatus": "Keep. Metadata field cited.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "Keep. Metadata field cited."
+      ],
+      "limitations": [
+        "Keep. Metadata field cited.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S07-006",
+        "Original ID": "—",
+        "Location": "KEEP, 15",
+        "Component and documented observation or consequence": "Occurrence time carried as occurredAt.",
+        "Primary evidence": "SOURCE_OBSERVATION",
+        "Status, support and relationship": "Keep. Metadata field cited.",
+        "_context": {
+          "reportLine": 148,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S07-006 | — | KEEP, 15 | Occurrence time carried as occurredAt. | SOURCE_OBSERVATION | Keep. Metadata field cited. |",
+          "section": "### S07 — audit/shared-events.md",
+          "notes": [
+            "All source statuses below refer to the Phase 0 audit. KEEP entries record positive source observations with no adverse consequence stated."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Phase 0 audit"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S07-007",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S07",
+          "path": "audit/shared-events.md",
+          "heading": "KEEP",
+          "lines": [
+            17,
+            17
+          ],
+          "historicalBaseline": "Phase 0 audit"
+        }
+      ],
+      "title": "Producer identity carried as sourceService.",
+      "affectedComponents": [
+        "Shared Events"
+      ],
+      "originalText": "Producer identity carried as sourceService.",
+      "observation": "Producer identity carried as sourceService.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 149",
+        "audit/shared-events.md lines 17",
+        "Keep. Metadata field cited."
+      ],
+      "originalClassification": "SOURCE_OBSERVATION",
+      "primaryClassification": "SOURCE_OBSERVATION",
+      "documentedStatus": "Keep. Metadata field cited.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "Keep. Metadata field cited."
+      ],
+      "limitations": [
+        "Keep. Metadata field cited.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S07-007",
+        "Original ID": "—",
+        "Location": "KEEP, 17",
+        "Component and documented observation or consequence": "Producer identity carried as sourceService.",
+        "Primary evidence": "SOURCE_OBSERVATION",
+        "Status, support and relationship": "Keep. Metadata field cited.",
+        "_context": {
+          "reportLine": 149,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S07-007 | — | KEEP, 17 | Producer identity carried as sourceService. | SOURCE_OBSERVATION | Keep. Metadata field cited. |",
+          "section": "### S07 — audit/shared-events.md",
+          "notes": [
+            "All source statuses below refer to the Phase 0 audit. KEEP entries record positive source observations with no adverse consequence stated."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Phase 0 audit"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S07-008",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S07",
+          "path": "audit/shared-events.md",
+          "heading": "KEEP",
+          "lines": [
+            19,
+            19
+          ],
+          "historicalBaseline": "Phase 0 audit"
+        }
+      ],
+      "title": "orderId is consistent aggregate identity in the reviewed contracts.",
+      "affectedComponents": [
+        "Shared Events"
+      ],
+      "originalText": "orderId is consistent aggregate identity in the reviewed contracts.",
+      "observation": "orderId is consistent aggregate identity in the reviewed contracts.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 150",
+        "audit/shared-events.md lines 19",
+        "Keep. Related RAW-S01-088 and S06 INF-09. Contract evidence does not assert a delivered broker record."
+      ],
+      "originalClassification": "SOURCE_OBSERVATION",
+      "primaryClassification": "SOURCE_OBSERVATION",
+      "documentedStatus": "Keep. Related RAW-S01-088 and S06 INF-09. Contract evidence does not assert a delivered broker record.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "Keep. Related RAW-S01-088 and S06 INF-09. Contract evidence does not assert a delivered broker record."
+      ],
+      "limitations": [
+        "Keep. Related RAW-S01-088 and S06 INF-09. Contract evidence does not assert a delivered broker record.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [
+        "RAW-S01-088"
+      ],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S07-008",
+        "Original ID": "—",
+        "Location": "KEEP, 19",
+        "Component and documented observation or consequence": "orderId is consistent aggregate identity in the reviewed contracts.",
+        "Primary evidence": "SOURCE_OBSERVATION",
+        "Status, support and relationship": "Keep. Related RAW-S01-088 and S06 INF-09. Contract evidence does not assert a delivered broker record.",
+        "_context": {
+          "reportLine": 150,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S07-008 | — | KEEP, 19 | orderId is consistent aggregate identity in the reviewed contracts. | SOURCE_OBSERVATION | Keep. Related RAW-S01-088 and S06 INF-09. Contract evidence does not assert a delivered broker record. |",
+          "section": "### S07 — audit/shared-events.md",
+          "notes": [
+            "All source statuses below refer to the Phase 0 audit. KEEP entries record positive source observations with no adverse consequence stated."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Phase 0 audit"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S07-009",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S07",
+          "path": "audit/shared-events.md",
+          "heading": "KEEP",
+          "lines": [
+            21,
+            21
+          ],
+          "historicalBaseline": "Phase 0 audit"
+        }
+      ],
+      "title": "DomainEvent provides a common abstraction.",
+      "affectedComponents": [
+        "Shared Events"
+      ],
+      "originalText": "DomainEvent provides a common abstraction.",
+      "observation": "DomainEvent provides a common abstraction.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 151",
+        "audit/shared-events.md lines 21",
+        "Keep. Contract type cited. Related S01."
+      ],
+      "originalClassification": "SOURCE_OBSERVATION",
+      "primaryClassification": "SOURCE_OBSERVATION",
+      "documentedStatus": "Keep. Contract type cited. Related S01.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "Keep. Contract type cited. Related S01."
+      ],
+      "limitations": [
+        "Keep. Contract type cited. Related S01.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S07-009",
+        "Original ID": "—",
+        "Location": "KEEP, 21",
+        "Component and documented observation or consequence": "DomainEvent provides a common abstraction.",
+        "Primary evidence": "SOURCE_OBSERVATION",
+        "Status, support and relationship": "Keep. Contract type cited. Related S01.",
+        "_context": {
+          "reportLine": 151,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S07-009 | — | KEEP, 21 | DomainEvent provides a common abstraction. | SOURCE_OBSERVATION | Keep. Contract type cited. Related S01. |",
+          "section": "### S07 — audit/shared-events.md",
+          "notes": [
+            "All source statuses below refer to the Phase 0 audit. KEEP entries record positive source observations with no adverse consequence stated."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Phase 0 audit"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S07-010",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S07",
+          "path": "audit/shared-events.md",
+          "heading": "KEEP",
+          "lines": [
+            23,
+            23
+          ],
+          "historicalBaseline": "Phase 0 audit"
+        }
+      ],
+      "title": "Event version is carried in metadata.",
+      "affectedComponents": [
+        "Shared Events"
+      ],
+      "originalText": "Event version is carried in metadata.",
+      "observation": "Event version is carried in metadata.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 152",
+        "audit/shared-events.md lines 23",
+        "Keep. Field presence is compatible with the version-ownership concern below."
+      ],
+      "originalClassification": "SOURCE_OBSERVATION",
+      "primaryClassification": "SOURCE_OBSERVATION",
+      "documentedStatus": "Keep. Field presence is compatible with the version-ownership concern below.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "Keep. Field presence is compatible with the version-ownership concern below."
+      ],
+      "limitations": [
+        "Keep. Field presence is compatible with the version-ownership concern below.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S07-010",
+        "Original ID": "—",
+        "Location": "KEEP, 23",
+        "Component and documented observation or consequence": "Event version is carried in metadata.",
+        "Primary evidence": "SOURCE_OBSERVATION",
+        "Status, support and relationship": "Keep. Field presence is compatible with the version-ownership concern below.",
+        "_context": {
+          "reportLine": 152,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S07-010 | — | KEEP, 23 | Event version is carried in metadata. | SOURCE_OBSERVATION | Keep. Field presence is compatible with the version-ownership concern below. |",
+          "section": "### S07 — audit/shared-events.md",
+          "notes": [
+            "All source statuses below refer to the Phase 0 audit. KEEP entries record positive source observations with no adverse consequence stated."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Phase 0 audit"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S07-011",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S07",
+          "path": "audit/shared-events.md",
+          "heading": "FIXED DURING AUDIT",
+          "lines": [
+            25,
+            29
+          ],
+          "historicalBaseline": "Phase 0 audit"
+        }
+      ],
+      "title": "EventMetadataFactory no longer automatically inherits upstream version. Audit reports recompilation.",
+      "affectedComponents": [
+        "Shared Events"
+      ],
+      "originalText": "EventMetadataFactory no longer automatically inherits upstream version. Audit reports recompilation.",
+      "observation": "EventMetadataFactory no longer automatically inherits upstream version. Audit reports recompilation.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 153",
+        "audit/shared-events.md lines 25–29",
+        "Fixed during audit. 7357c92 is consistent historical provenance. Compilation artifacts unavailable. Related CSA-15, with narrower scope."
+      ],
+      "originalClassification": "DOCUMENTED_REMEDIATION",
+      "primaryClassification": "DOCUMENTED_REMEDIATION",
+      "documentedStatus": "Fixed during audit. 7357c92 is consistent historical provenance. Compilation artifacts unavailable. Related CSA-15, with narrower scope.",
+      "potentialSupersession": [
+        "- RAW-S07-011 records the version inheritance fix and the audit’s recompilation claim. Version declarations, literal usage and topology standardisation retain separate occurrences."
+      ],
+      "overlapAndIssues": [
+        "| Related but potentially distinct | RAW-S01-019/058, RAW-S07-011/012/013/020 | Factory inheritance fix, version ownership and schema policy have different scopes. |",
+        "Fixed during audit. 7357c92 is consistent historical provenance. Compilation artifacts unavailable. Related CSA-15, with narrower scope."
+      ],
+      "limitations": [
+        "Fixed during audit. 7357c92 is consistent historical provenance. Compilation artifacts unavailable. Related CSA-15, with narrower scope.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "D",
+      "relatedRawIds": [],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S07-011",
+        "Original ID": "—",
+        "Location": "FIXED DURING AUDIT, 25–29",
+        "Component and documented observation or consequence": "EventMetadataFactory no longer automatically inherits upstream version. Audit reports recompilation.",
+        "Primary evidence": "DOCUMENTED_REMEDIATION",
+        "Status, support and relationship": "Fixed during audit. 7357c92 is consistent historical provenance. Compilation artifacts unavailable. Related CSA-15, with narrower scope.",
+        "_context": {
+          "reportLine": 153,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S07-011 | — | FIXED DURING AUDIT, 25–29 | EventMetadataFactory no longer automatically inherits upstream version. Audit reports recompilation. | DOCUMENTED_REMEDIATION | Fixed during audit. 7357c92 is consistent historical provenance. Compilation artifacts unavailable. Related CSA-15, with narrower scope. |",
+          "section": "### S07 — audit/shared-events.md",
+          "notes": [
+            "All source statuses below refer to the Phase 0 audit. KEEP entries record positive source observations with no adverse consequence stated."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Phase 0 audit"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S07-012",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S07",
+          "path": "audit/shared-events.md",
+          "heading": "IMPROVE",
+          "lines": [
+            31,
+            33
+          ],
+          "historicalBaseline": "Phase 0 audit"
+        }
+      ],
+      "title": "Contract-owned version declarations are inconsistent. Only OrderCreatedEvent had a constant in the audit.",
+      "affectedComponents": [
+        "Shared Events"
+      ],
+      "originalText": "Contract-owned version declarations are inconsistent. Only OrderCreatedEvent had a constant in the audit.",
+      "observation": "Contract-owned version declarations are inconsistent. Only OrderCreatedEvent had a constant in the audit.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 154",
+        "audit/shared-events.md lines 31–33",
+        "Improve. Related CSA-15 and S02 literal-version finding."
+      ],
+      "originalClassification": "HISTORICAL_FINDING",
+      "primaryClassification": "HISTORICAL_FINDING",
+      "documentedStatus": "Improve. Related CSA-15 and S02 literal-version finding.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "| Related but potentially distinct | RAW-S01-019/058, RAW-S07-011/012/013/020 | Factory inheritance fix, version ownership and schema policy have different scopes. |",
+        "Improve. Related CSA-15 and S02 literal-version finding."
+      ],
+      "limitations": [
+        "Improve. Related CSA-15 and S02 literal-version finding.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S07-012",
+        "Original ID": "—",
+        "Location": "IMPROVE, 31–33",
+        "Component and documented observation or consequence": "Contract-owned version declarations are inconsistent. Only OrderCreatedEvent had a constant in the audit.",
+        "Primary evidence": "HISTORICAL_FINDING",
+        "Status, support and relationship": "Improve. Related CSA-15 and S02 literal-version finding.",
+        "_context": {
+          "reportLine": 154,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S07-012 | — | IMPROVE, 31–33 | Contract-owned version declarations are inconsistent. Only OrderCreatedEvent had a constant in the audit. | HISTORICAL_FINDING | Improve. Related CSA-15 and S02 literal-version finding. |",
+          "section": "### S07 — audit/shared-events.md",
+          "notes": [
+            "All source statuses below refer to the Phase 0 audit. KEEP entries record positive source observations with no adverse consequence stated."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Phase 0 audit"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S07-013",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S07",
+          "path": "audit/shared-events.md",
+          "heading": "IMPROVE",
+          "lines": [
+            35,
+            36
+          ],
+          "historicalBaseline": "Phase 0 audit"
+        }
+      ],
+      "title": "Listener version literals are scattered and recorded as temporary.",
+      "affectedComponents": [
+        "Shared Events"
+      ],
+      "originalText": "Listener version literals are scattered and recorded as temporary.",
+      "observation": "Listener version literals are scattered and recorded as temporary.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 155",
+        "audit/shared-events.md lines 35–36",
+        "Improve. Related RAW-S07-012 and S02."
+      ],
+      "originalClassification": "HISTORICAL_FINDING",
+      "primaryClassification": "HISTORICAL_FINDING",
+      "documentedStatus": "Improve. Related RAW-S07-012 and S02.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "| Related but potentially distinct | RAW-S01-019/058, RAW-S07-011/012/013/020 | Factory inheritance fix, version ownership and schema policy have different scopes. |",
+        "Improve. Related RAW-S07-012 and S02."
+      ],
+      "limitations": [
+        "Improve. Related RAW-S07-012 and S02.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [
+        "RAW-S07-012"
+      ],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S07-013",
+        "Original ID": "—",
+        "Location": "IMPROVE, 35–36",
+        "Component and documented observation or consequence": "Listener version literals are scattered and recorded as temporary.",
+        "Primary evidence": "HISTORICAL_FINDING",
+        "Status, support and relationship": "Improve. Related RAW-S07-012 and S02.",
+        "_context": {
+          "reportLine": 155,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S07-013 | — | IMPROVE, 35–36 | Listener version literals are scattered and recorded as temporary. | HISTORICAL_FINDING | Improve. Related RAW-S07-012 and S02. |",
+          "section": "### S07 — audit/shared-events.md",
+          "notes": [
+            "All source statuses below refer to the Phase 0 audit. KEEP entries record positive source observations with no adverse consequence stated."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Phase 0 audit"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S07-014",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S07",
+          "path": "audit/shared-events.md",
+          "heading": "INVESTIGATE",
+          "lines": [
+            38,
+            39
+          ],
+          "historicalBaseline": "Phase 0 audit"
+        }
+      ],
+      "title": "Value of EventType is unclear.",
+      "affectedComponents": [
+        "Shared Events"
+      ],
+      "originalText": "Value of EventType is unclear.",
+      "observation": "Value of EventType is unclear.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 156",
+        "audit/shared-events.md lines 38–39",
+        "Investigate. No redundancy established. Related RAW-S01-081 and RAW-S07-021."
+      ],
+      "originalClassification": "VERIFICATION_GAP",
+      "primaryClassification": "VERIFICATION_GAP",
+      "documentedStatus": "Investigate. No redundancy established. Related RAW-S01-081 and RAW-S07-021.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "Investigate. No redundancy established. Related RAW-S01-081 and RAW-S07-021."
+      ],
+      "limitations": [
+        "Investigate. No redundancy established. Related RAW-S01-081 and RAW-S07-021.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [
+        "RAW-S01-081",
+        "RAW-S07-021"
+      ],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S07-014",
+        "Original ID": "—",
+        "Location": "INVESTIGATE, 38–39",
+        "Component and documented observation or consequence": "Value of EventType is unclear.",
+        "Primary evidence": "VERIFICATION_GAP",
+        "Status, support and relationship": "Investigate. No redundancy established. Related RAW-S01-081 and RAW-S07-021.",
+        "_context": {
+          "reportLine": 156,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S07-014 | — | INVESTIGATE, 38–39 | Value of EventType is unclear. | VERIFICATION_GAP | Investigate. No redundancy established. Related RAW-S01-081 and RAW-S07-021. |",
+          "section": "### S07 — audit/shared-events.md",
+          "notes": [
+            "All source statuses below refer to the Phase 0 audit. KEEP entries record positive source observations with no adverse consequence stated."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Phase 0 audit"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S07-015",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S07",
+          "path": "audit/shared-events.md",
+          "heading": "INVESTIGATE",
+          "lines": [
+            41,
+            41
+          ],
+          "historicalBaseline": "Phase 0 audit"
+        }
+      ],
+      "title": "Compare shared factory with service-level mapper ownership.",
+      "affectedComponents": [
+        "Shared Events"
+      ],
+      "originalText": "Compare shared factory with service-level mapper ownership.",
+      "observation": "Compare shared factory with service-level mapper ownership.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 157",
+        "audit/shared-events.md lines 41",
+        "Investigate. Named mapper configurations cited. Related S02/S06/S11."
+      ],
+      "originalClassification": "VERIFICATION_GAP",
+      "primaryClassification": "VERIFICATION_GAP",
+      "documentedStatus": "Investigate. Named mapper configurations cited. Related S02/S06/S11.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "Investigate. Named mapper configurations cited. Related S02/S06/S11."
+      ],
+      "limitations": [
+        "Investigate. Named mapper configurations cited. Related S02/S06/S11.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S07-015",
+        "Original ID": "—",
+        "Location": "INVESTIGATE, 41",
+        "Component and documented observation or consequence": "Compare shared factory with service-level mapper ownership.",
+        "Primary evidence": "VERIFICATION_GAP",
+        "Status, support and relationship": "Investigate. Named mapper configurations cited. Related S02/S06/S11.",
+        "_context": {
+          "reportLine": 157,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S07-015 | — | INVESTIGATE, 41 | Compare shared factory with service-level mapper ownership. | VERIFICATION_GAP | Investigate. Named mapper configurations cited. Related S02/S06/S11. |",
+          "section": "### S07 — audit/shared-events.md",
+          "notes": [
+            "All source statuses below refer to the Phase 0 audit. KEEP entries record positive source observations with no adverse consequence stated."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Phase 0 audit"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S07-016",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S07",
+          "path": "audit/shared-events.md",
+          "heading": "INVESTIGATE",
+          "lines": [
+            43,
+            43
+          ],
+          "historicalBaseline": "Phase 0 audit"
+        }
+      ],
+      "title": "PaymentRequestedEvent had no apparent usages.",
+      "affectedComponents": [
+        "Shared Events"
+      ],
+      "originalText": "PaymentRequestedEvent had no apparent usages.",
+      "observation": "PaymentRequestedEvent had no apparent usages.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 158",
+        "audit/shared-events.md lines 43",
+        "Investigate. Full usage evidence unavailable. Related CSA-10/17."
+      ],
+      "originalClassification": "VERIFICATION_GAP",
+      "primaryClassification": "VERIFICATION_GAP",
+      "documentedStatus": "Investigate. Full usage evidence unavailable. Related CSA-10/17.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "Investigate. Full usage evidence unavailable. Related CSA-10/17."
+      ],
+      "limitations": [
+        "Investigate. Full usage evidence unavailable. Related CSA-10/17.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S07-016",
+        "Original ID": "—",
+        "Location": "INVESTIGATE, 43",
+        "Component and documented observation or consequence": "PaymentRequestedEvent had no apparent usages.",
+        "Primary evidence": "VERIFICATION_GAP",
+        "Status, support and relationship": "Investigate. Full usage evidence unavailable. Related CSA-10/17.",
+        "_context": {
+          "reportLine": 158,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S07-016 | — | INVESTIGATE, 43 | PaymentRequestedEvent had no apparent usages. | VERIFICATION_GAP | Investigate. Full usage evidence unavailable. Related CSA-10/17. |",
+          "section": "### S07 — audit/shared-events.md",
+          "notes": [
+            "All source statuses below refer to the Phase 0 audit. KEEP entries record positive source observations with no adverse consequence stated."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Phase 0 audit"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S07-017",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S07",
+          "path": "audit/shared-events.md",
+          "heading": "INVESTIGATE",
+          "lines": [
+            45,
+            45
+          ],
+          "historicalBaseline": "Phase 0 audit"
+        }
+      ],
+      "title": "InventoryReserveRequestedEvent had no apparent usages.",
+      "affectedComponents": [
+        "Shared Events"
+      ],
+      "originalText": "InventoryReserveRequestedEvent had no apparent usages.",
+      "observation": "InventoryReserveRequestedEvent had no apparent usages.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 159",
+        "audit/shared-events.md lines 45",
+        "Investigate. Full usage evidence unavailable. Related CSA-10/17."
+      ],
+      "originalClassification": "VERIFICATION_GAP",
+      "primaryClassification": "VERIFICATION_GAP",
+      "documentedStatus": "Investigate. Full usage evidence unavailable. Related CSA-10/17.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "Investigate. Full usage evidence unavailable. Related CSA-10/17."
+      ],
+      "limitations": [
+        "Investigate. Full usage evidence unavailable. Related CSA-10/17.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S07-017",
+        "Original ID": "—",
+        "Location": "INVESTIGATE, 45",
+        "Component and documented observation or consequence": "InventoryReserveRequestedEvent had no apparent usages.",
+        "Primary evidence": "VERIFICATION_GAP",
+        "Status, support and relationship": "Investigate. Full usage evidence unavailable. Related CSA-10/17.",
+        "_context": {
+          "reportLine": 159,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S07-017 | — | INVESTIGATE, 45 | InventoryReserveRequestedEvent had no apparent usages. | VERIFICATION_GAP | Investigate. Full usage evidence unavailable. Related CSA-10/17. |",
+          "section": "### S07 — audit/shared-events.md",
+          "notes": [
+            "All source statuses below refer to the Phase 0 audit. KEEP entries record positive source observations with no adverse consequence stated."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Phase 0 audit"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S07-018",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S07",
+          "path": "audit/shared-events.md",
+          "heading": "INVESTIGATE",
+          "lines": [
+            47,
+            47
+          ],
+          "historicalBaseline": "Phase 0 audit"
+        }
+      ],
+      "title": "DLT constants had no direct Java usages.",
+      "affectedComponents": [
+        "Shared Events"
+      ],
+      "originalText": "DLT constants had no direct Java usages.",
+      "observation": "DLT constants had no direct Java usages.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 160",
+        "audit/shared-events.md lines 47",
+        "Investigate. Literal/derived destination semantics remain separate. Related S02/S06."
+      ],
+      "originalClassification": "VERIFICATION_GAP",
+      "primaryClassification": "VERIFICATION_GAP",
+      "documentedStatus": "Investigate. Literal/derived destination semantics remain separate. Related S02/S06.",
+      "potentialSupersession": [],
+      "overlapAndIssues": [
+        "Investigate. Literal/derived destination semantics remain separate. Related S02/S06."
+      ],
+      "limitations": [
+        "Investigate. Literal/derived destination semantics remain separate. Related S02/S06.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S07-018",
+        "Original ID": "—",
+        "Location": "INVESTIGATE, 47",
+        "Component and documented observation or consequence": "DLT constants had no direct Java usages.",
+        "Primary evidence": "VERIFICATION_GAP",
+        "Status, support and relationship": "Investigate. Literal/derived destination semantics remain separate. Related S02/S06.",
+        "_context": {
+          "reportLine": 160,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S07-018 | — | INVESTIGATE, 47 | DLT constants had no direct Java usages. | VERIFICATION_GAP | Investigate. Literal/derived destination semantics remain separate. Related S02/S06. |",
+          "section": "### S07 — audit/shared-events.md",
+          "notes": [
+            "All source statuses below refer to the Phase 0 audit. KEEP entries record positive source observations with no adverse consequence stated."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Phase 0 audit"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S07-019",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S07",
+          "path": "audit/shared-events.md",
+          "heading": "INVESTIGATE",
+          "lines": [
+            49,
+            49
+          ],
+          "historicalBaseline": "Phase 0 audit"
+        }
+      ],
+      "title": "Exact event topology needs verification.",
+      "affectedComponents": [
+        "Shared Events"
+      ],
+      "originalText": "Exact event topology needs verification.",
+      "observation": "Exact event topology needs verification.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 161",
+        "audit/shared-events.md lines 49",
+        "Investigate. S01/S06 later provide reviewed topology with runtime limits."
+      ],
+      "originalClassification": "VERIFICATION_GAP",
+      "primaryClassification": "VERIFICATION_GAP",
+      "documentedStatus": "Investigate. S01/S06 later provide reviewed topology with runtime limits.",
+      "potentialSupersession": [
+        "Investigate. S01/S06 later provide reviewed topology with runtime limits."
+      ],
+      "overlapAndIssues": [
+        "Investigate. S01/S06 later provide reviewed topology with runtime limits."
+      ],
+      "limitations": [
+        "Investigate. S01/S06 later provide reviewed topology with runtime limits.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "O",
+      "relatedRawIds": [],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S07-019",
+        "Original ID": "—",
+        "Location": "INVESTIGATE, 49",
+        "Component and documented observation or consequence": "Exact event topology needs verification.",
+        "Primary evidence": "VERIFICATION_GAP",
+        "Status, support and relationship": "Investigate. S01/S06 later provide reviewed topology with runtime limits.",
+        "_context": {
+          "reportLine": 161,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S07-019 | — | INVESTIGATE, 49 | Exact event topology needs verification. | VERIFICATION_GAP | Investigate. S01/S06 later provide reviewed topology with runtime limits. |",
+          "section": "### S07 — audit/shared-events.md",
+          "notes": [
+            "All source statuses below refer to the Phase 0 audit. KEEP entries record positive source observations with no adverse consequence stated."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Phase 0 audit"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S07-020",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S07",
+          "path": "audit/shared-events.md",
+          "heading": "LATER",
+          "lines": [
+            51,
+            53
+          ],
+          "historicalBaseline": "Phase 0 audit"
+        }
+      ],
+      "title": "Standardise version declarations after understanding topology.",
+      "affectedComponents": [
+        "Shared Events"
+      ],
+      "originalText": "Standardise version declarations after understanding topology.",
+      "observation": "Standardise version declarations after understanding topology.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 162",
+        "audit/shared-events.md lines 51–53",
+        "Conditional deferral recorded. Related RAW-S07-012/019 and CSA-15."
+      ],
+      "originalClassification": "DOCUMENTED_DEFERRAL",
+      "primaryClassification": "DOCUMENTED_DEFERRAL",
+      "documentedStatus": "Conditional deferral recorded. Related RAW-S07-012/019 and CSA-15.",
+      "potentialSupersession": [
+        "- RAW-S01-034/053, RAW-S07-020–024 and RAW-S11-018 preserve source deferrals or scope directions. RAW-S01-054–059 preserve pending ADR proposals. Separate approval evidence remains unavailable where indicated."
+      ],
+      "overlapAndIssues": [
+        "| Related but potentially distinct | RAW-S01-019/058, RAW-S07-011/012/013/020 | Factory inheritance fix, version ownership and schema policy have different scopes. |",
+        "Conditional deferral recorded. Related RAW-S07-012/019 and CSA-15."
+      ],
+      "limitations": [
+        "Conditional deferral recorded. Related RAW-S07-012/019 and CSA-15.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "D",
+      "relatedRawIds": [
+        "RAW-S07-012",
+        "RAW-S07-019"
+      ],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S07-020",
+        "Original ID": "—",
+        "Location": "LATER, 51–53",
+        "Component and documented observation or consequence": "Standardise version declarations after understanding topology.",
+        "Primary evidence": "DOCUMENTED_DEFERRAL",
+        "Status, support and relationship": "Conditional deferral recorded. Related RAW-S07-012/019 and CSA-15.",
+        "_context": {
+          "reportLine": 162,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S07-020 | — | LATER, 51–53 | Standardise version declarations after understanding topology. | DOCUMENTED_DEFERRAL | Conditional deferral recorded. Related RAW-S07-012/019 and CSA-15. |",
+          "section": "### S07 — audit/shared-events.md",
+          "notes": [
+            "All source statuses below refer to the Phase 0 audit. KEEP entries record positive source observations with no adverse consequence stated."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Phase 0 audit"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S07-021",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S07",
+          "path": "audit/shared-events.md",
+          "heading": "DO NOT CHANGE YET",
+          "lines": [
+            55,
+            56
+          ],
+          "historicalBaseline": "Phase 0 audit"
+        }
+      ],
+      "title": "Retain EventType while its value is investigated.",
+      "affectedComponents": [
+        "Shared Events"
+      ],
+      "originalText": "Retain EventType while its value is investigated.",
+      "observation": "Retain EventType while its value is investigated.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 163",
+        "audit/shared-events.md lines 55–56",
+        "Source direction only. Related RAW-S07-014."
+      ],
+      "originalClassification": "DOCUMENTED_DEFERRAL",
+      "primaryClassification": "DOCUMENTED_DEFERRAL",
+      "documentedStatus": "Source direction only. Related RAW-S07-014.",
+      "potentialSupersession": [
+        "- RAW-S01-034/053, RAW-S07-020–024 and RAW-S11-018 preserve source deferrals or scope directions. RAW-S01-054–059 preserve pending ADR proposals. Separate approval evidence remains unavailable where indicated."
+      ],
+      "overlapAndIssues": [
+        "Source direction only. Related RAW-S07-014."
+      ],
+      "limitations": [
+        "Source direction only. Related RAW-S07-014.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "D",
+      "relatedRawIds": [
+        "RAW-S07-014"
+      ],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S07-021",
+        "Original ID": "—",
+        "Location": "DO NOT CHANGE YET, 55–56",
+        "Component and documented observation or consequence": "Retain EventType while its value is investigated.",
+        "Primary evidence": "DOCUMENTED_DEFERRAL",
+        "Status, support and relationship": "Source direction only. Related RAW-S07-014.",
+        "_context": {
+          "reportLine": 163,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S07-021 | — | DO NOT CHANGE YET, 55–56 | Retain EventType while its value is investigated. | DOCUMENTED_DEFERRAL | Source direction only. Related RAW-S07-014. |",
+          "section": "### S07 — audit/shared-events.md",
+          "notes": [
+            "All source statuses below refer to the Phase 0 audit. KEEP entries record positive source observations with no adverse consequence stated."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Phase 0 audit"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S07-022",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S07",
+          "path": "audit/shared-events.md",
+          "heading": "DO NOT CHANGE YET",
+          "lines": [
+            58,
+            58
+          ],
+          "historicalBaseline": "Phase 0 audit"
+        }
+      ],
+      "title": "Retain requested-event contracts pending usage/topology evidence.",
+      "affectedComponents": [
+        "Shared Events"
+      ],
+      "originalText": "Retain requested-event contracts pending usage/topology evidence.",
+      "observation": "Retain requested-event contracts pending usage/topology evidence.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 164",
+        "audit/shared-events.md lines 58",
+        "Source direction only. Related RAW-S07-016/017 and CSA-10/17."
+      ],
+      "originalClassification": "DOCUMENTED_DEFERRAL",
+      "primaryClassification": "DOCUMENTED_DEFERRAL",
+      "documentedStatus": "Source direction only. Related RAW-S07-016/017 and CSA-10/17.",
+      "potentialSupersession": [
+        "- RAW-S01-034/053, RAW-S07-020–024 and RAW-S11-018 preserve source deferrals or scope directions. RAW-S01-054–059 preserve pending ADR proposals. Separate approval evidence remains unavailable where indicated."
+      ],
+      "overlapAndIssues": [
+        "Source direction only. Related RAW-S07-016/017 and CSA-10/17."
+      ],
+      "limitations": [
+        "Source direction only. Related RAW-S07-016/017 and CSA-10/17.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "D",
+      "relatedRawIds": [
+        "RAW-S07-016",
+        "RAW-S07-017"
+      ],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S07-022",
+        "Original ID": "—",
+        "Location": "DO NOT CHANGE YET, 58",
+        "Component and documented observation or consequence": "Retain requested-event contracts pending usage/topology evidence.",
+        "Primary evidence": "DOCUMENTED_DEFERRAL",
+        "Status, support and relationship": "Source direction only. Related RAW-S07-016/017 and CSA-10/17.",
+        "_context": {
+          "reportLine": 164,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S07-022 | — | DO NOT CHANGE YET, 58 | Retain requested-event contracts pending usage/topology evidence. | DOCUMENTED_DEFERRAL | Source direction only. Related RAW-S07-016/017 and CSA-10/17. |",
+          "section": "### S07 — audit/shared-events.md",
+          "notes": [
+            "All source statuses below refer to the Phase 0 audit. KEEP entries record positive source observations with no adverse consequence stated."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Phase 0 audit"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S07-023",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S07",
+          "path": "audit/shared-events.md",
+          "heading": "DO NOT CHANGE YET",
+          "lines": [
+            60,
+            60
+          ],
+          "historicalBaseline": "Phase 0 audit"
+        }
+      ],
+      "title": "Retain DLT constants pending investigation.",
+      "affectedComponents": [
+        "Shared Events"
+      ],
+      "originalText": "Retain DLT constants pending investigation.",
+      "observation": "Retain DLT constants pending investigation.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 165",
+        "audit/shared-events.md lines 60",
+        "Source direction only. Related RAW-S07-018."
+      ],
+      "originalClassification": "DOCUMENTED_DEFERRAL",
+      "primaryClassification": "DOCUMENTED_DEFERRAL",
+      "documentedStatus": "Source direction only. Related RAW-S07-018.",
+      "potentialSupersession": [
+        "- RAW-S01-034/053, RAW-S07-020–024 and RAW-S11-018 preserve source deferrals or scope directions. RAW-S01-054–059 preserve pending ADR proposals. Separate approval evidence remains unavailable where indicated."
+      ],
+      "overlapAndIssues": [
+        "Source direction only. Related RAW-S07-018."
+      ],
+      "limitations": [
+        "Source direction only. Related RAW-S07-018.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "D",
+      "relatedRawIds": [
+        "RAW-S07-018"
+      ],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S07-023",
+        "Original ID": "—",
+        "Location": "DO NOT CHANGE YET, 60",
+        "Component and documented observation or consequence": "Retain DLT constants pending investigation.",
+        "Primary evidence": "DOCUMENTED_DEFERRAL",
+        "Status, support and relationship": "Source direction only. Related RAW-S07-018.",
+        "_context": {
+          "reportLine": 165,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S07-023 | — | DO NOT CHANGE YET, 60 | Retain DLT constants pending investigation. | DOCUMENTED_DEFERRAL | Source direction only. Related RAW-S07-018. |",
+          "section": "### S07 — audit/shared-events.md",
+          "notes": [
+            "All source statuses below refer to the Phase 0 audit. KEEP entries record positive source observations with no adverse consequence stated."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Phase 0 audit"
+        }
+      }
+    },
+    {
+      "rawId": "RAW-S07-024",
+      "originalFindingIds": [],
+      "sourceReferences": [
+        {
+          "sourceId": "S07",
+          "path": "audit/shared-events.md",
+          "heading": "DO NOT CHANGE YET",
+          "lines": [
+            62,
+            62
+          ],
+          "historicalBaseline": "Phase 0 audit"
+        }
+      ],
+      "title": "Retain the mapper factory pending ownership investigation.",
+      "affectedComponents": [
+        "Shared Events"
+      ],
+      "originalText": "Retain the mapper factory pending ownership investigation.",
+      "observation": "Retain the mapper factory pending ownership investigation.",
+      "consequence": null,
+      "evidenceReferences": [
+        "B1-continuation-01.txt line 166",
+        "audit/shared-events.md lines 62",
+        "Source direction only. Related RAW-S07-015."
+      ],
+      "originalClassification": "DOCUMENTED_DEFERRAL",
+      "primaryClassification": "DOCUMENTED_DEFERRAL",
+      "documentedStatus": "Source direction only. Related RAW-S07-015.",
+      "potentialSupersession": [
+        "- RAW-S01-034/053, RAW-S07-020–024 and RAW-S11-018 preserve source deferrals or scope directions. RAW-S01-054–059 preserve pending ADR proposals. Separate approval evidence remains unavailable where indicated."
+      ],
+      "overlapAndIssues": [
+        "Source direction only. Related RAW-S07-015."
+      ],
+      "limitations": [
+        "Source direction only. Related RAW-S07-015.",
+        "No separate consequence field. Read the combined statement and qualifications. Historical evidence only."
+      ],
+      "countingCategory": "D",
+      "relatedRawIds": [
+        "RAW-S07-015"
+      ],
+      "compoundParts": [],
+      "gapReferences": [
+        "ME-01",
+        "ME-02",
+        "ME-03",
+        "ME-04",
+        "ME-05"
+      ],
+      "originalFields": {
+        "Raw ID": "RAW-S07-024",
+        "Original ID": "—",
+        "Location": "DO NOT CHANGE YET, 62",
+        "Component and documented observation or consequence": "Retain the mapper factory pending ownership investigation.",
+        "Primary evidence": "DOCUMENTED_DEFERRAL",
+        "Status, support and relationship": "Source direction only. Related RAW-S07-015.",
+        "_context": {
+          "reportLine": 166,
+          "header": "| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |",
+          "row": "| RAW-S07-024 | — | DO NOT CHANGE YET, 62 | Retain the mapper factory pending ownership investigation. | DOCUMENTED_DEFERRAL | Source direction only. Related RAW-S07-015. |",
+          "section": "### S07 — audit/shared-events.md",
+          "notes": [
+            "All source statuses below refer to the Phase 0 audit. KEEP entries record positive source observations with no adverse consequence stated."
+          ],
+          "conventions": "Report lines 40",
+          "historicalBaseline": "Phase 0 audit"
+        }
+      }
+    }
+  ]
+}

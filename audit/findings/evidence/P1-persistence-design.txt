@@ -1,0 +1,1544 @@
+ AI-0.5.6-B.1-P.1 — Architectural Evidence Persistence Design and Governance Assessment
+
+Status: READY_FOR_REVIEW
+Execution mode: READ_ONLY
+Assessment date: 12 December 2026
+Repository integrity: Preserved
+
+## Executive assessment
+
+I recommend approving a dedicated architectural evidence persistence milestone before continuing with S04 extraction.
+
+The existing repository provides a suitable foundation for durable architectural knowledge. Its audit documents, implementation ledgers, engineering governance and GitHub issue templates already establish conventions that can be extended without introducing another engineering management system.
+
+The recommended solution is a version-controlled audit/findings/ directory containing Markdown governance and handover documents, together with structured JSON evidence records.
+
+The most important investigation finding is that the original audit documents are accessible, but the five accepted B.1 extraction reports containing the 377 raw occurrences were not located in the authorised checkout.
+
+The accepted counts can be preserved immediately as supervisor-reported accounting. Faithful persistence of the corresponding individual records requires the original extraction reports.
+
+| Assessment area | Result |
+|---|---|
+| Operational governance | Satisfied |
+| Authorised repository baseline | Verified |
+| Existing documentation compatibility | Suitable |
+| Proposed persistence architecture | Recommended with refinements |
+| Recommended storage | Markdown and JSON |
+| Original audit sources | Accessible |
+| Accepted raw extraction reports | Unavailable in inspected checkout |
+| Historical evidence migration | Blocked pending original inputs |
+| S02 normalisation | Outstanding, unchanged |
+| Repository modifications | None |
+| Further extraction | Await supervisor review and owner authorisation |
+
+———
+
+# SECTION 0 — Operational governance
+
+## 0.1 Applicable instructions
+
+The repository was inspected recursively for AGENTS.md files.
+
+One applicable instruction file was located.
+
+C:\Development\kafka-implementation-master\AGENTS.md
+
+No additional directory-specific AGENTS.md files were identified.
+
+The root instructions were read before undertaking the documentation investigation.
+
+### Fingerprint verification
+
+| Property | Result |
+|---|---|
+| Algorithm | SHA-256 |
+| Accepted fingerprint | E77CD37C24FDFA485B79338602F6AE3D82E784C902E9970B9DAFE90F86AE6889 |
+| Observed fingerprint | E77CD37C24FDFA485B79338602F6AE3D82E784C902E9970B9DAFE90F86AE6889 |
+| Comparison | MATCH |
+
+## 0.2 Applicable governance requirements
+
+The following requirements were established from the checked-in governance instructions.
+
+| Area | Applicable requirement |
+|---|---|
+| Assignment scope | Investigation and design only |
+| Repository access | Read-only |
+| Protected checkout | Preserve master |
+| Implementation | Explicit future authorisation required |
+| Worktrees and branches | Explicit authorisation required |
+| Commits and pushes | Explicit authorisation required |
+| Documentation amendments | Prohibited during P.1 |
+| Backlog changes | Separate authorisation required |
+| Independent review | Required before integration |
+| Pull request publication | Repository-owner responsibility |
+| Mandatory CI | Maven verify |
+| Integration | Explicit owner acceptance and approved merge process |
+| Security | No credential access or persistent security exceptions |
+
+The checked-in instructions describe branch protection requiring pull requests, current branches, successful mandatory CI and resolved review conversations.
+
+They also describe independent technical review and explicit owner acceptance as procedural requirements.
+
+These are verified repository governance statements. Live GitHub ruleset configuration was not independently examined.
+
+The checked-in workflow ci.yml (.github/workflows/ci.yml#L18) independently confirms the presence of the job named Maven verify. Its current remote execution status was outside this assignment.
+
+## 0.3 Git ownership restriction
+
+The initial Git status command encountered the expected ownership restriction.
+
+- Initial Git command exit code was 1.
+- The sandbox identity differed from the repository owner.
+- The assignment explicitly permits a repository-specific, command-scoped exception when necessary.
+
+Subsequent Git inspection commands used the following prefix.
+
+git --no-optional-locks -c safe.directory=C:/Development/kafka-implementation-master
+
+The exception was restricted to the authorised repository and individual commands.
+
+No persistent Git configuration was modified.
+
+## 0.4 Read-only compatibility
+
+The active filesystem sandbox was compatible with the investigation.
+
+A PowerShell constrained-language restriction prevented one output-formatting expression from executing. The relevant documentation inspection was repeated using supported read-only operations.
+
+No security restriction was bypassed.
+
+No governance conflict or baseline discrepancy required termination.
+
+———
+
+# SECTION 1 — Repository baseline
+
+## 1.1 Initial verification
+
+| Property | Authorised value | Observed value | Result |
+|---|---|---|---|
+| Working directory | C:\Development\kafka-implementation-master | Identical | PASS |
+| Branch | master | master | PASS |
+| HEAD | 95cc44656bd96d896f29429e7eeb39b20527d63c | Identical | PASS |
+| Working tree | Clean | Clean | PASS |
+| Root instructions | Accepted fingerprint | Match | PASS |
+| Execution mode | Read-only | Read-only | PASS |
+
+Local tracking information also reported:
+
+branch.upstream origin/master
+branch.ab +0 -0
+
+This establishes agreement with the locally recorded upstream reference. No remote fetch was performed.
+
+## 1.2 Initial repository-local Git configuration fingerprint
+
+The repository-local .git/config file was fingerprinted without displaying its contents.
+
+Algorithm: SHA-256
+
+D659BBC2950229E22B2337A54FCB5A6BE9B8479020175DC6C21FFDFB3A255421
+
+This provides an integrity reference for the local configuration file during P.1.
+
+It does not establish the contents of global Git configuration, remote security settings or effective GitHub permissions.
+
+## 1.3 Baseline interpretation
+
+The verified commit is the authorised P.1 investigation baseline.
+
+95cc44656bd96d896f29429e7eeb39b20527d63c
+
+The original extraction reports must establish which source commit each historical extraction actually examined.
+
+Automatically assigning the current P.1 commit to all 377 historical occurrences would introduce an unsupported provenance claim.
+
+———
+
+# SECTION 2 — Existing documentation architecture
+
+## 2.1 Repository documentation structure
+
+The checked-in documentation is organised around repository orientation, planned engineering improvements, historical audits, service diagrams and engineering assignment templates.
+
+/
+├── AGENTS.md
+├── README.md
+├── SYSTEM_IMPROVE_ROADMAP.md
+├── audit/
+│   ├── api-gateway.md
+│   ├── cross-service-architecture&deployment-integration.md
+│   ├── eureka-server.md
+│   ├── infrastructure&kafka-integration.md
+│   ├── inventory-service.md
+│   ├── notification-service.md
+│   ├── observability.md
+│   ├── order-service.md
+│   ├── payment-service.md
+│   ├── repository&build.md
+│   └── shared-events.md
+├── setup/
+│   └── docs/
+│       └── architecture.md
+├── inventory-service/diagram.md
+├── notification-service/diagram.md
+├── payment-service/diagram.md
+└── .github/
+    ├── ISSUE_TEMPLATE/
+    │   ├── architecture-audit.md
+    │   ├── engineering-epic.md
+    │   ├── engineering-implementation.md
+    │   ├── technical-investigation.md
+    │   └── config.yml
+    └── workflows/
+        └── ci.yml
+
+## 2.2 Existing documentation responsibilities
+
+| Document or location | Existing responsibility | Recommended treatment |
+|---|---|---|
+| AGENTS.md | Engineering governance and operational controls | Preserve as governing instructions |
+| README.md | Platform orientation | Preserve |
+| SYSTEM_IMPROVE_ROADMAP.md | Planned engineering direction | Preserve as S12 source |
+| setup/docs/architecture.md | Repository and deployment orientation | Preserve |
+| audit/*.md | Historical architecture assessments and findings | Preserve as primary evidence |
+| Service diagrams | Service-specific architectural illustrations | Reference where relevant |
+| .github/ISSUE_TEMPLATE/ | Engineering assignment and assessment conventions | Reuse existing terminology and relationships |
+| .github/workflows/ci.yml | CI execution and reporting | No changes |
+
+The existing audit/ directory is the natural location for the proposed persistence architecture.
+
+Introducing a separate root-level architecture knowledge repository would create unnecessary navigation and ownership ambiguity.
+
+## 2.3 Existing audit conventions
+
+The audit documents use multiple conventions.
+
+| Source | Observed convention |
+|---|---|
+| Cross-service architecture | Consolidated findings register, architectural decisions, event ownership and failure matrices |
+| Order | Restart summary, historical baseline, status matrix, implementation ledger, engineering backlog, continuation protocol and change log |
+| Payment | Service responsibilities, processing flow and architectural analysis |
+| Infrastructure and Kafka | Evidence confidence, consolidated findings register and proposed configuration standards |
+| API Gateway | Individually identified findings using AG-* identifiers |
+| Notification | Individually identified findings using N-* identifiers |
+| Eureka | Identified observations including EU-P* identifiers |
+| Observability | Individually identified findings using OBS-* identifiers |
+| Inventory | Numbered and priority-oriented sections |
+| Repository and build | Historical audit document |
+| Shared Events | Historical audit document |
+
+The variation in source structures is material to the persistence design.
+
+A raw occurrence cannot safely depend on every original audit containing a globally unique, consistently formatted finding identifier.
+
+The persistence contract therefore needs separate extraction identifiers and original source references.
+
+## 2.4 Existing evidence and handover precedents
+
+The strongest existing precedent is audit/order-service.md.
+
+It includes:
+
+- Restart here — current status (audit/order-service.md#L13).
+- A historical finding-to-implementation status matrix.
+- A completed implementation ledger.
+- A preserved historical findings baseline.
+- A source ownership map.
+- Next-session protocol (audit/order-service.md#L270).
+- Architecture principles (audit/order-service.md#L281).
+- Change log (audit/order-service.md#L294).
+
+This demonstrates that durable engineering continuation is already compatible with repository conventions.
+
+The proposed PROGRESS.md should reuse this approach at the cross-service evidence extraction level.
+
+The Order-specific ledger should remain independently owned by its existing document.
+
+## 2.5 Architecture decision records
+
+No dedicated tracked ADR directory or standalone collection of formal architecture decision records was identified.
+
+Architecture decisions and proposals are referenced inside existing documentation.
+
+In particular:
+
+- SYSTEM_IMPROVE_ROADMAP.md, line 1157 (SYSTEM_IMPROVE_ROADMAP.md#L1157) recommends recording important choices using short ADRs.
+- SYSTEM_IMPROVE_ROADMAP.md, line 1159 (SYSTEM_IMPROVE_ROADMAP.md#L1159) introduces potential ADRs.
+- SYSTEM_IMPROVE_ROADMAP.md, line 1174 (SYSTEM_IMPROVE_ROADMAP.md#L1174) describes expected ADR contents.
+- Cross-service audit, line 65 (audit/cross-service-architecture%26deployment-integration.md#L65) identifies decisions pending ADRs.
+
+These references establish architectural decision proposals and intentions. They do not establish comprehensive approval history.
+
+Recommendation: Preserve decision proposals as evidence and continue carrying ME-03. Creation of a dedicated ADR system should remain a separate architectural assignment.
+
+## 2.6 GitHub issue templates
+
+Four relevant issue templates are checked in.
+
+| Template | Relevance |
+|---|---|
+| Architecture Audit & Reconciliation (.github/ISSUE_TEMPLATE/architecture-audit.md) | Baseline, finding evidence, historical reconciliation, limitations and accepted checkpoints |
+| Engineering Epic (.github/ISSUE_TEMPLATE/engineering-epic.md) | Capability-level decomposition and dependent assignments |
+| Engineering Implementation (.github/ISSUE_TEMPLATE/engineering-implementation.md) | Evidence references, architectural constraints, verification and delivery |
+| Technical Investigation (.github/ISSUE_TEMPLATE/technical-investigation.md) | Hypotheses, investigation boundaries, reproducibility and limitations |
+
+The Architecture Audit & Reconciliation template is especially relevant. It already expects:
+
+- Previous accepted checkpoints.
+- Source paths and relevant commits.
+- Finding identifiers.
+- Distinction between observations and hypotheses.
+- Historical finding reconciliation.
+- Evidence limitations.
+- Independent review and owner decisions.
+
+The implementation template also establishes an existing convention for non-closing issue references such as Related to #123.
+
+The targeted documentation search did not establish a comprehensive mapping between existing historical findings and numbered GitHub issues.
+
+Live issue and Project state remains unverified.
+
+## 2.7 Reuse assessment
+
+| Capability | Existing support | Remaining requirement |
+|---|---|---|
+| Historical audit preservation | Present | Maintain source references |
+| Service-specific continuation | Present in Order | Cross-service continuation |
+| Finding identifiers | Present inconsistently | Stable extraction identifiers |
+| Historical reconciliation | Present in selected documents and templates | Unified extraction provenance |
+| Architecture decision tracking | Partial | Preserve approval limitations |
+| Extraction accounting | No dedicated B.1 register located | Durable manifest |
+| Supervisor acceptance history | No dedicated B.1 register located | Durable review record |
+| Cross-conversation handover | Partial | Dedicated checkpoint |
+| Structured raw evidence | No B.1 dataset located | Structured persistence |
+
+Conclusion: Extend the existing audit/ hierarchy. Reuse AGENTS.md and the existing issue templates without duplicating their governance responsibilities.
+
+———
+
+# SECTION 3 — Recommended evidence persistence structure
+
+## 3.1 Architectural recommendation
+
+Approve the supervisor-proposed directory structure with two refinements.
+
+1. Store raw evidence in bounded JSON files organised by source group and accepted extraction batch.
+2. Reserve the canonical directory for a separately authorised consolidation phase. Avoid placeholder canonical findings.
+
+### Proposed logical structure
+
+audit/
+├── ... existing audit documents ...
+└── findings/
+    ├── README.md
+    ├── SOURCE_INVENTORY.md
+    ├── FINDINGS_SCHEMA.md
+    ├── EXTRACTION_MANIFEST.md
+    ├── EVIDENCE_GAPS.md
+    ├── SUPERVISOR_REVIEW.md
+    ├── PROGRESS.md
+    ├── raw/
+    │   ├── S01/
+    │   │   └── batch-001.json
+    │   ├── S02/
+    │   │   └── batch-001.json
+    │   ├── S03/
+    │   │   ├── batch-001.json
+    │   │   └── ...
+    │   ├── S07/
+    │   │   └── batch-001.json
+    │   └── S11/
+    │       └── batch-001.json
+    └── canonical/
+        └── ... future authorised consolidation ...
+
+The batch names above illustrate the proposed naming convention. The actual file boundaries must follow the recovered extraction reports.
+
+Git does not preserve empty directories. Consequently, raw/ and canonical/ should only become physical tracked directories when authorised content exists.
+
+No .gitkeep files are necessary.
+
+## 3.2 Document ownership and responsibilities
+
+| File | Responsibility | Exclusions |
+|---|---|---|
+| README.md | Navigation, purpose, evidence hierarchy, reading order | Reproduction of AGENTS.md |
+| SOURCE_INVENTORY.md | Stable S01–S12 source identities and original document locations | Individual finding records |
+| FINDINGS_SCHEMA.md | Versioned evidence contract, identifiers, classifications and validation rules | Actual extraction datasets |
+| EXTRACTION_MANIFEST.md | Batch provenance, accounting, availability and verification references | Full finding descriptions |
+| EVIDENCE_GAPS.md | Missing artifacts, limitations, affected decisions and outstanding evidence | Invented historical conclusions |
+| SUPERVISOR_REVIEW.md | Supervisor findings, dispositions, conditions and acceptance references | Substitution for owner acceptance |
+| PROGRESS.md | Current engineering checkpoint and continuation instructions | Duplicate historical ledgers |
+| raw/ | Original extraction occurrences and their provenance | Consolidated conclusions |
+| canonical/ | Future consolidated findings and raw-reference mappings | Rewriting raw history |
+
+Each file should have one clearly defined purpose.
+
+## 3.3 Evidence lifecycle
+
+Original audit documents and roadmap
+                │
+                ▼
+        S01–S12 inventory
+                │
+                ▼
+      Raw extraction occurrences
+                │
+       ┌────────┴────────┐
+       ▼                 ▼
+ Extraction manifest   Evidence gaps
+       │                 │
+       └────────┬────────┘
+                ▼
+       Supervisor review
+                │
+                ▼
+       Accepted checkpoint
+                │
+                ▼
+      Future consolidation
+                │
+                ▼
+       Canonical findings
+                │
+                ▼
+   Authorised backlog reconciliation
+                │
+                ▼
+       GitHub Issues / Project
+
+P.1 assesses this lifecycle.
+
+The proposed persistence milestone would establish the evidence preservation and handover stages. Consolidation and backlog reconciliation remain future assignments.
+
+## 3.4 Assessment against the supervisor's requirements
+
+| Requirement | Assessment | Recommended control |
+|---|---|---|
+| 1. Documentation compatibility | Strong | Extend audit/ |
+| 2. Raw and consolidated separation | Strong | Independent raw/ and canonical/ datasets |
+| 3. Original source traceability | Strong | Source ID, path, commit and locator |
+| 4. Original finding identifiers | Strong | Preserve source-native identifiers verbatim |
+| 5. Raw extraction identifiers | Strong | Immutable extraction identity |
+| 6. Source baseline commits | Strong | Explicit per-batch and applicable source baselines |
+| 7. Historical evidence | Strong | Append-only accepted history and explicit corrections |
+| 8. Supervisor acceptance | Strong | Versioned review register |
+| 9. Incremental extraction | Strong | Bounded extraction batches |
+| 10. Independent verification | Strong | Source comparison, counts, identifiers and fingerprints |
+| 11. Cross-conversation continuation | Strong | Dedicated progress checkpoint |
+| 12. GitHub duplication avoidance | Strong | Evidence references without replicated Project state |
+
+These assessments concern the proposed design. No persistence capability has been implemented or verified operationally.
+
+## 3.5 Separation of authority
+
+| Information | Authoritative location |
+|---|---|
+| Agent operating requirements | AGENTS.md and current task authorisation |
+| Checked-in application behaviour | Applicable production source and configuration |
+| Deployed behaviour | Runtime evidence |
+| Historical audit statements | Original audit documents at their source commits |
+| Raw extraction interpretation | Accepted raw records |
+| Extraction accounting | Extraction manifest |
+| Supervisor decisions | Supervisor review register and referenced decision evidence |
+| Missing evidence | Evidence gaps register |
+| Current evidence continuation | Progress checkpoint |
+| Consolidated architectural findings | Future canonical records |
+| Engineering assignment scope | Approved engineering issues and assignments |
+| Accepted backlog fields | Existing GitHub Project |
+| Integration approval | Explicit repository-owner decision |
+
+This separation prevents the evidence repository from becoming a competing backlog or an alternative source of operational permission.
+
+———
+
+# SECTION 4 — Recommended storage format and data contract
+
+## 4.1 Format comparison
+
+| Criterion | Markdown | JSON | CSV |
+|---|---|---|---|
+| Human readability | Excellent | Good when formatted | Moderate |
+| Agent readability | Good with consistent structure | Excellent | Good for flat records |
+| Deterministic validation | Moderate | Excellent | Moderate |
+| Git review | Excellent | Good with bounded files | Moderate |
+| Stable identifiers | Supported | Strong support | Supported |
+| Compound occurrences | Possible but cumbersome | Native nested structures | Difficult |
+| Multiple source references | Possible | Native arrays | Requires additional conventions |
+| Multiline evidence | Excellent | Supported | Escaping complexity |
+| Future consolidation | Moderate | Excellent | Limited |
+| Maintenance cost | Low | Low to moderate | Increasing with complexity |
+| Schema evolution | Convention-dependent | Explicitly versionable | Difficult for nested data |
+
+## 4.2 Recommendation
+
+Use a hybrid documentation-as-code model.
+
+- Markdown for human-oriented documentation, evidence registers, decisions and engineering handover.
+- JSON for structured raw extraction records and future canonical records.
+
+CSV should remain an optional future export format if spreadsheet analysis becomes necessary.
+
+The recommended solution requires no database, application service, Maven dependency, external library, permanent automation or workflow modification.
+
+## 4.3 Important schema limitation
+
+The assignment supplies the approved primary classification vocabulary.
+
+The complete historical B.1 raw findings schema and accepted extraction records were not located.
+
+Accordingly, the following is a proposed persistence contract. It must be reconciled against the original accepted schema before importing historical data.
+
+No historical field should be discarded simply because it is absent from this proposal.
+
+## 4.4 Approved primary evidence classifications
+
+The exact approved vocabulary must be retained.
+
+SOURCE_OBSERVATION
+HISTORICAL_FINDING
+RUNTIME_HYPOTHESIS
+VERIFICATION_GAP
+DOCUMENTED_REMEDIATION
+PROPOSED_IMPROVEMENT
+DOCUMENTED_DEFERRAL
+ARCHITECTURE_DECISION_PROPOSAL
+INSUFFICIENT_EVIDENCE
+
+The persistence design should distinguish evidence classification from:
+
+- Engineering priority.
+- Potential severity.
+- Current implementation status.
+- Historical resolution.
+- Supervisor acceptance.
+- Runtime verification.
+- GitHub issue lifecycle.
+
+Acceptance of an extraction establishes acceptance of its recorded interpretation within the reviewed scope. It does not automatically verify the underlying application behaviour.
+
+## 4.5 Proposed batch metadata
+
+Each JSON file should contain one independently reviewable extraction batch.
+
+| Field | Type | Purpose |
+|---|---|---|
+| schemaVersion | String | Persistence contract version |
+| batchId | String | Stable batch identity |
+| assignmentId | String | Originating engineering assignment |
+| sourceGroupId | String | S01–S12 identity |
+| sourceBaselineCommit | String or null | Commit examined during extraction |
+| originalReportReference | String or null | Original report or continuation identity |
+| originalReportSha256 | String or null | Fingerprint of the supplied original artifact |
+| reviewReference | String or null | Associated supervisor review |
+| limitations | Array | Batch-level evidence limitations |
+| occurrences | Array | Raw extraction records |
+
+Unavailable provenance should be identified explicitly and linked to an evidence gap.
+
+Null values must never be interpreted as successful verification.
+
+## 4.6 Proposed occurrence fields
+
+| Field | Type | Purpose |
+|---|---|---|
+| rawId | String | Original immutable extraction identifier |
+| originalFindingIds | Array of strings | Exact historical finding identifiers |
+| sourceReferences | Array of objects | Original audit paths, commits and locators |
+| title | String | Original extracted title |
+| originalText | String | Preserved extraction statement |
+| originalClassification | String or null | Exact classification originally recorded |
+| primaryClassification | Approved value or null | Approved classification where established |
+| affectedComponents | Array | Original affected components |
+| evidenceReferences | Array | Supporting source, test, runtime or documentary references |
+| limitations | Array | Occurrence-specific qualifications |
+| relatedRawIds | Array | Explicit historical relationships where recorded |
+| compoundParts | Array | Independently described aspects of one occurrence |
+| gapReferences | Array | Applicable missing evidence identifiers |
+| originalFields | Object | Additional historical fields requiring lossless retention |
+
+These are proposed storage fields. Their requiredness and exact mapping require confirmation against the recovered schema.
+
+### Source-reference representation
+
+Each source reference should support:
+
+- Source group ID.
+- Original repository-relative path.
+- Source commit.
+- Original finding identifier where present.
+- Section or heading.
+- Table row or paragraph locator.
+- Line range where available.
+- Relevant evidence description.
+
+A commit-qualified path and meaningful locator provide stronger historical traceability than an unqualified line number.
+
+## 4.7 Identifier preservation
+
+Three distinct identities should be maintained.
+
+| Identity | Purpose |
+|---|---|
+| Original finding ID | Preserve the identifier used by the original audit |
+| Raw extraction ID | Preserve the individual extracted occurrence |
+| Canonical finding ID | Identify a future consolidated architectural concern |
+
+The relationships may be many-to-many.
+
+Original source finding(s)
+          ↕
+Raw extraction occurrence(s)
+          ↕
+Future canonical finding(s)
+          ↕
+Authorised engineering issue(s)
+
+Rules:
+
+1. Preserve existing raw identifiers exactly.
+2. Never silently renumber historical records.
+3. Preserve multiple original finding identifiers where present.
+4. Use an empty identifier collection and precise source locator when the source has no identifier.
+5. Detect identifier collisions before import.
+6. If historical raw identifiers are only locally unique, use a qualified storage key while retaining the original identifier.
+7. Establish a new identifier allocation rule only after inspecting existing conventions.
+
+## 4.8 Compound occurrences
+
+A compound occurrence may contain multiple architectural concerns.
+
+Its historical identity and accounting must remain intact.
+
+For example, one original occurrence containing three distinct concerns should continue to contribute one occurrence to the historical extraction total.
+
+Its constituent concerns may be represented as subordinate parts for traceability.
+
+A later authorised consolidation may map that occurrence to several canonical findings.
+
+This prevents premature decomposition from changing the accepted total of 377.
+
+## 4.9 S02 classification preservation
+
+S02 requires explicit protection.
+
+B1-F05 remains outstanding before B.2.
+
+The persistence design should permit a historical classification to be retained verbatim even where it requires future normalisation.
+
+Recommended controls:
+
+- Preserve the original recorded classification.
+- Record the applicable review condition.
+- Do not silently convert nonconforming historical values.
+- Leave the approved classification unset where its mapping has not been established.
+- Distinguish historical preservation from classification conformance.
+- Introduce any future approved normalisation through a separately traceable mapping or correction record.
+
+B.2 must remain blocked by the outstanding normalisation condition until the supervisor accepts its resolution.
+
+No S02 classification was inspected for conversion or modified during P.1.
+
+## 4.10 Git diff and validation conventions
+
+Recommended future conventions:
+
+- UTF-8 text.
+- Consistent two-space JSON indentation.
+- Stable field ordering.
+- Stable original occurrence ordering.
+- One bounded batch per file.
+- No unrelated reformatting of accepted batches.
+- No duplicate JSON property names.
+- Explicit schema version.
+- Original artifact fingerprints where available.
+- Corrections recorded through reviewed amendments with preserved historical references.
+
+File checksums should be calculated over the agreed byte representation. Original artifact checksums and repository JSON checksums must be distinguished because formatting and line-ending conversion can change file bytes.
+
+A Markdown schema specification is sufficient initially. A formal JSON Schema or dedicated validation utility should require a demonstrated maintenance need and separate authorisation where applicable.
+
+———
+
+# SECTION 5 — Existing extraction artifact availability
+
+## 5.1 Investigation scope
+
+The investigation examined:
+
+- Tracked documentation paths.
+- Existing audit documents and their relevant structure.
+- Repository documentation references.
+- Relevant extraction and review identifiers.
+- Candidate report and evidence filenames.
+- Ignored-file paths matching relevant artifact patterns.
+- Relevant commit-message references in the current branch history.
+
+The investigation did not access unrelated personal directories, application history databases, private ChatGPT storage, credentials, inaccessible conversations or external GitHub content.
+
+The history search was targeted. It was not an exhaustive forensic examination of every historical Git object.
+
+## 5.2 Original source inventory
+
+All twelve expected primary source documents are present in the authorised checkout.
+
+| ID | Primary document | Accessibility | Supervisor-reported extraction |
+|---|---|---|---:|
+| S01 | audit/cross-service-architecture&deployment-integration.md | Accessible | 88 |
+| S02 | audit/order-service.md | Accessible | 115 |
+| S03 | audit/payment-service.md | Accessible | 132 |
+| S04 | audit/inventory-service.md | Accessible | Outstanding |
+| S05 | audit/notification-service.md | Accessible | Outstanding |
+| S06 | audit/infrastructure&kafka-integration.md | Accessible | Outstanding |
+| S07 | audit/shared-events.md | Accessible | 24 |
+| S08 | audit/api-gateway.md | Accessible | Outstanding |
+| S09 | audit/eureka-server.md | Accessible | Outstanding |
+| S10 | audit/observability.md | Accessible | Outstanding |
+| S11 | audit/repository&build.md | Accessible | 18 |
+| S12 | SYSTEM_IMPROVE_ROADMAP.md | Accessible | Outstanding |
+|  | Total | 12 accessible sources | 377 |
+
+Accessibility establishes that the original documents are available for authorised future inspection.
+
+It does not establish that the versions at the current checkout are identical to those examined in every historical extraction.
+
+## 5.3 Accepted extraction report availability
+
+| Source | Accepted count | Original audit | Complete B.1 report located | Partial B.1 report located |
+|---|---:|---|---|---|
+| S01 | 88 | Yes | No | No |
+| S02 | 115 | Yes | No | No |
+| S03 | 132 | Yes | No | No |
+| S07 | 24 | Yes | No | No |
+| S11 | 18 | Yes | No | No |
+| Total | 377 | 5 | 0 | 0 |
+
+The existing audits contain historical findings, observations and registers. They cannot automatically be substituted for accepted B.1 extraction reports.
+
+## 5.4 Evidence availability classification
+
+| Evidence category | Availability |
+|---|---|
+| Original audit documents | Accessible |
+| Roadmap source | Accessible |
+| Historical Order implementation ledger | Accessible |
+| Existing issue template conventions | Accessible |
+| B.1 accepted aggregate counts | Available through the current assignment |
+| Payment Continuation 03 acceptance | Reported through the current assignment |
+| Approved classification vocabulary | Available through the current assignment |
+| B1-F05 normalisation condition | Available through the current assignment |
+| Complete original raw extraction records | Not located |
+| Complete original B.1 schema | Not located |
+| Complete supervisor review decisions | Not located |
+| B1-F01 through B1-F04 dispositions | Not supplied or independently located |
+| Original extraction baseline evidence | Unconfirmed |
+| Previous private conversations | Outside authorised inspection scope |
+
+The current conversation establishes the supplied engineering context. Whether the complete reports exist exclusively in previous conversations or elsewhere remains unknown.
+
+## 5.5 Accounting reconciliation
+
+The supervisor-reported total is arithmetically consistent.
+
+S01     88
+S02    115
+S03    132
+S07     24
+S11     18
+       ---
+Total  377
+
+Three separate quantities should be preserved in the future manifest.
+
+| Quantity | Current value |
+|---|---:|
+| Supervisor-reported accepted occurrences | 377 |
+| Individual accepted extraction records located in the inspected checkout | 0 |
+| Individual historical occurrences independently reconciled against original extraction reports during P.1 | 0 |
+
+The second and third values describe the present evidence availability. They do not reverse the supervisor's acceptance of the earlier extraction work.
+
+## 5.6 Required project-owner inputs
+
+Before a complete historical import can proceed, the following inputs are required.
+
+| Input | Required contents |
+|---|---|
+| S01 accepted extraction report | All 88 original occurrences and identifiers |
+| S02 accepted extraction report | All 115 original occurrences, including original classifications |
+| S03 accepted extraction reports | Initial extraction and every applicable continuation through accepted Continuation 03, accounting for all 132 occurrences |
+| S07 accepted extraction report | All 24 original occurrences |
+| S11 accepted extraction report | All 18 original occurrences |
+| Original B.1 schema | Field definitions, identifier conventions and extraction rules |
+| Supervisor review records | B1-F01 through B1-F05, original wording, dispositions and conditions |
+| Acceptance records | Applicable checkpoint decisions and accepted corrections |
+| Source baseline information | Commit references or original evidence identifying the versions examined |
+| Step A materials | Accepted limitations and supporting records where available |
+
+The preferred input is a complete original text or structured export preserving record boundaries, original identifiers, qualifications and continuation ordering.
+
+Any sensitive material must be reviewed for repository suitability before being committed.
+
+## 5.7 Recovery policy if original reports cannot be recovered
+
+If an original report proves unavailable, there are two legitimate choices.
+
+1. Preserve the accepted historical accounting with an explicit artifact gap.
+2. Obtain separate approval for a new extraction from the original source documents.
+
+A new extraction must receive its own provenance, review and acceptance history.
+
+It must never be represented as a recovered copy of the historical extraction.
+
+No reconstruction was attempted during P.1.
+
+———
+
+# SECTION 6 — Durable engineering handover design
+
+## 6.1 Recommended continuation protocol
+
+A new conversation or authorised agent should be able to establish the engineering state using the following reading order.
+
+1. Applicable AGENTS.md instructions.
+2. Current assignment and explicit permissions.
+3. audit/findings/README.md.
+4. audit/findings/PROGRESS.md.
+5. audit/findings/SUPERVISOR_REVIEW.md.
+6. audit/findings/EVIDENCE_GAPS.md.
+7. audit/findings/EXTRACTION_MANIFEST.md.
+8. audit/findings/FINDINGS_SCHEMA.md.
+9. Relevant source inventory entries and raw batches.
+10. Original source documents required by the assignment.
+
+This avoids loading every historical audit and every raw record during each conversation.
+
+## 6.2 Proposed minimum durable checkpoint
+
+The following is a design preview for a future PROGRESS.md. It has not been written to the repository.
+
+### Engineering programme
+
+| Property | Proposed checkpoint value |
+|---|---|
+| Programme | AI-0.5.6 |
+| Current phase | B.1 — Raw architectural evidence extraction |
+| Phase status | IN_PROGRESS |
+| Previous accepted milestone | AI-0.5.5 Engineering Backlog Architecture |
+| Step A | Complete with documented limitations |
+| Last supervisor-accepted extraction | Payment Service Continuation 03 |
+| Current assessment | AI-0.5.6-B.1-P.1 |
+| P.1 decision | Awaiting supervisor review |
+| Consolidation | Pending |
+| Backlog migration | Unauthorised |
+
+### Repository baseline
+
+Branch: master
+P.1 inspection commit:
+95cc44656bd96d896f29429e7eeb39b20527d63c
+
+Historical extraction commits:
+Recover and verify from original reports.
+
+Persistence documentation commit:
+Pending authorisation and implementation.
+
+### Accepted extraction accounting
+
+| Source | Occurrences | Report availability |
+|---|---:|---|
+| S01 | 88 | Original extraction report required |
+| S02 | 115 | Original extraction report required |
+| S03 | 132 | Original extraction reports required |
+| S07 | 24 | Original extraction report required |
+| S11 | 18 | Original extraction report required |
+| Total | 377 | Historical import pending |
+
+Completed primary source groups: 5 of 12.
+
+The total represents raw architectural occurrences. Unique finding and unresolved defect counts remain undetermined.
+
+### Outstanding extraction groups
+
+| ID | Source | State |
+|---|---|---|
+| S04 | Inventory Service | Outstanding |
+| S05 | Notification Service | Outstanding |
+| S06 | Infrastructure and Kafka | Outstanding |
+| S08 | API Gateway | Outstanding |
+| S09 | Eureka Server | Outstanding |
+| S10 | Observability | Outstanding |
+| S12 | System improvement roadmap | Outstanding |
+
+### Open review conditions
+
+| Reference | Durable checkpoint treatment |
+|---|---|
+| B1-F01 | Preserve original disposition when supplied |
+| B1-F02 | Preserve original disposition when supplied |
+| B1-F03 | Preserve original disposition when supplied |
+| B1-F04 | Preserve original disposition when supplied |
+| B1-F05 | S02 classification normalisation outstanding before B.2 |
+| ME-01–ME-05 | Preserve all existing limitations |
+| Historical extraction artifacts | Recovery required before complete import |
+
+### Backlog preservation
+
+- Preserve the accepted AI-0.5.5 engineering backlog architecture.
+- Preserve existing issues, relationships, classifications and Project fields.
+- Do not infer current live Project state from historical documentation.
+- Do not create issues from raw occurrences automatically.
+- Do not close existing issues based solely on documentation or implementation presence.
+- Require explicit authorisation for backlog reconciliation and mutations.
+
+### Next authorised operation
+
+At the conclusion of P.1:
+
+> Await engineering supervisor review and explicit project-owner authorisation for the proposed persistence milestone.
+
+No persistence implementation, S04 extraction, S02 normalisation or B.2 consolidation is currently authorised.
+
+### Stopping conditions
+
+Future agents should stop affected operations when:
+
+- The authorised Git baseline diverges unexpectedly.
+- Applicable instructions differ from the accepted governance reference.
+- A historical report cannot be reconciled with its accepted count.
+- Original extraction identifiers collide unexpectedly.
+- Historical classifications would require unauthorised modification.
+- Supervisor dispositions are missing or ambiguous.
+- Evidence provenance is insufficient for the proposed claim.
+- The assignment requires permissions that have not been granted.
+- Sensitive evidence cannot safely be included in repository documentation.
+
+## 6.3 Progress record maintenance
+
+PROGRESS.md should remain a concise current-state document.
+
+Detailed historical decisions belong in SUPERVISOR_REVIEW.md. Batch totals and verification details belong in EXTRACTION_MANIFEST.md.
+
+The progress document should reference those records and identify the last accepted checkpoint.
+
+For each future accepted continuation, update the relevant batch, manifest, review record and progress checkpoint within the same reviewed documentation change whenever practical.
+
+A new conversation should be able to determine:
+
+- What has been accepted.
+- What has been persisted.
+- What remains unavailable.
+- What work remains outstanding.
+- What operation is currently authorised.
+- What requires an additional decision.
+
+Repository records provide context. The active assignment continues to determine execution authority.
+
+———
+
+# SECTION 7 — Proposed implementation isolation and migration plan
+
+## 7.1 Proposed subsequent assignment
+
+Suggested identifier: AI-0.5.6-B.1-P.2
+Suggested title: Architectural Evidence Persistence Foundation and Historical Evidence Import
+
+The identifier and scope are recommendations requiring supervisor approval.
+
+The implementation should have two independently assessable parts.
+
+| Part | Objective | Dependency |
+|---|---|---|
+| P.2A | Establish documentation structure, contract, evidence gaps and handover | Approved design and explicit write authorisation |
+| P.2B | Import and reconcile accepted historical occurrences | Original extraction reports and review evidence |
+
+This permits durable preservation of known engineering context even if recovery of historical reports takes longer.
+
+P.2A must not be reported as complete historical evidence migration.
+
+## 7.2 Proposed branch and worktree
+
+| Property | Recommendation |
+|---|---|
+| Branch | docs/ai-0.5.6-b1-evidence-persistence |
+| Worktree | C:\Development\kafka-implementation-worktrees\ai-0.5.6-b1-evidence-persistence |
+| Starting commit | Owner-approved commit, initially proposed as 95cc44656bd96d896f29429e7eeb39b20527d63c |
+| Original checkout | Preserve existing master checkout |
+| Sandbox | Separately authorised documentation-write environment |
+| Remote access | Independently controlled |
+
+The proposed branch and worktree names have not been reserved or created.
+
+A future implementation must verify that the selected branch and worktree location are available and approved.
+
+A linked Git worktree shares repository metadata. Its physical separation does not independently isolate credentials, Git configuration or remote permissions.
+
+## 7.3 Proposed exact documentation scope
+
+### P.2A — Seven expected file additions
+
+audit/findings/README.md
+audit/findings/SOURCE_INVENTORY.md
+audit/findings/FINDINGS_SCHEMA.md
+audit/findings/EXTRACTION_MANIFEST.md
+audit/findings/EVIDENCE_GAPS.md
+audit/findings/SUPERVISOR_REVIEW.md
+audit/findings/PROGRESS.md
+
+### P.2B — Conditional historical evidence additions
+
+Only the following source-specific JSON locations should be considered for the initial import.
+
+audit/findings/raw/S01/batch-NNN.json
+audit/findings/raw/S02/batch-NNN.json
+audit/findings/raw/S03/batch-NNN.json
+audit/findings/raw/S07/batch-NNN.json
+audit/findings/raw/S11/batch-NNN.json
+
+NNN represents a three-digit batch sequence determined from the supplied original reports.
+
+The precise filenames and expected file count should be established from the recovered input inventory before authorising the import.
+
+P.2B may also update the seven P.2A documents within the approved scope.
+
+### Excluded locations
+
+audit/findings/canonical/**
+audit/findings/raw/S04/**
+audit/findings/raw/S05/**
+audit/findings/raw/S06/**
+audit/findings/raw/S08/**
+audit/findings/raw/S09/**
+audit/findings/raw/S10/**
+audit/findings/raw/S12/**
+
+These remain reserved for separately authorised work.
+
+## 7.4 Prohibited modifications
+
+The proposed initial persistence assignment should prohibit modifications to:
+
+- Existing audit documents.
+- Root README.md.
+- SYSTEM_IMPROVE_ROADMAP.md.
+- AGENTS.md.
+- Existing architecture and service diagrams.
+- Application source files.
+- Tests and runtime configuration.
+- Kafka contracts and shared events.
+- Maven POMs and wrapper configuration.
+- GitHub Actions workflows.
+- GitHub issue templates.
+- Repository security settings.
+- Persistent Git configuration.
+- Existing GitHub issues and Project items.
+
+No application module or event contract requires modification.
+
+## 7.5 Proposed migration procedure
+
+### Step 1 — Establish the implementation baseline
+
+Verify the approved branch, commit, worktree, applicable governance files, configuration fingerprints and documentation-write permissions.
+
+Confirm that the protected original checkout remains unchanged.
+
+### Step 2 — Inventory supplied historical artifacts
+
+For each supplied report, establish:
+
+- Original report identity.
+- Source group.
+- Assignment and continuation.
+- Source commit where evidenced.
+- Original record count.
+- Original identifier convention.
+- Associated supervisor decision.
+- Artifact fingerprint.
+- Known omissions or limitations.
+
+Report discrepancies before importing affected records.
+
+### Step 3 — Establish the documentation foundation
+
+Create the seven approved Markdown documents.
+
+Record the historical accepted counts and separately record the actual number of individual records available and imported.
+
+Carry all historical limitations forward.
+
+### Step 4 — Reconcile the original schema
+
+Compare the recovered raw findings schema with the proposed persistence contract.
+
+Establish a reviewed field mapping that preserves every historical field, identifier, qualification and classification.
+
+Do not perform classification normalisation during this step.
+
+### Step 5 — Import historical extraction batches
+
+Preserve original batch boundaries and continuation ordering where established.
+
+For each record:
+
+1. Retain its original extraction identity.
+2. Retain its original finding identifiers.
+3. Retain source references.
+4. Preserve the original classification.
+5. Preserve compound occurrence boundaries.
+6. Preserve evidence qualifications.
+7. Record missing historical provenance explicitly.
+
+### Step 6 — Verify import accounting
+
+For a fully recovered import, the expected reconciliation is:
+
+| Source | Required historical count |
+|---|---:|
+| S01 | 88 |
+| S02 | 115 |
+| S03 | 132 |
+| S07 | 24 |
+| S11 | 18 |
+| Total | 377 |
+
+Any discrepancy must remain visible.
+
+A record must never be inserted, deleted, split or merged solely to make accounting match.
+
+### Step 7 — Establish the continuation checkpoint
+
+Update the progress document with:
+
+- Accepted checkpoints.
+- Actual persisted counts.
+- Outstanding sources.
+- Outstanding evidence gaps.
+- Supervisor conditions.
+- Applicable baseline references.
+- Future authorisation requirements.
+
+### Step 8 — Obtain independent verification
+
+An independent reviewer should compare the original accepted reports and persisted records.
+
+For an initial migration of this scale, a complete comparison of the 377 records is preferable to sampling.
+
+Automated structural checks, if explicitly authorised, can supplement semantic review.
+
+## 7.6 Independent verification strategy
+
+| Check | Expected evidence |
+|---|---|
+| Documentation scope | Git diff limited to approved paths |
+| Original audit integrity | No changes to historical source documents |
+| JSON validity | Every imported batch parses successfully |
+| Contract conformance | Required fields and approved exceptions verified |
+| Identifier preservation | Original identifiers retained without silent changes |
+| Record completeness | Every supplied occurrence accounted for |
+| Source mapping | Valid source paths, commits and locators where available |
+| Historical classification | Original values preserved |
+| Compound occurrences | Historical accounting boundaries unchanged |
+| Supervisor decisions | Faithful comparison against original decisions |
+| Evidence gaps | All limitations retained |
+| Handover usability | Independent reviewer can resume from repository evidence |
+| Security | No sensitive or unauthorised material included |
+| Baseline integrity | Protected checkout remains unchanged |
+
+The independent reviewer should have access to the original supplied reports. Reviewing only the resulting JSON cannot establish faithful historical transcription.
+
+## 7.7 Proposed commit and pull request strategy
+
+Subject to separate explicit authorisation, logical commits could be organised as follows.
+
+docs(audit): establish architectural evidence persistence contract
+
+docs(audit): preserve extraction accounting and review limitations
+
+docs(audit): import accepted historical extraction batches
+
+docs(audit): establish architectural evidence continuation checkpoint
+
+The historical import commit should only exist when supported by recovered original reports.
+
+Recommended integration lifecycle:
+
+1. Complete the authorised documentation work.
+2. Produce the migration and integrity evidence.
+3. Obtain independent technical review.
+4. Resolve review findings through authorised changes.
+5. Obtain authorisation for commits and any push.
+6. Repository owner publishes the pull request.
+7. Verify the required Maven verify result for the applicable candidate.
+8. Confirm branch governance and resolved review conversations.
+9. Obtain explicit repository-owner integration acceptance.
+10. Repository owner completes the approved merge-commit process.
+11. Verify the resulting master state.
+12. Perform separately authorised cleanup.
+
+Documentation-only scope does not independently exempt a candidate from the documented mandatory remote CI requirements.
+
+## 7.8 Reconciliation with the historical extraction baseline
+
+This is a central architectural requirement.
+
+The persistence model should distinguish three kinds of commit.
+
+| Commit | Meaning |
+|---|---|
+| Source evidence commit | Historical repository revision examined during extraction |
+| Persistence commit | Revision introducing the durable evidence records |
+| Continuation baseline | Approved revision used to resume subsequent engineering activity |
+
+After a documentation-only merge, master will contain a different commit from the pre-persistence baseline.
+
+That change does not invalidate historical evidence.
+
+The future records should retain references equivalent to the following.
+
+Historical source baseline
+    └── Original audit content and extracted references
+
+Persistence baseline
+    └── Documentation commit preserving those records
+
+Continuation baseline
+    └── Accepted post-integration repository revision
+
+Before resuming extraction, verify whether the relevant original source documents changed between the historical and continuation baselines.
+
+- If their contents are unchanged, retain historical references and record the continuity evidence.
+- If a source changed, preserve its historical records and identify the difference for separately authorised reconciliation.
+- If the original extraction commit is unknown, preserve that uncertainty.
+- Never replace historical baseline references wholesale with the latest master commit.
+
+The persistence commit itself can be established through Git history and subsequent accepted checkpoint references. A file should not be required to contain the hash of the commit that first introduces that same file.
+
+———
+
+# SECTION 8 — Risks, limitations and unresolved decisions
+
+## 8.1 Mandatory existing limitations
+
+All five supplied limitations remain outstanding.
+
+| ID | Existing limitation | P.1 disposition |
+|---|---|---|
+| ME-01 | Original AI-015 assessment unavailable | Preserve |
+| ME-02 | Original AI-001, AI-002 and AI-010 records unavailable | Preserve |
+| ME-03 | Comprehensive ADR and deferral approval records unavailable | Preserve |
+| ME-04 | Live GitHub Project state not independently verified | Preserve |
+| ME-05 | Original runtime and test artifacts unavailable | Preserve |
+
+A persistence mechanism provides a place to record these limitations. It does not resolve them.
+
+## 8.2 Supervisor findings B1-F01 through B1-F05
+
+| Finding | Available evidence | Required treatment |
+|---|---|---|
+| B1-F01 | Identifier supplied; original wording and disposition unavailable | Recover and preserve exact prior disposition |
+| B1-F02 | Identifier supplied; original wording and disposition unavailable | Recover and preserve exact prior disposition |
+| B1-F03 | Identifier supplied; original wording and disposition unavailable | Recover and preserve exact prior disposition |
+| B1-F04 | Identifier supplied; original wording and disposition unavailable | Recover and preserve exact prior disposition |
+| B1-F05 | S02 normalisation remains outstanding before B.2 | Preserve condition without modification |
+
+Material limitation: The request requires preservation of previously established supervisor dispositions. The original dispositions for B1-F01 through B1-F04 were not available in the inspected repository or supplied assignment.
+
+Their identifiers and requirement for preservation are retained in this assessment. Their original substantive decisions cannot be faithfully reproduced without the corresponding supervisor records.
+
+No disposition has been invented, reopened, closed or changed.
+
+## 8.3 Additional evidence availability gaps identified during P.1
+
+These are proposed investigation observations for supervisor consideration. They do not amend the accepted ME or B1-F registers.
+
+| Observation | Impact |
+|---|---|
+| Accepted extraction reports unavailable locally | Faithful historical import cannot proceed |
+| Original complete raw schema unavailable | Exact historical field mapping cannot be approved yet |
+| Original supervisor review artifacts unavailable | Prior decisions cannot be fully transcribed |
+| Historical extraction commit references unconfirmed | Full provenance cannot be independently established |
+| Original batch boundaries unconfirmed | Final JSON filenames and batch count remain undetermined |
+
+## 8.4 Architectural risk register
+
+| Risk | Potential consequence | Recommended mitigation |
+|---|---|---|
+| Conversation context loss | Loss of accepted decisions and extraction continuity | Version-controlled checkpoints |
+| Reconstruction from totals | Fabricated historical evidence | Require original reports |
+| Raw and canonical mixing | Loss of historical interpretation | Separate datasets |
+| Identifier reassignment | Broken traceability | Immutable original identities |
+| Silent S02 normalisation | Loss of historical classification evidence | Preserve original values and B1-F05 |
+| Baseline replacement | Incorrect evidence provenance | Separate source and persistence commits |
+| Duplicate backlog management | Conflicting engineering priorities | Preserve GitHub Project authority |
+| Oversized evidence files | Difficult review and continuation | Bounded extraction batches |
+| Stale progress information | Incorrect work resumption | Update checkpoint with accepted changes |
+| Unverified approval claims | Governance failure | Preserve decision references and approval scope |
+| Sensitive historical content | Inappropriate repository disclosure | Review artifact suitability before import |
+| Shared worktree metadata | Unintended repository impact | Independent sandbox and remote-authority controls |
+| Excessive tooling | Increased maintenance burden | Start with Markdown and JSON |
+
+## 8.5 Decisions requiring supervisor or owner resolution
+
+| Decision | Recommendation |
+|---|---|
+| Approve dedicated persistence milestone | Approve |
+| Use audit/findings/ | Approve |
+| Use Markdown and JSON | Approve |
+| Keep seven proposed Markdown documents | Approve |
+| Delay physical canonical directory creation | Approve |
+| Separate foundation from historical import | Approve |
+| Recover original accepted reports | Required for complete historical migration |
+| Recover original supervisor dispositions | Required for faithful historical review preservation |
+| Preserve S02 unchanged during import | Required |
+| Introduce formal ADR infrastructure | Defer |
+| Introduce a database or new service | Unnecessary |
+| Add automated validation infrastructure | Defer pending demonstrated need |
+| Resume S04 during persistence | Defer |
+| Commence B.2 | Defer pending applicable conditions |
+
+———
+
+# SECTION 9 — Proposed acceptance criteria
+
+## 9.1 P.1 assessment acceptance
+
+| ID | Acceptance criterion | Assessment |
+|---|---|---|
+| P1-AC01 | Applicable governance instructions inspected | PASS |
+| P1-AC02 | Root fingerprint verified | PASS |
+| P1-AC03 | Authorised repository baseline verified | PASS |
+| P1-AC04 | Existing documentation architecture investigated | PASS |
+| P1-AC05 | Persistence architecture assessed | PASS |
+| P1-AC06 | Storage formats evaluated | PASS |
+| P1-AC07 | Approved classification vocabulary preserved | PASS |
+| P1-AC08 | Historical extraction accessibility assessed | PASS |
+| P1-AC09 | Durable handover designed | PASS |
+| P1-AC10 | Controlled implementation plan proposed | PASS |
+| P1-AC11 | ME-01 through ME-05 retained | PASS |
+| P1-AC12 | B1-F01 through B1-F05 accounted for | PASS with disclosed historical disposition limitation |
+| P1-AC13 | S02 unchanged | PASS |
+| P1-AC14 | No S04 extraction or consolidation | PASS |
+| P1-AC15 | Final repository integrity established | PASS |
+
+P.1 is suitable for independent assessment as a read-only design investigation.
+
+The missing historical inputs remain blockers for full historical migration.
+
+## 9.2 Proposed P.2A foundation acceptance
+
+The documentation foundation should be accepted only when:
+
+- [ ] An explicitly authorised branch and isolated worktree are used.
+- [ ] Only the seven approved Markdown files are added.
+- [ ] All twelve primary sources are registered.
+- [ ] The exact nine approved evidence classifications are documented.
+- [ ] Historical and persistence baselines are distinguished.
+- [ ] Supervisor-reported counts total 377 across five source groups.
+- [ ] Actual individual record availability is reported separately.
+- [ ] No fabricated extraction records exist.
+- [ ] ME-01 through ME-05 remain visible.
+- [ ] B1-F01 through B1-F05 are accounted for with accurate availability limitations.
+- [ ] B1-F05 remains outstanding.
+- [ ] Outstanding source groups are identified.
+- [ ] GitHub Project ownership of accepted backlog fields is preserved.
+- [ ] An independent reviewer can establish the current engineering state from the documentation.
+- [ ] No application, governance or existing audit files are modified.
+
+## 9.3 Proposed P.2B historical migration acceptance
+
+Complete historical migration should require:
+
+- [ ] Original accepted extraction inputs are available.
+- [ ] Historical schema mapping has been reviewed.
+- [ ] Original supervisor decisions and dispositions are faithfully preserved.
+- [ ] Original raw identifiers are retained.
+- [ ] Original source finding identifiers are retained.
+- [ ] Compound occurrence accounting remains unchanged.
+- [ ] Original S02 classifications remain unchanged.
+- [ ] Every imported record is traceable to its supplied extraction input.
+- [ ] Source provenance is recorded or explicitly identified as unavailable.
+- [ ] All 377 historical occurrences reconcile exactly.
+- [ ] S01 contains 88 accepted occurrences.
+- [ ] S02 contains 115 accepted occurrences.
+- [ ] S03 contains 132 accepted occurrences.
+- [ ] S07 contains 24 accepted occurrences.
+- [ ] S11 contains 18 accepted occurrences.
+- [ ] No raw records have been silently consolidated.
+- [ ] No canonical findings have been introduced.
+- [ ] Independent comparison against the supplied original reports is complete.
+- [ ] All discrepancies have an explicit reviewed disposition.
+
+If any original input remains unavailable, the migration must be reported as partial or blocked as applicable.
+
+## 9.4 Proposed integration acceptance
+
+- [ ] Candidate commit identified.
+- [ ] Independent technical review accepted.
+- [ ] Repository owner publishes the authorised pull request.
+- [ ] Required Maven verify succeeds for the applicable candidate.
+- [ ] Applicable current branch governance requirements are satisfied.
+- [ ] Review conversations are resolved.
+- [ ] Explicit owner acceptance is recorded.
+- [ ] Approved merge-commit integration is completed by the owner.
+- [ ] Post-merge documentation and source integrity are verified.
+- [ ] The continuation baseline is established.
+- [ ] Worktree and branch cleanup receive separate authorisation where required.
+
+## 9.5 Cross-conversation continuation acceptance
+
+A meaningful independent verification exercise would provide a reviewer with the repository and an authorised continuation assignment without the historical conversation transcript.
+
+The reviewer should be able to identify:
+
+1. The current engineering phase.
+2. The last accepted extraction.
+3. The five completed source groups.
+4. The seven outstanding source groups.
+5. The accepted total of 377 raw occurrences.
+6. The actual persisted occurrence count.
+7. Every outstanding evidence limitation.
+8. The supervisor review conditions.
+9. The S02 normalisation dependency.
+10. The original and continuation baselines.
+11. The existing backlog preservation requirements.
+12. The next authorised operation and stopping conditions.
+
+Successful completion would demonstrate that the proposed persistence design addresses the project owner's original concern.
+
+———
+
+# SECTION 10 — Final repository integrity
+
+## 10.1 Initial and final comparison
+
+| Property | Initial | Final | Result |
+|---|---|---|---|
+| Working directory | C:\Development\kafka-implementation-master | Identical | UNCHANGED |
+| Branch | master | master | UNCHANGED |
+| HEAD | 95cc44656bd96d896f29429e7eeb39b20527d63c | Identical | UNCHANGED |
+| Working tree | Clean | Clean | UNCHANGED |
+| Local tracking relationship | +0 -0 | +0 -0 | UNCHANGED |
+| Root AGENTS.md fingerprint | Accepted reference | Identical | UNCHANGED |
+| Repository-local .git/config fingerprint | Initial reference | Identical | UNCHANGED |
+
+### Root AGENTS.md SHA-256
+
+Initial and final:
+
+E77CD37C24FDFA485B79338602F6AE3D82E784C902E9970B9DAFE90F86AE6889
+
+### Repository-local .git/config SHA-256
+
+Initial and final:
+
+D659BBC2950229E22B2337A54FCB5A6BE9B8479020175DC6C21FFDFB3A255421
+
+### Final Git status
+
+# branch.oid 95cc44656bd96d896f29429e7eeb39b20527d63c
+# branch.head master
+# branch.upstream origin/master
+# branch.ab +0 -0
+
+No tracked or untracked working-tree changes were reported.
+
+## 10.2 Execution evidence
+
+The principal inspection commands included:
+
+Get-Location
+
+Get-FileHash AGENTS.md
+
+Get-Content AGENTS.md -Raw
+
+Get-ChildItem -Recurse -Force -Filter AGENTS.md -File
+
+Get-FileHash .git/config
+
+git --no-optional-locks status --porcelain=v2 --branch --untracked-files=all
+
+git --no-optional-locks -c safe.directory=C:/Development/kafka-implementation-master status --porcelain=v2 --branch --untracked-files=all
+
+git --no-optional-locks -c safe.directory=C:/Development/kafka-implementation-master ls-files
+
+git --no-optional-locks -c safe.directory=C:/Development/kafka-implementation-master ls-files --others --ignored --exclude-standard
+
+Additional targeted Get-Content, Select-String, Get-ChildItem and read-only Git history queries were used for documentation and artifact investigation.
+
+| Execution group | Exit code | Outcome |
+|---|---:|---|
+| Governance discovery and fingerprinting | 0 | Successful |
+| Initial Git status without exception | 1 | Ownership restriction |
+| Authorised command-scoped Git status | 0 | Successful |
+| Tracked documentation inventory | 0 | Successful |
+| Documentation and template inspection | 0 | Non-terminating constrained-language formatting errors occurred |
+| Replacement documentation and artifact inspection | 0 | Successful |
+| Targeted history and final integrity inspection | 0 | Successful |
+
+The formatting restriction affected presentation of part of an intermediate command's output. Relevant inspection was repeated without requesting broader permissions.
+
+## 10.3 Prohibited operations accounting
+
+| Operation | Executed or attempted |
+|---|---|
+| Repository file modifications | None |
+| Documentation creation | None |
+| AGENTS.md modification | None |
+| Application changes | None |
+| Branch creation or switching | None |
+| Worktree creation | None |
+| Checkout, reset, stash, clean, merge or rebase | None |
+| Commit or push | None |
+| Persistent configuration modification | None |
+| GitHub issue or Project modification | None |
+| Credential access | None |
+| Builds or tests | None |
+| Container or runtime operations | None |
+| S04 extraction | None |
+| S02 normalisation | None |
+| Canonical consolidation | None |
+| Backlog migration | None |
+
+No unexpected repository differences were detected.
+
+## 10.4 Verification limitations
+
+TDD, builds, runtime tests and CI execution were inapplicable to the authorised read-only design investigation.
+
+No implementation candidate, pull request or integration decision exists for P.1.
+
+No independent review or project-owner acceptance is claimed.
+
+———
+
+# Final architectural recommendation
+
+Approve AI-0.5.6-B.1-P.1 for supervisor review and authorise a separate persistence milestone before further extraction.
+
+The recommended sequence is:
+
+| Sequence | Assignment | Recommended action |
+|---:|---|---|
+| 1 | AI-0.5.6-B.1-P.1 | Review this architecture assessment |
+| 2 | Historical evidence recovery | Obtain original extraction reports and supervisor decisions |
+| 3 | Proposed P.2A | Establish the documentation foundation |
+| 4 | Proposed P.2B | Import and independently reconcile historical evidence |
+| 5 | Persistence integration | Complete mandatory governance and acceptance |
+| 6 | B.1 continuation | Resume S04 under explicit authorisation |
+| 7 | B1-F05 | Complete separately authorised S02 normalisation before B.2 |
+| 8 | B.2 | Begin consolidation once applicable prerequisites are satisfied |
+
+The proposed architecture preserves the existing engineering investment, supports independent verification and allows future conversations to resume from version-controlled evidence.
+
+The principal outstanding dependency is recovery of the original accepted extraction reports and supervisor dispositions.
+
+P.1 status: READY_FOR_REVIEW
+Historical evidence import: BLOCKED pending original inputs
+Protected master checkout: UNCHANGED
+
+Investigation stopped in accordance with the assignment. Awaiting engineering supervisor review and explicit project-owner authorisation before any persistence changes.

@@ -1,0 +1,257 @@
+I’ll verify the checkout and issue baseline, then extract findings by source. If the register exceeds the response limit, I’ll stop at a source boundary and list exactly what remains.
+# AI-0.5.6-B.1 — Architectural Findings Extraction
+
+Status IN_PROGRESS. This installment returns the complete source groups for S01, S07 and S11, with 131 raw occurrences. The next outstanding group is S02. The count describes documented occurrences in these three sources and carries no implication about the number of unique or currently unresolved deficiencies.
+
+## SECTION 1 — Repository baseline verification
+
+| Check | Observed baseline |
+|---|---|
+| Working directory | C:\Development\kafka-implementation-master |
+| Branch | master, tracking local origin/master |
+| HEAD | 95cc44656bd96d896f29429e7eeb39b20527d63c |
+| Working tree | Clean. No staged, unstaged or untracked entries. |
+| Representative backlog | GitHub #8–#11 open and #12 closed. |
+| Divergence from authorised baseline | None observed. |
+
+Git reads used the repository-specific, command-scoped ownership exception previously used in A.1 and A.2. Status checks used --no-optional-locks.
+
+## SECTION 2 — Source inspection coverage matrix
+
+| Source | Inspection in this installment | Register coverage |
+|---|---|---|
+| S01 audit/cross-service-architecture&deployment-integration.md | Fully inspected | Complete source group below |
+| S02 audit/order-service.md | Partial. Status matrix and ledger passages inspected as context. | Outstanding in full |
+| S03 audit/payment-service.md | Partial. Section index reviewed. | Outstanding in full |
+| S04 audit/inventory-service.md | Partial. Section index and earlier reconciliation evidence consulted. | Outstanding in full |
+| S05 audit/notification-service.md | Partial. Section index reviewed. | Outstanding in full |
+| S06 audit/infrastructure&kafka-integration.md | Partial. Finding register and selected supporting sections reviewed. | Outstanding in full |
+| S07 audit/shared-events.md | Fully inspected | Complete source group below |
+| S08 audit/api-gateway.md | Partial. Section index reviewed. | Outstanding in full |
+| S09 audit/eureka-server.md | Partial. Section index reviewed. | Outstanding in full |
+| S10 audit/observability.md | Partial. Section index reviewed. | Outstanding in full |
+| S11 audit/repository&build.md | Fully inspected | Complete source group below |
+| S12 SYSTEM_IMPROVE_ROADMAP.md | Partial. Section index and earlier reconciliation evidence consulted. | Outstanding in full |
+
+S13–S16 and S22 are provenance references. S17–S21 support issue mapping and governance context. This installment assigns raw IDs only to the three completed primary source groups.
+
+## SECTION 3 — Raw architectural findings register
+
+Each source heading supplies the source ID and repository-relative path for every row beneath it. The location column supplies the original heading, register stage or table, and line range. A dash in the original ID column denotes an unnumbered occurrence. The evidence column names one primary classification per row. Additional evidence and limitations appear alongside the documented observation or status. Within a source, a summary, checklist or scenario that merely restates the same occurrence supports the original row. Separately documented follow-ups, verification proposals and decisions retain their own rows.
+
+### S01 — audit/cross-service-architecture&deployment-integration.md
+
+The main register reflects the 9 October 2026 audit. The follow-up at lines 8–26 reflects 6 December 2026, at bca7938bd57c488d16ad5b49e9978aeae0cee87f. Source action labels such as FIX and VERIFY are proposals at that baseline.
+
+| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Source status, evidence and relationship |
+|---|---|---|---|---|---|
+| RAW-S01-001 | AI-001-01 / CSA-21 | December follow-up, 8–10 | Order persists state and outgoing intent atomically. Automatic dispatch still lacks a normal production path. | DOCUMENTED_REMEDIATION | Local persistence implemented with component tests. Dispatch open in S02 and #8/#9. Integrated proof covered by #10. Qualifies CSA-01 and CSA-21 for Order. |
+| RAW-S01-002 | AI-001-02 / CSA-16 | Kafka wire compatibility, 12–14 | Business-service producer formats and type headers differ. Generic deserializers and subtype listeners leave type reconstruction and routing uncertain. | SOURCE_OBSERVATION | Open at follow-up. Producer/consumer factories and stored-JSON Order outbox format cited. Real-broker route matrix unverified. S06 overlaps. #8/#10 cover immediate Order downstream scope. |
+| RAW-S01-003 | AI-001-03 / CSA-18, CSA-19, CSA-21 | Payment and Inventory transactional safety, 16–22 | Marker commits precede work and asynchronous send results are ignored. Races, skipped unfinished work and missing outcomes are plausible failure windows. | SOURCE_OBSERVATION | Open. Listener, guard and publisher boundaries cited. Runtime manifestation unverified. S04 and #11 cover Inventory in part. S20 qualifies the audit’s description of Inventory inserts. |
+| RAW-S01-004 | AI-001-04 / CSA-22, INF-08, INF-36 | DLT provisioning, 24–26 | Topic initializer omits Payment and Inventory DLTs and Notification’s separate DLQ while recoverers or fallback target them. | SOURCE_OBSERVATION | Open. Initializer and consumer recovery destinations cited. Deployed topic capacity, failed recovery and offset effects unverified. S06 and S05 overlap. |
+| RAW-S01-005 | CSA-01 | Stage 1, 75 | Order saves then publishes separately, allowing database state and Kafka to diverge. The audit extends the concern to other transitions. | HISTORICAL_FINDING | FIX proposed. Controller flow cited. S02 and December follow-up supersede the Order persistence portion. #8/#9 cover remaining Order dispatch scope. |
+| RAW-S01-006 | CSA-02 | Stage 1, 76 | Unguarded Order terminal transitions and absent version checking could let stale or concurrent updates overwrite state. | HISTORICAL_FINDING | FIX proposed from markCompleted/markCancelled. S02 documents subsequent guarded transitions and tested locking. |
+| RAW-S01-007 | CSA-03 | Stage 1, 77 | Payment stores a processed event marker but lacks a durable lifecycle or provider reference. | HISTORICAL_FINDING | FIX proposed. Reviewed persistence model cited. Related S03, CSA-12 and CSA-20. |
+| RAW-S01-008 | CSA-04 | Stage 1, 78 | Inventory decrements stock without an order-linked reservation, limiting safe release and reconciliation. | HISTORICAL_FINDING | FIX proposed from reservation workflow. Related S04 and CSA-23. #11 studies duplicate effects, with a narrower scope. |
+| RAW-S01-009 | CSA-05 | Stage 1, 79 | Payment may succeed before Inventory rejects, with cancellation leaving the payment unreversed. | HISTORICAL_FINDING | FIX proposed from saga flow. Related CSA-23 and S02 operational reconciliation. |
+| RAW-S01-010 | CSA-06 | Stage 1, 80 | Order POST returns a UUID, with no demonstrated retrieval endpoint for asynchronous fulfilment. | HISTORICAL_FINDING | IMPROVE proposed from reviewed API. Related CSA-29 and S02/S08. |
+| RAW-S01-011 | CSA-07 | Stage 1, 81 | Order request constraints and @Valid were absent in reviewed code, allowing invalid quantity or price to persist. | HISTORICAL_FINDING | FIX proposed. Request and controller cited. Related S02 API validation. |
+| RAW-S01-012 | CSA-08 | Stage 1, 82 | Inventory uses transactions and pessimistic locking with @Version. Concurrent behaviour, uniqueness and rollback lacked a race test. | VERIFICATION_GAP | KEEP/VERIFY. Mapping and repository lock are source evidence. S04 overlaps. #11 partly overlaps on concurrency and transaction testing. |
+| RAW-S01-013 | CSA-09 | Stage 1, 83 | Client-provided price influences simulated payment, creating an amount trust boundary before real charging. | HISTORICAL_FINDING | FIX proposed before real payment. Request and simulation path cited. Related S02/S03. |
+| RAW-S01-014 | CSA-10 | Stage 2, 89 | Requested-event contracts exist alongside choreography that reacts to already-published facts. | ARCHITECTURE_DECISION_PROPOSAL | DECIDE whether to retire or deliberately implement the requests. Reviewed listener paths only. Related CSA-11/17 and S07. |
+| RAW-S01-015 | CSA-11 | Stage 2, 90 | Requested-event and past-tense fact names obscure intent and ownership. | HISTORICAL_FINDING | Naming convention proposed, based on reviewed contract names. Related CSA-10 and S07. |
+| RAW-S01-016 | CSA-12 | Stage 2, 91 | PaymentCompletedEvent carries stock inputs but omits payment amount, currency and durable identity. | HISTORICAL_FINDING | Contract alignment proposed from reviewed payload. Related S03 and CSA-03. |
+| RAW-S01-017 | CSA-13 | Stage 2, 92 | Free-text failure reasons limit stable distinction between business rejection and technical failure. | HISTORICAL_FINDING | Typed codes and retry distinction proposed. Related S03/S04/S06. |
+| RAW-S01-018 | CSA-14 | Stage 2, 93 | Metadata propagates correlation but lacks a causation identifier for trace or replay investigation. | HISTORICAL_FINDING | Conditional IMPROVE/LATER. Related S02 replay evidence. The audit does not establish that a new field alone proves causation. |
+| RAW-S01-019 | CSA-15 | Stage 2, 94 | Only the reviewed OrderCreatedEvent owns a version constant. Other versions are set by callers. | HISTORICAL_FINDING | Standardisation and tests proposed. Related S02/S07. |
+| RAW-S01-020 | CSA-16 | Stage 2, 95 | Header suppression, generic deserialization and mixed types leave reconstruction unproven. | VERIFICATION_GAP | Real Kafka contract test and discriminator strategy proposed. December AI-001-02 refreshes this evidence. S06 and #8/#10 overlap in part. |
+| RAW-S01-021 | CSA-17 | Stage 2, 96 | Requested-event use was absent in supplied paths, with repository-wide uses unchecked. | VERIFICATION_GAP | Check usages before removal. Related CSA-10 and S02/S07. |
+| RAW-S01-022 | CSA-18 | Stage 3, 104 | Marker commits ahead of business work could cause redelivery to skip unfinished processing. | HISTORICAL_FINDING | Transactional claim, work and outbox proposed. S02 supersedes the Order portion. December AI-001-03 and #11 revisit other scope. |
+| RAW-S01-023 | CSA-19 | Stage 3, 105 | Order/Payment check-then-save can race. Inventory’s flush-and-catch path may conflate different integrity failures or encounter rollback-only state. | HISTORICAL_FINDING | Atomic claim and tests proposed. S02 supersedes the Order portion. #11 investigates actual Inventory persistence and rollback. |
+| RAW-S01-024 | CSA-20 | Stage 3, 106 | Payment lacks durable provider idempotency and reconciliation for ambiguous external results. | HISTORICAL_FINDING | Provider identity, durable outcomes and reconciliation proposed before real charging. Related S03. |
+| RAW-S01-025 | CSA-21 | Stage 3, 107 | The October audit recorded absent outboxes and possible DB/Kafka divergence across publishing boundaries. | HISTORICAL_FINDING | Outbox or equivalent proposed. December S01/S02 supersede the Order persistence portion. #8–#10 cover distinct remaining Order scope. |
+| RAW-S01-026 | CSA-22 | Stage 3, 108 | DLT handlers existed with missing destinations and no evidenced inspection/replay workflow. | HISTORICAL_FINDING | Provisioning, classification, replay, audit and alerts proposed. December AI-001-04 refreshes provisioning. S02 documents narrower Order recovery evidence. |
+| RAW-S01-027 | CSA-23 | Stage 3, 109 | Refund, void and release compensation and durable outcomes were absent in reviewed saga. | HISTORICAL_FINDING | Explicit saga failure transitions proposed. Related CSA-05, S02 and S03/S04. |
+| RAW-S01-028 | CSA-24 | Stage 3, 110 | Normal fallback return may hide processing failure from Spring Kafka. | RUNTIME_HYPOTHESIS | Exception propagation and retry ownership proposed. Related S03–S06. S02 documents later Order-specific handling and profile limitations. |
+| RAW-S01-029 | CSA-25 | Stage 4, 118 | Gateway references ipKeyResolver. The audit records owner confirmation that the bean was absent and warns of route/limiter failure. | HISTORICAL_FINDING | Resolver and 429 verification proposed. Compare S08 resolver observations at its own baseline. |
+| RAW-S01-030 | CSA-26 | Stage 4, 119 | Discovery locator beside explicit routes may expose unintended service-ID routes. | HISTORICAL_FINDING | Route restriction proposed based on reviewed Gateway settings. Related S08. Effective exposure untested here. |
+| RAW-S01-031 | CSA-27 | Stage 4, 120 | Gateway base YAML forces the Docker profile, influencing local runs. | HISTORICAL_FINDING | Launch-time profile selection proposed. Related S08 and S06. |
+| RAW-S01-032 | CSA-28 | Stage 4, 121 | Docker hostnames in base YAML and the Redis namespace raise profile and binding concerns. | HISTORICAL_FINDING | Configuration changes and binding verification proposed. Related S08. Effective binding remains a verification gap in this source. |
+| RAW-S01-033 | CSA-29 | Stage 4, 122 | Gateway GET route had no corresponding handler in the reviewed Order controller. | HISTORICAL_FINDING | VERIFY/FIX proposed. Related CSA-06/S08. Scope limited to supplied controller. |
+| RAW-S01-034 | CSA-30 | Stage 4, 123 | Identity/JWT/authorisation intentionally deferred. Request user identity remains untrusted before public exposure. | DOCUMENTED_DEFERRAL | Planned workstream. No independent approval record or requirement for a new service documented here. Related S08/S12. |
+| RAW-S01-035 | CSA-31 | Stage 4, 124 | Published business ports allow host-side access around Gateway controls. | HISTORICAL_FINDING | Port restrictions and local exceptions proposed. Related S06/S08. |
+| RAW-S01-036 | CSA-32 | Stage 4, 125 | Registration and basic health leave DB, Kafka and business readiness unproven. | VERIFICATION_GAP | Dependency restart and routing checks proposed. Related S08/S09. |
+| RAW-S01-037 | CSA-33 | Stage 4, 126 | Gateway and Eureka use different Zipkin property paths, leaving trace export binding uncertain. | VERIFICATION_GAP | Standardisation and trace test proposed. Related S08–S10. |
+| RAW-S01-038 | CSA-34 | Stage 5, 132 | Cross-project Compose readiness is not enforced by ordinary depends_on, leaving a startup/reconnection gap. | HISTORICAL_FINDING | Scripted startup and app reconnection proposed. Related S06. |
+| RAW-S01-039 | CSA-35 | Stage 5, 133 | Reviewed business Compose lacked health checks and restart policy. | HISTORICAL_FINDING | Health, restart and crash-recovery checks proposed. Related S06. |
+| RAW-S01-040 | CSA-36 | Stage 5, 134 | Dockerfiles copy prebuilt JARs, risking stale image contents. | HISTORICAL_FINDING | Wrapper verification before image build proposed. Multi-stage build conditional. Related S11/S12. |
+| RAW-S01-041 | CSA-37 | Stage 5, 135 | Mutable image tags weaken reproducibility. | HISTORICAL_FINDING | Pin external and version application images proposed. Related S08/S10. |
+| RAW-S01-042 | CSA-38 | Stage 5, 136 | Zipkin and Kafka Exporter reside in Platform despite observability ownership. | HISTORICAL_FINDING | Layer consolidation proposed. Related S08/S10. |
+| RAW-S01-043 | CSA-39 | Stage 5, 137 | Repeated Compose topic variables may fail to bind to consumed Spring properties. | HISTORICAL_FINDING | Binding convention and runtime verification proposed. Related S06/S12. |
+| RAW-S01-044 | CSA-40 | Stage 5, 138 | Restart policies differ across layers, with Alertmanager singled out. | HISTORICAL_FINDING | Recovery policy and tests proposed. Related CSA-35/S10. |
+| RAW-S01-045 | CSA-41 | Stage 5, 139 | Grafana’s short depends_on leaves readiness and reconnect behaviour unproven. | VERIFICATION_GAP | Restart verification proposed. Related S10. |
+| RAW-S01-046 | CSA-42 | Stage 5, 140 | Missing MySQL data-directory volume risks data loss on recreation. | HISTORICAL_FINDING | Persistent volume and restore exercise proposed. Explicit overlap with S06 INF-01. No data-loss incident established. |
+| RAW-S01-047 | CSA-43 | Stage 6, 146, 150 | Unit and service regression suites absent in the historical snapshot. | HISTORICAL_FINDING | Owner confirmation cited. Later S02 and Maven verification history supersede the blanket absence claim. Per-module coverage remains outside this extraction. |
+| RAW-S01-048 | CSA-44 | Stage 6, 151 | No real MySQL/Kafka integration tests for the reliability paths reviewed. | HISTORICAL_FINDING | Testcontainers proposed. S02 documents subsequent scoped proofs. #10 still represents integrated Order publication verification. |
+| RAW-S01-049 | CSA-45 | Stage 6, 152 | Complete saga happy/failure-path automation absent at snapshot. | HISTORICAL_FINDING | Proposed E2E state assertions. #10 covers narrower Order publication, with partial overlap. |
+| RAW-S01-050 | CSA-46 | Stage 6, 153 | Crash, duplicate, outage, DLT or compensation recovery cases lacked evidence at snapshot. | HISTORICAL_FINDING | Targeted failure tests proposed. S02 documents limited later coverage. #10 and #11 address separate subsets. |
+| RAW-S01-051 | CSA-47 | Stage 6, 146, 154 | Deployment smoke script not demonstrated. | VERIFICATION_GAP | CLI/PowerShell smoke coverage proposed. Related S12. |
+| RAW-S01-052 | CSA-48 | Stage 6, 155 | Historical build success lacked a behavioural gate. | HISTORICAL_FINDING | Surefire/Failsafe and CI proposed. Later CI establishment is recorded at 94a3d02. Capability-level coverage remains a separate question. |
+| RAW-S01-053 | — | System map and architectural decisions, 63 | Defer Kubernetes, mesh, separate orchestrator, Debezium and full rewrite unless a need is evidenced. | DOCUMENTED_DEFERRAL | Source scope guardrail. Approval outside this audit unavailable. Related S12 scope control. |
+| RAW-S01-054 | — | Pending Phase 1 ADRs, 65, item A | Choose choreography or orchestration. Audit favours retaining choreography initially. | ARCHITECTURE_DECISION_PROPOSAL | Pending ADR. Related RAW-S01-053 and S12. |
+| RAW-S01-055 | — | Pending Phase 1 ADRs, 65, item B | Compare inventory-first and payment-authorisation-first sequencing against failure and compensation costs. | ARCHITECTURE_DECISION_PROPOSAL | Pending ADR. Related CSA-05/23 and question at line 280. |
+| RAW-S01-056 | — | Pending Phase 1 ADRs, 65, item C | Define payment authorisation, capture and refund semantics. | ARCHITECTURE_DECISION_PROPOSAL | Pending ADR. Required before final compensation payloads. Related S03. |
+| RAW-S01-057 | — | Pending Phase 1 ADRs, 65, item D | Choose outbox publisher design. | ARCHITECTURE_DECISION_PROPOSAL | Pending ADR at baseline. Related S02 components and #9 automatic dispatch design. |
+| RAW-S01-058 | — | Pending Phase 1 ADRs, 65, item E | Choose event discriminator and schema evolution policy. | ARCHITECTURE_DECISION_PROPOSAL | Pending ADR. Related CSA-15/16 and S06/S07. |
+| RAW-S01-059 | — | Pending Phase 1 ADRs, 65, item F | Define internal versus published ports and local versus production profiles. | ARCHITECTURE_DECISION_PROPOSAL | Pending ADR. Related CSA-27/31 and S06. |
+| RAW-S01-060 | — | Stage 5, other cross-references, 142 | Hardcoded administrative defaults create deployment credential concerns. | HISTORICAL_FINDING | Cross-reference only. Related S06/S10. No effective deployment secret handling established here. |
+| RAW-S01-061 | — | Stage 5, other cross-references, 142 | Broad host port publishing appears across layers. | HISTORICAL_FINDING | Cross-reference reinforces CSA-31 and S06. Local exceptions remain a design question. |
+| RAW-S01-062 | — | Stage 5, other cross-references, 142 | ddl-auto=update is flagged in deployment configuration. | HISTORICAL_FINDING | Cross-reference supplies no binding or effective profile result. Related S06 and #9/#10. |
+| RAW-S01-063 | — | Stage 5, other cross-references, 142 | Legacy Prometheus export property may be ineffective. | VERIFICATION_GAP | Binding unverified. Related S10. |
+| RAW-S01-064 | — | Stage 5, other cross-references, 142 | Gateway EUREKA_SERVER environment setting may fail to bind. | VERIFICATION_GAP | Cross-reference to reviewed environment setting. Related S08. |
+| RAW-S01-065 | — | Stage 5, other cross-references, 142 | EUREKA_CLIENT_SERVICEURL_DEFAULTZONE effective binding needs proof. | VERIFICATION_GAP | Cross-reference with no runtime resolution. Related S09/S06. |
+| RAW-S01-066 | — | Stage 5, other cross-references, 142 | Notification topic and DLT names need alignment. | HISTORICAL_FINDING | Later detailed in S05 and overlaps S06 and December DLT follow-up. |
+| RAW-S01-067 | — | Stage 5, other cross-references, 142 | Full JDK runtime increases image size. | HISTORICAL_FINDING | Cross-reference only. Related S09 container findings. |
+| RAW-S01-068 | — | Stage 5, other cross-references, 142 | Kafka Exporter restart and reconnect need verification. | VERIFICATION_GAP | Cross-reference only. Related S10/S06. |
+| RAW-S01-069 | — | Failure scenario matrix, 181 | Send succeeds but worker crashes before recording acknowledgement, allowing duplicate publication. | RUNTIME_HYPOTHESIS | Target is downstream deduplication and eventual progress. S02 records component evidence. #10 covers integrated ambiguity and recovery. |
+| RAW-S01-070 | — | Failure scenario matrix, 184 | Competing reservations might oversell if the locking assumptions fail. | RUNTIME_HYPOTHESIS | MySQL concurrency proof proposed. Related CSA-08/S04. Distinct from same-event duplicate reservation in #11. |
+| RAW-S01-071 | — | Failure scenario matrix, 185 | Kafka unavailable on startup may produce inconsistent startup and recovery. | RUNTIME_HYPOTHESIS | Bounded startup, reconnect or clear failure proposed. Related CSA-34 and S06. |
+| RAW-S01-072 | — | Failure scenario matrix, 186 | Redis outage may reject/error Gateway requests. Fail-open/fail-closed behaviour is unspecified in the matrix. | RUNTIME_HYPOTHESIS | Visible policy and Gateway integration proof proposed. Related S08. |
+| RAW-S01-073 | — | Failure scenario matrix, 187 | Eureka outage or stale registration may break routing despite application health. | RUNTIME_HYPOTHESIS | Discovery failure response and recovery test proposed. Related CSA-32 and S09. |
+| RAW-S01-074 | — | Phase 1 test strategy, T1, 196–200 | Define a meaningful Maven and CI test gate with visible reports and failure propagation. | PROPOSED_IMPROVEMENT | POM/engine/profile audit and negative control proposed. Related CSA-48 and later CI history. |
+| RAW-S01-075 | — | Phase 1 test strategy, T2, 202–207 | Exercise domain and request invariants before infrastructure-dependent checks. | PROPOSED_IMPROVEMENT | Proposed Order, Inventory, Payment and controller assertions. Related CSA-43 and S02–S04. |
+| RAW-S01-076 | — | Phase 1 test strategy, T3, 209–213 | Verify claim, locking, uniqueness and rollback against real MySQL mappings and migrations. | PROPOSED_IMPROVEMENT | Proposed transaction tests. Related CSA-44, S02 and #11 in part. |
+| RAW-S01-077 | — | Phase 1 test strategy, T4, 215–219 | Verify real serializer/deserializer routes and event identity, retries, DLT and outbox failure behaviour. | PROPOSED_IMPROVEMENT | Proposed route and failure assertions. #10 covers immediate downstream scope. |
+| RAW-S01-078 | — | Phase 1 test strategy, T5, 221–225 | Verify saga convergence across success, failures, duplicate delivery and compensation. | PROPOSED_IMPROVEMENT | Isolated dependencies and bounded waits proposed. Related CSA-45/S12. |
+| RAW-S01-079 | — | Phase 1 test strategy, T6, 227–231 | Verify reproducible deployment, restart recovery, persistence and Gateway/telemetry behaviour. | PROPOSED_IMPROVEMENT | Proposed smoke and fault exercises. Related CSA-46/47 and S12. |
+| RAW-S01-080 | — | Phase 1 test strategy, CI recommendation, 233 | Define which test suites run on push, PR and later stages. | PROPOSED_IMPROVEMENT | Proposed cadence and documented verify scope. Related CSA-48/S12. |
+| RAW-S01-081 | — | Questions and evidence, 275 | Obtain actual EventType and complete publisher/listener evidence for keys, names and fallbacks. | VERIFICATION_GAP | Open question at baseline. Related S06/S07. |
+| RAW-S01-082 | — | Questions and evidence, 276 | Establish POM/test tree, profile and test ownership baseline. | VERIFICATION_GAP | Open question at baseline. Related CSA-48 and S11/S12. |
+| RAW-S01-083 | — | Questions and evidence, 277 | Resolve effective YAML and Kafka factory wiring for binding and type dispatch. | VERIFICATION_GAP | Open question at baseline. Related S06 and AI-001-02. |
+| RAW-S01-084 | — | Questions and evidence, 278 | Inspect provisioning and health inputs before checking startup and persistence. | VERIFICATION_GAP | Open question at baseline. Topic script, MySQL init and Docker health referenced. Related S06. |
+| RAW-S01-085 | — | Questions and evidence, 279 | Capture the actual manual startup workflow before automating it. | VERIFICATION_GAP | README and scripts requested. Related CSA-47/S12. |
+| RAW-S01-086 | — | Questions and evidence, 281 | Notification storage provisioning cannot be determined from Compose omission alone. | VERIFICATION_GAP | Open question at baseline. Related S05 and S06 INF-14. |
+| RAW-S01-087 | — | Event ownership and consistency matrix, 166–167, 171 | Notification was intended to receive Order outcomes but subscribed to legacy topics. | HISTORICAL_FINDING | Reviewed producer/listener paths underpin the matrix. S05 December N-01 follow-up and S06 INF-19 overlap. Runtime trace unavailable. |
+| RAW-S01-088 | — | Stage 2, metadata invariant, 98 | Reviewed metadata creates new event IDs, propagates correlation and uses the order ID as aggregate key. Ordering applies within a topic partition. | SOURCE_OBSERVATION | KEEP. EventMetadata, EventMetadataFactory and supplied event types cited. Related S06/S07. Supplied contracts bound the claim. |
+
+### S07 — audit/shared-events.md
+
+All source statuses below refer to the Phase 0 audit. KEEP entries record positive source observations with no adverse consequence stated.
+
+| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |
+|---|---|---|---|---|---|
+| RAW-S07-001 | — | KEEP, 4–5 | Shared Events is a small dedicated contract module. | SOURCE_OBSERVATION | Keep. Module boundary cited. Related S11 and S01 system map. |
+| RAW-S07-002 | — | KEEP, 7 | Event contracts grouped by domain. | SOURCE_OBSERVATION | Keep. Package layout cited. Related S11. |
+| RAW-S07-003 | — | KEEP, 9 | Contracts use immutable records. | SOURCE_OBSERVATION | Keep. Event records cited. Related S01. |
+| RAW-S07-004 | — | KEEP, 11 | Event identity carried as eventId. | SOURCE_OBSERVATION | Keep. Metadata field cited. Related RAW-S01-088. |
+| RAW-S07-005 | — | KEEP, 13 | Correlation carried as correlationId. | SOURCE_OBSERVATION | Keep. Metadata field cited. Related RAW-S01-088 and CSA-14. |
+| RAW-S07-006 | — | KEEP, 15 | Occurrence time carried as occurredAt. | SOURCE_OBSERVATION | Keep. Metadata field cited. |
+| RAW-S07-007 | — | KEEP, 17 | Producer identity carried as sourceService. | SOURCE_OBSERVATION | Keep. Metadata field cited. |
+| RAW-S07-008 | — | KEEP, 19 | orderId is consistent aggregate identity in the reviewed contracts. | SOURCE_OBSERVATION | Keep. Related RAW-S01-088 and S06 INF-09. Contract evidence does not assert a delivered broker record. |
+| RAW-S07-009 | — | KEEP, 21 | DomainEvent provides a common abstraction. | SOURCE_OBSERVATION | Keep. Contract type cited. Related S01. |
+| RAW-S07-010 | — | KEEP, 23 | Event version is carried in metadata. | SOURCE_OBSERVATION | Keep. Field presence is compatible with the version-ownership concern below. |
+| RAW-S07-011 | — | FIXED DURING AUDIT, 25–29 | EventMetadataFactory no longer automatically inherits upstream version. Audit reports recompilation. | DOCUMENTED_REMEDIATION | Fixed during audit. 7357c92 is consistent historical provenance. Compilation artifacts unavailable. Related CSA-15, with narrower scope. |
+| RAW-S07-012 | — | IMPROVE, 31–33 | Contract-owned version declarations are inconsistent. Only OrderCreatedEvent had a constant in the audit. | HISTORICAL_FINDING | Improve. Related CSA-15 and S02 literal-version finding. |
+| RAW-S07-013 | — | IMPROVE, 35–36 | Listener version literals are scattered and recorded as temporary. | HISTORICAL_FINDING | Improve. Related RAW-S07-012 and S02. |
+| RAW-S07-014 | — | INVESTIGATE, 38–39 | Value of EventType is unclear. | VERIFICATION_GAP | Investigate. No redundancy established. Related RAW-S01-081 and RAW-S07-021. |
+| RAW-S07-015 | — | INVESTIGATE, 41 | Compare shared factory with service-level mapper ownership. | VERIFICATION_GAP | Investigate. Named mapper configurations cited. Related S02/S06/S11. |
+| RAW-S07-016 | — | INVESTIGATE, 43 | PaymentRequestedEvent had no apparent usages. | VERIFICATION_GAP | Investigate. Full usage evidence unavailable. Related CSA-10/17. |
+| RAW-S07-017 | — | INVESTIGATE, 45 | InventoryReserveRequestedEvent had no apparent usages. | VERIFICATION_GAP | Investigate. Full usage evidence unavailable. Related CSA-10/17. |
+| RAW-S07-018 | — | INVESTIGATE, 47 | DLT constants had no direct Java usages. | VERIFICATION_GAP | Investigate. Literal/derived destination semantics remain separate. Related S02/S06. |
+| RAW-S07-019 | — | INVESTIGATE, 49 | Exact event topology needs verification. | VERIFICATION_GAP | Investigate. S01/S06 later provide reviewed topology with runtime limits. |
+| RAW-S07-020 | — | LATER, 51–53 | Standardise version declarations after understanding topology. | DOCUMENTED_DEFERRAL | Conditional deferral recorded. Related RAW-S07-012/019 and CSA-15. |
+| RAW-S07-021 | — | DO NOT CHANGE YET, 55–56 | Retain EventType while its value is investigated. | DOCUMENTED_DEFERRAL | Source direction only. Related RAW-S07-014. |
+| RAW-S07-022 | — | DO NOT CHANGE YET, 58 | Retain requested-event contracts pending usage/topology evidence. | DOCUMENTED_DEFERRAL | Source direction only. Related RAW-S07-016/017 and CSA-10/17. |
+| RAW-S07-023 | — | DO NOT CHANGE YET, 60 | Retain DLT constants pending investigation. | DOCUMENTED_DEFERRAL | Source direction only. Related RAW-S07-018. |
+| RAW-S07-024 | — | DO NOT CHANGE YET, 62 | Retain the mapper factory pending ownership investigation. | DOCUMENTED_DEFERRAL | Source direction only. Related RAW-S07-015. |
+
+### S11 — audit/repository&build.md
+
+KEEP entries record positive observations at the audit baseline. Their cited architectural feature is the supporting evidence available in this source.
+
+| Raw ID | Original ID | Location | Component and documented observation or consequence | Primary evidence | Status, support and relationship |
+|---|---|---|---|---|---|
+| RAW-S11-001 | — | KEEP, 4–5 | Multi-module Maven structure provides a clear repository boundary. | SOURCE_OBSERVATION | Keep. Reactor structure cited. Related S01. |
+| RAW-S11-002 | — | KEEP, 7 | Business services are separate modules. | SOURCE_OBSERVATION | Keep. Module layout cited. Related S01. |
+| RAW-S11-003 | — | KEEP, 9 | Platform services are separated. | SOURCE_OBSERVATION | Keep. Module layout cited. Related S01. |
+| RAW-S11-004 | — | KEEP, 11 | Dedicated Shared Events module. | SOURCE_OBSERVATION | Keep. Apparent duplicate of RAW-S07-001. |
+| RAW-S11-005 | — | KEEP, 13 | Four-layer local deployment structure. | SOURCE_OBSERVATION | Keep. Compose layout cited. Related S01/S06. |
+| RAW-S11-006 | — | KEEP, 15 | Spring Boot parent provides shared build configuration. | SOURCE_OBSERVATION | Keep. Parent configuration cited. |
+| RAW-S11-007 | — | KEEP, 17 | Spring Cloud BOM exists. | SOURCE_OBSERVATION | Keep. BOM cited. Child ownership concerns in S08/S09 have distinct scope. |
+| RAW-S11-008 | — | KEEP, 19 | Boot and Cloud versions described as mutually compatible. | SOURCE_OBSERVATION | Keep. Baseline claim. Supporting compatibility matrix or run artifacts absent. Compatibility and support lifecycle are separate concerns. |
+| RAW-S11-009 | — | KEEP, 21 | Java version centrally defined. | SOURCE_OBSERVATION | Keep. Build configuration cited. |
+| RAW-S11-010 | — | KEEP, 23 | Contracts organised by domain. | SOURCE_OBSERVATION | Keep. Apparent duplicate of RAW-S07-002. |
+| RAW-S11-011 | — | IMPROVE / INVESTIGATE, 25–26 | Notification base package naming differs. | HISTORICAL_FINDING | Improve. aa50a5b records a subsequent naming change and is potential supersession. |
+| RAW-S11-012 | — | IMPROVE / INVESTIGATE, 28 | Multiple module-level Maven wrappers were present. | HISTORICAL_FINDING | Improve. 7d6db91 records migration to the root wrapper. Related RAW-S11-013. |
+| RAW-S11-013 | — | IMPROVE / INVESTIGATE, 30 | Root Maven wrapper was absent from the source snapshot. | HISTORICAL_FINDING | Improve. Superseded by recorded root wrapper migration at 7d6db91. Related S01 CSA-36 and S12. |
+| RAW-S11-014 | — | IMPROVE / INVESTIGATE, 32 | Audit records Boot/Cloud baseline as end-of-life. | HISTORICAL_FINDING | Improve/investigate. No supporting lifecycle reference in this audit. Current upstream lifecycle was outside extraction. |
+| RAW-S11-015 | — | IMPROVE / INVESTIGATE, 34 | Whether event serialization belongs in Shared Events needs review. | VERIFICATION_GAP | Investigate ownership. Related S07 mapper review and S06 configuration. |
+| RAW-S11-016 | — | IMPROVE / INVESTIGATE, 36 | Child POM consistency requires inspection. | VERIFICATION_GAP | Investigate. Related S08/S09 and RAW-S01-082. |
+| RAW-S11-017 | AI-F11 | Operational observation, 41–55 | Git ownership checks blocked historical sandbox reads in two specific working copies. Command-scoped authorisations were recorded. | HISTORICAL_FINDING | Operational observation. Scope limited to named repositories. Underlying identities not independently established in the source. No application defect alleged. |
+| RAW-S11-018 | — | LATER, 57–58 | Dependency/platform upgrade decision deferred. | DOCUMENTED_DEFERRAL | Later. Related RAW-S11-014 and S12. No independent approval record supplied. |
+
+## SECTION 4 — Potential cross-source overlap register
+
+| Relationship | Occurrences or references | Boundary to preserve |
+|---|---|---|
+| Apparent duplicate | RAW-S07-001/002 and RAW-S11-004/010 | Same module and package observations in different audits. Retain both occurrences. |
+| Historical supersession | RAW-S01-005/006/022/023/025 and S02 | Later Order persistence, claim and transition evidence supersedes the relevant October Order observations. Preserve non-Order scope and automatic dispatch separately. |
+| Potential partial coverage | RAW-S01-001/020/077 and #8–#10 | The existing Order epic, implementation and verification scopes intersect without covering every cross-service route. |
+| Potential partial coverage | RAW-S01-003/012/022/023/076 and #11 | Inventory claim, transaction and duplicate-effect investigation. Payment and competing reservations for different orders may require distinct evidence. |
+| Related but potentially distinct | RAW-S01-004/026, S06 INF-08/36 and S02 Kafka recovery | Provisioning, API-level recovery behaviour, deployed offsets and operational replay concern separate guarantees. |
+| Related but potentially distinct | RAW-S01-019/058, RAW-S07-011/012/013/020 | Factory inheritance fix, version ownership and schema policy have different scopes. |
+| Related but potentially distinct | RAW-S01-062, S06 schema policy and #9/#10 | Source configuration discrepancy overlaps test environment preparation. Effective deployment policy and dedicated remediation remain separate questions. |
+| Unclear relationship | RAW-S01-029 and S08 resolver observations | Each source’s reviewed bean, name and baseline must be reconciled before concluding duplication or contradiction. |
+
+## SECTION 5 — Existing backlog coverage observations
+
+| Existing record | Coverage observed |
+|---|---|
+| #8 — Order publication epic (https://github.com/timoteidumitru/kafka-implementation/issues/8) | Represents the capability gap. Includes immediate downstream compatibility. |
+| #9 — Automatic dispatch (https://github.com/timoteidumitru/kafka-implementation/issues/9) | Represents the missing production claim-to-relay path. Carries the Docker schema-policy concern as an integration environment consideration. |
+| #10 — Integrated publication and recovery (https://github.com/timoteidumitru/kafka-implementation/issues/10) | Represents the normal HTTP-to-MySQL-to-Kafka proof and applicable recovery scenarios. A.2 recorded the issue-level dependency on #9. |
+| #11 — Inventory investigation (https://github.com/timoteidumitru/kafka-implementation/issues/11) | Represents the assigned-ID, transaction boundary, retry and async publication hypotheses. Duplicate reservation remains unconfirmed. |
+| #12 — Governance validation (https://github.com/timoteidumitru/kafka-implementation/issues/12) | Closed governance acceptance record. Excluded from the raw architectural findings count. |
+
+## SECTION 6 — Documented remediation, supersession and deferral evidence
+
+- RAW-S01-001 records atomic Order persistence and component coverage as implemented. Its December update and S02 narrow the original dual-write claim while preserving the automatic dispatch and integrated verification gaps.
+- RAW-S07-011 records the version inheritance fix and the audit’s recompilation claim. Version declarations, literal usage and topology standardisation retain separate occurrences.
+- History associates the historical S11 wrapper observations with the later root-wrapper migration and records a later Notification package naming change. The rows preserve the original observations with the change references.
+- RAW-S01-034/053, RAW-S07-020–024 and RAW-S11-018 preserve source deferrals or scope directions. RAW-S01-054–059 preserve pending ADR proposals. Separate approval evidence remains unavailable where indicated.
+
+## SECTION 7 — Evidence limitations and unresolved questions
+
+- ME-01 and ME-02. The original AI-015 assessment and original AI-001, AI-002 and AI-010 records remain unavailable. The representative issues, dated audits and supervisor summary support the preserved scope only.
+- ME-03. Comprehensive ADR and deferral approval records remain unavailable. An audit’s proposed decision or direction establishes what the audit recorded.
+- ME-04. Live Project classifications, statuses and relationships were not independently verified. The baseline read verified repository issue states.
+- ME-05. Original runtime and test artifacts remain unavailable. The Order dispatch source observation and the integrated verification requirement remain distinct. Inventory’s assigned-ID persistence outcome and duplicate stock reservation remain unconfirmed. Kafka compatibility coverage is partial. The Docker schema-policy values preserve a source discrepancy with deployed effect unverified.
+- Nine primary source groups remain outstanding. Cross-source relationships in this installment are provisional within that coverage.
+
+## SECTION 8 — Extraction accounting and completeness assessment
+
+The count uses three mutually exclusive buckets. Entries with an original ID count as explicit even when they also record an outcome or decision. Unnumbered remediation, deferral and architecture decision proposals count under remediation or decision. Other unnumbered findings, positive observations, hypotheses, verification gaps and implementation/test proposals count as unnumbered observations.
+
+| Source | Explicit | Unnumbered observations | Unnumbered remediation or decision | Returned |
+|---|---:|---:|---:|---:|
+| S01, RAW-S01-001–088 | 52 | 29 | 7 | 88 |
+| S07, RAW-S07-001–024 | 0 | 18 | 6 | 24 |
+| S11, RAW-S11-001–018 | 1 | 16 | 1 | 18 |
+| Reconciled total | 53 | 63 | 14 | 130 |
+
+Count correction. The row ranges and reconciled table establish 130 returned occurrences. The opening figure of 131 is incorrect.
+
+| Source | Reviewed material without additional raw rows |
+|---|---|
+| S01 | Executive recap, flow diagram, transaction guardrail, repeated event and failure scenarios, implementation waves, acceptance checklist, cross-reference index and final judgment. These repeat extracted occurrences, supply supporting context, or describe sequencing and acceptance. Line 280 reiterates the payment sequencing and semantics ADR proposals. |
+| S07 | Title and formatting. The recompilation line supports the fix record in RAW-S07-011. |
+| S11 | Title and empty FIX / DON'T ADD entries. They supply no additional occurrence. |
+| S02–S06, S08–S10, S12 | All sections remain outstanding for extraction. Partial reads in Section 2 supplied context only. No source file was identified as inaccessible. |
+
+Continuation boundary: This installment ends after RAW-S11-018. The outstanding source groups are S02, S03, S04, S05, S06, S08, S09, S10 and S12, starting at RAW-S02-001. Their counts are pending extraction.
+
+## SECTION 9 — Final repository and external-state integrity verification
+
+The Git working tree remained unchanged and clean. Final status again reported master...origin/master at 95cc44656bd96d896f29429e7eeb39b20527d63c. Status, HEAD resolution, unstaged diff and staged diff each returned exit code 0.
+
+The assignment used local reads and a read-only GitHub issue query. Repository files, configuration, branches, commits, issues and Project records were untouched. No builds, tests or runtime operations ran. Work stopped at the stated B.1 continuation boundary.

@@ -1,0 +1,1250 @@
+# AI-0.5.6-B.1 — Continuation 02
+
+## Operational Governance Reconciliation and Order Service Architectural Findings Extraction
+
+| Report attribute | Result |
+|---|---|
+| Engineering role | Senior Java Backend Engineer and Distributed Systems Architect |
+| Execution mode | READ_ONLY |
+| Authorised source | S02 — audit/order-service.md |
+| Governance compatibility | Confirmed |
+| Baseline verification | Passed |
+| Source inspection | 308 of 308 lines |
+| S02 raw occurrences returned | 115 |
+| Previously accepted occurrences | 130 |
+| Updated cumulative extraction | 245 |
+| Repository modifications | None |
+| S02 extraction status | READY_FOR_REVIEW |
+| Overall B.1 status | IN_PROGRESS |
+
+The register preserves historical deficiencies, positive observations, remediation records, architectural decisions, verification evidence and outstanding limitations. The 245 cumulative occurrences do not represent 245 unresolved defects.
+
+———
+
+# SECTION 0 — Operational governance and applicable instruction verification
+
+## 0.1 Instruction discovery
+
+The following instruction applicability assessment was completed before inspecting S02.
+
+| Repository-relative path | Discovery result | Applicability |
+|---|---|---|
+| AGENTS.md | Present, read completely | Governs the repository and this investigation |
+| audit/AGENTS.md | Absent | No additional directory-specific instructions |
+
+The inspected root instruction file contained all eight engineering governance sections.
+
+Its SHA-256 fingerprint was recorded as:
+
+E77CD37C24FDFA485B79338602F6AE3D82E784C902E9970B9DAFE90F86AE6889
+
+The checked-in instructions were consistent with the instructions supplied in the assignment.
+
+## 0.2 Applicable engineering requirements
+
+| Governance area | Applicable requirement | Compliance |
+|---|---|---|
+| Engineering role | Investigate architectural evidence within the authorised scope | S02 investigation only |
+| Evidence | Distinguish historical documentation, production source, runtime evidence and proposals | Preserved throughout register |
+| Service ownership | Preserve Order-owned persistence and service boundaries | No implementation changes |
+| Event contracts | Preserve event identity, correlation, partitioning and compatibility | Recorded as architectural constraints |
+| Transactions | Preserve atomic claims, business mutations, processing outcomes and outbox writes | Recorded independently |
+| Concurrency | Distinguish optimistic locking, domain transitions and duplicate handling | Separate evidence retained |
+| Outbox | Distinguish persistence, claiming, fencing, publication and acknowledgement | Separate evidence retained |
+| Recovery | Avoid unsupported causal conclusions and automated replay decisions | Conservative boundary preserved |
+| Testing | Report actual evidence and limitations | Historical results attributed to S02 |
+| Security | No credential access, persistent ownership exceptions or sandbox expansion | Compliant |
+| Backlog | No status updates without explicit authorisation | No updates |
+| Reporting | Report limitations and avoid unsupported completion claims | Applied |
+
+## 0.3 Git and branch protection
+
+The repository instructions establish the following controls.
+
+- master is protected.
+- Pull requests are required for integration.
+- The mandatory remote Maven verify check must satisfy the integration policy.
+- Pull request branches must be up to date.
+- Review conversations must be resolved.
+- Force pushes and protected branch deletion are restricted.
+- The ruleset has an empty bypass list.
+- Automatic merging is disabled.
+- Independent technical review and explicit repository-owner acceptance remain procedural requirements.
+- The configured zero approving-review requirement does not independently enforce those procedural requirements.
+- Agents cannot independently merge their implementations.
+- Branch creation, switching, worktree operations, commits, pushes and governance configuration changes require explicit authorisation.
+
+These are repository-documented governance requirements. Their live GitHub configuration was outside this investigation.
+
+## 0.4 Worktree isolation
+
+The repository requires an approved branch or isolated worktree for implementation.
+
+This assignment authorises read-only inspection in the existing primary checkout. It authorises neither implementation nor worktree creation.
+
+The existing checkout is therefore compatible with the assignment.
+
+The filesystem sandbox independently restricted access to read-only operations.
+
+## 0.5 Git ownership restriction
+
+The initial command:
+
+git --no-optional-locks status --porcelain=v1 --branch
+
+encountered Git's dubious-ownership protection. The containing PowerShell invocation returned exit code 1.
+
+The repository owner and sandbox execution account differed.
+
+The assignment and repository governance explicitly permit a repository-specific, command-scoped safe.directory exception where necessary. Subsequent Git inspections used:
+
+-c safe.directory=C:/Development/kafka-implementation-master
+
+No persistent exception was configured. No wildcard exception was used.
+
+## 0.6 Governance determination
+
+PASS — READ_ONLY investigation permitted.
+
+No conflict was identified between the assignment, root engineering instructions and active sandbox.
+
+No governance-sensitive files were modified.
+
+———
+
+# SECTION 1 — Repository baseline verification
+
+## 1.1 Initial baseline
+
+| Property | Authorised baseline | Observed baseline | Result |
+|---|---|---|---|
+| Working directory | C:\Development\kafka-implementation-master | Exact match | PASS |
+| Branch | master | master | PASS |
+| HEAD | 95cc44656bd96d896f29429e7eeb39b20527d63c | Exact match | PASS |
+| Working tree | Clean | Clean | PASS |
+| Untracked files | None | None reported | PASS |
+| Execution mode | READ_ONLY | READ_ONLY | PASS |
+
+Git status returned:
+
+## master...origin/master
+
+No tracked or untracked changes followed the branch header.
+
+## 1.2 Successful inspection commands
+
+Get-Location
+
+git --no-optional-locks `
+    -c safe.directory=C:/Development/kafka-implementation-master `
+    status --porcelain=v1 --branch --untracked-files=all
+
+git -c safe.directory=C:/Development/kafka-implementation-master `
+    rev-parse HEAD
+
+Get-FileHash .git/config
+
+| Operation | Exit code | Result |
+|---|---:|---|
+| Baseline inspection invocation | 0 | Successful |
+| Git status | 0 | Clean master |
+| Git HEAD verification | 0 | Exact authorised commit |
+| Repository configuration fingerprint | 0 | Recorded |
+
+Initial .git/config SHA-256:
+
+D659BBC2950229E22B2337A54FCB5A6BE9B8479020175DC6C21FFDFB3A255421
+
+No fetch, remote synchronisation or remote-state modification was performed.
+
+———
+
+# SECTION 2 — S02 source inspection coverage
+
+## 2.1 Source identification
+
+| Attribute | Value |
+|---|---|
+| Source identifier | S02 |
+| Path | audit/order-service.md |
+| Document title | Order Service - Architecture Audit & Implementation Ledger |
+| Module | order-service |
+| Original audit date | 13 October 2026 |
+| Declared reconciliation checkpoint | 31 October 2026 |
+| Later embedded source baseline | 6 December 2026 |
+| Total inspected lines | 308 |
+| Inaccessible sections | None |
+| Source read exit code | 0 |
+
+The complete file was inspected using read-only PowerShell content retrieval. Line references below are one-based.
+
+## 2.2 Section coverage
+
+| Source section | Lines | Coverage | Raw register |
+|---|---:|---|---|
+| Document identity and evidence conventions | 1–11 | Complete | Register-wide metadata |
+| §0 Restart and current status | 13–20 | Complete | 001–005 |
+| §0 Current architecture | 22–40 | Complete | 006–008 |
+| §1 Phase 0 status matrix | 44–75 | Complete | 009–033 |
+| §2 Phase 1 implementation ledger | 79–96 | Complete | 034–045 |
+| §2 Business-effect contract | 98–109 | Complete | 046–051 |
+| §2 Regression evidence | 111–130 | Complete | 052–054 |
+| §3 CSA-04A.8 | 136–149 | Complete | 055–057 |
+| §3 CSA-04A.9 | 151–162 | Complete | 058–063 |
+| §3 Automatic dispatch | 164–170 | Complete | 064–066 |
+| §3 Reconciliation and replay | 172–180 | Complete | 067–069 |
+| §3 Kafka/profile audit | 182–187 | Complete | 070–073 |
+| §3 API and price | 189–192 | Complete | 074–075 |
+| §3 Quality, contracts and observability | 194–199 | Complete | 076–079 |
+| §4 Historical findings | 203–218 | Complete | 080–089 |
+| §5 Source ownership map | 222–266 | Complete | 090 and evidence references |
+| §6 Investigation protocol | 270–277 | Complete | 091–096 |
+| §7 Architectural principles | 281–290 | Complete | 097–104 |
+| §8 Change log | 294–308 | Complete | 105–115 |
+
+Source headings, tables of contents, formatting delimiters and filename lists were inspected without assigning independent findings to every formatting or inventory entry.
+
+The source ownership map is retained as evidence supporting the register.
+
+## 2.3 Source chronology
+
+S02 contains several distinct evidence checkpoints.
+
+| Checkpoint | Documented significance |
+|---|---|
+| 13 October 2026 | Original Phase 0 observations |
+| 29 October 2026 | Initial Phase 1 implementation, business-effect correction and entity concurrency verification |
+| 30 October 2026 | Processor concurrency verification and CSA-04A.8 closure |
+| 31 October 2026 | CSA-04A.9 technical recovery verification |
+| 6 December 2026 | Additional source inspection covering automatic dispatch and reconciliation |
+| Current authorised HEAD | Repository baseline used to read S02 |
+
+The December inspection specifically references:
+
+bca7938bd57c488d16ad5b49e9978aeae0cee87f
+
+The investigation checkout is:
+
+95cc44656bd96d896f29429e7eeb39b20527d63c
+
+S02 does not establish that every earlier implementation or test result was independently revalidated at the latter commit.
+
+## 2.4 Source presentation limitation
+
+Some status symbols and transition arrows contain damaged or incorrectly rendered characters.
+
+The accompanying textual status labels, class names, findings and descriptions remained readable. Classification was based on those textual descriptions.
+
+No section was excluded because of the rendering issue.
+
+———
+
+# SECTION 3 — Complete S02 raw findings register
+
+## 3.1 Register conventions
+
+The previous installment's complete register template and exact evidence-code vocabulary were not included in the available conversation. The following presentation preserves every requested semantic field without claiming exact reproduction of an unavailable template.
+
+Every row inherits the following fields.
+
+- Source: S02.
+- Source path: audit/order-service.md.
+- Evidence baseline: The source checkpoint attached to the applicable section.
+- Independent implementation verification: Not performed.
+- Independent runtime verification: Not performed.
+- Missing evidence: Applicable ME-01 through ME-05 limitations remain attached.
+- Existing issues: Only explicitly indicated potential mappings apply. A dash indicates no specific mapping established.
+- Canonical classification: Deferred.
+- Deduplication: Deferred.
+
+### Counting categories
+
+| Code | Meaning |
+|---|---|
+| E | Explicitly identified occurrence |
+| O | Unnumbered observation |
+| D | Unnumbered remediation or decision record |
+
+An occurrence is counted once. Explicit numbered findings and explicitly identified milestone records take precedence over their underlying observation or decision character.
+
+A reference to another issue within an otherwise unnumbered observation does not automatically convert that observation into a separately identified finding.
+
+### Primary evidence categories
+
+| Code | Evidence category |
+|---|---|
+| H | Historical architectural finding |
+| S | Documented source inspection or source-derived observation |
+| I | Implementation ledger or remediation evidence |
+| T | Documented test or verification evidence |
+| A | Architectural principle or decision |
+| G | Outstanding gap, risk or verification requirement |
+| P | Positive architectural observation |
+| O | Operational policy, safety boundary or investigation procedure |
+| M | Historical, tracking or evidence-provenance record |
+
+### Status interpretation
+
+All statuses below describe S02's account of its applicable baseline.
+
+Verified means verified within the scope documented in S02. It does not independently certify the current checkout.
+
+Open preserves the documented unresolved state. It does not establish that the same condition remains present in a later implementation.
+
+———
+
+## 3.2 Current status and architecture
+
+Source: §0, lines 13–40.
+
+| Raw identifier | Lines / original ID | C / Evidence | Documented observation, consequence and evidence | Source status, relationships and limitations | Issue |
+|---|---|---|---|---|---|
+| RAW-S02-001 | 15 · CSA-04A.8 / .9 | E / I | Business-effect idempotency, processor atomicity, dedicated conflict classification and real-broker recovery recorded as completed milestones. | Closed within tested technical scope. Detailed evidence 041–044, 055–063. | — |
+| RAW-S02-002 | 16 · CSA-04A.10 | E / G | DLT investigation, alerting, compensation/replay criteria and operator runbook remain outstanding. Contradictions may require manual resolution. | Open. Expanded in 067–069. | — |
+| RAW-S02-003 | 17 | O / T | Historical Order regression reports 59 unit and 68 integration tests passing without failures, errors or skips. | 31 October checkpoint only. See 052 and 115. | — |
+| RAW-S02-004 | 18 | O / P | Documented improvements include transactional claims, outcome idempotency, domain guards, version locking, outbox recovery, offset safety and conflict recovery. | Positive compound baseline. Each capability has separate verification boundaries. | #8–10 |
+| RAW-S02-005 | 19 | O / G | Exactly-once delivery, integrated real-DB conflict plus broker recovery, replay safety, complete profiles, authoritative pricing and closure of every Phase 0 issue remain unestablished. | Compound limitation retained. No inference of universal failure. | #10, partial |
+| RAW-S02-006 | 25–28 · AI-001-01 / CSA-21 reference | O / S | HTTP creation through the gateway reaches transactional Order creation. Order and outbox persist together. Automatic publication to order.events.v1 remains open. | December documented flow. Persistence and dispatch distinguished. See 064–066. | #8, #9, #10 |
+| RAW-S02-007 | 30–37 | O / S | Payment and Inventory listeners delegate to a transactional processor. Claim, outcome, mutation and conditional lifecycle outbox storage commit together. | Documented reviewed flow. Current transaction wiring was not independently inspected. | #11, indirect |
+| RAW-S02-008 | 40 | O / A | Cross-topic ordering is not guaranteed. Incompatible committed outcomes raise a dedicated exception; successful recovery preserves the record in DLT without resolving the contradiction. | Architectural safety boundary. See 044, 051, 067, 102–103. | #11, indirect |
+
+Subtotal: 8 occurrences.
+
+———
+
+## 3.3 Phase 0 finding-to-Phase 1 status matrix
+
+Source: §1, lines 44–75.
+
+The original Phase 0 identifiers are preserved, including their leading zeros.
+
+| Raw identifier | Lines / original ID | C / Evidence | Documented problem or observation, consequence and supporting evidence | Source status, remediation and limitations | Issue |
+|---|---|---|---|---|---|
+| RAW-S02-009 | 50 · 03 | E / H | Consumer claim could become separated from business processing, suppressing legitimate retries. Transactional OrderEventProcessor, mandatory guard and OrderServiceIT rollback cases address this. | Verified tested paths. See 034, 080. | — |
+| RAW-S02-010 | 51 · 04 | E / H | Check-then-insert idempotency permits concurrent claims. Unique event_id, atomic INSERT IGNORE, warning classification and concurrent tests address the race. | Verified documented scope. See 035, 080. | — |
+| RAW-S02-011 | 52 · 05 | E / H | Different event IDs can race for one Order. @Version, transition rules and MySQL entity/processor tests protect the committed result and roll back the losing claim/outbox. | DB atomicity verified. Retry reference to .9 is superseded by later technical closure. See 041, 055–063. | — |
+| RAW-S02-012 | 53 · 06 | E / H | Lifecycle persistence and Kafka sending formed a dual write with inconsistent-failure windows. Transactional outbox and rollback/relay tests address local atomicity. | Verified local scope. At-least-once publication exposure remains. | #8, #10 |
+| RAW-S02-013 | 54 · 07 | E / H | Creation could persist an Order without reliably recording its event. Atomic Order plus OrderCreatedEvent persistence and rollback tests address local inconsistency. | Verified database scope. Automatic publication remains separate. | #8–10 |
+| RAW-S02-014 | 55 · 08 | E / H | Overlapping listener retry layers can amplify processing. Reviewed listener lacks Resilience4j retry-related annotations and fallback; DefaultErrorHandler is installed. | Partial. Wider profiles and wrappers require inspection. | — |
+| RAW-S02-015 | 56 · 09 | E / H | Circuit-breaker fallback can conceal processing failures. Reviewed listener propagates exceptions and cleans MDC; handler and broker tests are cited. | Partial. Wider configuration remains unverified. | — |
+| RAW-S02-016 | 57 · 10 | E / H | Unrestricted state changes allowed invalid terminal outcomes. CREATED transitions, same-terminal no-op and opposite-terminal rejection are covered by OrderTest and ITs. | Verified listed domain paths. Encapsulation remains separate. | — |
+| RAW-S02-017 | 58 · 11 | E / H | Lombok @Data and unrestricted JPA accessors may expose mutations that bypass domain guards. | Verify source. No captured closure evidence. | — |
+| RAW-S02-018 | 59 · 12 | E / H | Missing request constraints and controller validation can admit invalid identifiers, quantities and prices or produce inconsistent errors. | Open/verify. @Valid and error contract require evidence. | — |
+| RAW-S02-019 | 60 · 13 | E / H | Client-controlled prices could influence payment amounts. Trusted pricing authority remains undecided. | Open, source-labelled high risk. No current exploitation or charging behaviour asserted. | — |
+| RAW-S02-020 | 61 · 14 | E / H | Serializer/type-header inconsistency can prevent compatible event consumption. Inventory serialization and routing unit tests are cited. | Partial. Complete producer/consumer configuration audit outstanding. | #11, indirect |
+| RAW-S02-021 | 62 · 15 | E / H | Multiple listeners sharing the Inventory topic may create routing or consumption ambiguity. OrderEventRoutingTest and OrderKafkaListenerIT passed. | Partial. Production grouping and routing assumptions remain unconfirmed. | #11, indirect |
+| RAW-S02-022 | 63 · 16 | E / H | Incorrect exception classification risks unnecessary retries or premature recovery. Dedicated conflicts and unsupported versions/types are non-retryable; ordinary failures retain bounded retry. | Partial overall. CSA-04A.9 technical path verified. Operational recovery and profiles open. | — |
+| RAW-S02-023 | 64 · 17 | E / P | Outage handling differs from DLT processing. Kafka retention can preserve unconsumed records within retention limits. Lag, backlog, alarms and runbooks remain necessary. | Keep/monitor. Explicitly described as an operational concern. | — |
+| RAW-S02-024 | 65 · 18 | E / H | Java Kafka beans and local, Docker, test and resilience YAML profiles may drift or override one another. | Open/verify configuration precedence. | — |
+| RAW-S02-025 | 66 · 19 | E / H | Inconsistent Kafka bean names, including possible inventory* remnants, can obscure ownership or wiring. | Open/verify. Rename only where presence is confirmed. | — |
+| RAW-S02-026 | 67 · 20 | E / H | Divergent ObjectMapper configuration may break polymorphic event compatibility. Shared contracts should remain framework-light. | Open/verify. shared-events dependency. | #11, indirect |
+| RAW-S02-027 | 68 · 21 | E / H | Literal event versions can drift across producers. The ledger cites next(metadata, "order-service", 1). | Open. Contract-owned constants proposed. | — |
+| RAW-S02-028 | 69 · 22 | E / H | Potentially unused PaymentRequestedEvent and InventoryReserveRequestedEvent complicate ownership and maintenance. | Open/verify repository-wide usage before removal. | #11, indirect |
+| RAW-S02-029 | 70 · 23 | E / H | Named DLT constants and suffix-derived names may diverge. | Open/verify a single naming authority. | — |
+| RAW-S02-030 | 71 · 24 | E / H | Lifecycle, DLT, lag and outbox metrics remain insufficiently defined despite tracing/MDC, Prometheus and health foundations. | Partial. Positive foundation preserved alongside monitoring gap. | #8, #9 |
+| RAW-S02-031 | 72 · 25 | E / M | Original implementation priority ordering was replaced by an active backlog and verification gates. | Tracking/superseded planning record. No priorities reassigned here. | — |
+| RAW-S02-032 | 73 · 26 | E / A | Avoid unjustified services, saga frameworks, pessimistic locking or redundant retries. Unnecessary mechanisms increase complexity and overlap. | Keep. Architectural constraint, formal approval provenance unavailable. | — |
+| RAW-S02-033 | 75 · 02 | E / P | Existing sound decisions include public Order write entry, database-per-service, event metadata/correlation, versioned topics, DLT foundation and observability. | Positive historical baseline retained as a compound occurrence. | — |
+
+Subtotal: 25 occurrences.
+
+### Matrix preservation notes
+
+- Phase 0 identifiers 03–26 are all present.
+- Section 02 is retained as a positive architectural occurrence.
+- Sections 27–28 are described as conceptual lessons and conclusions. Their updated content is captured through the architectural principles and change log.
+- S02 does not provide sufficient independent detail to reconstruct a separate 01 finding. No synthetic finding has been introduced.
+
+———
+
+## 3.4 Phase 1 implementation ledger
+
+Source: §2, lines 79–96.
+
+| Raw identifier | Lines / original ID | C / Evidence | Documented implementation, consequence and evidence | Source status, relationships and limitations | Issue |
+|---|---|---|---|---|---|
+| RAW-S02-034 | 85 | D / I | Processor transaction owns claim, mutation and outbox. Mandatory guard joins it. Processing outcome is also described as transactional. OrderServiceIT.shouldAllowEventToBeClaimedAgainAfterRollback, redelivery and failure tests cited. | Verified tested paths. Processing-outcome chronology must remain distinct from October regression. Supersedes 009. | — |
+| RAW-S02-035 | 86 | D / I | Unique MySQL claim with INSERT IGNORE; duplicate warning 1062 distinguished from unexpected warnings. Four guard warning tests and concurrent/cross-transaction ITs cited. | Verified documented cases. Supersedes 010. | — |
+| RAW-S02-036 | 87 | D / I | Creation stores Order and created event in one transaction. shouldRollbackOrderCreationWhenOutboxWritingFails supports rollback behaviour. | DB atomicity verified. Automatic relay invocation open. | #8–10 |
+| RAW-S02-037 | 88 | D / I | Terminal mutation and OrderCompletedEvent or OrderFailedEvent outbox persistence share one transaction. shouldRollbackOrderAndOutboxWhenOutboxWritingFails cited. | Verified listed paths. Supersedes local dual-write concern 012. | #8, #10 |
+| RAW-S02-038 | 89 | D / I | Writer, claim service, publisher, publication-state service, recovery service, scheduler and relay provide publication components. Relay, scheduler, publisher and lease/fencing ITs cited. | Tested components. Scheduler recovers expired claims. Automatic dispatch and operational review remain open. | #8–10 |
+| RAW-S02-039 | 90 | D / I | markCompleted() and markCancelled() enforce valid transitions, return no change for same-terminal requests and reject contradictions. OrderTest and OrderServiceIT cited. | Verified listed domain behaviour. Supersedes 016. | — |
+| RAW-S02-040 | 91 | D / I | @Version Long version detects stale writes. shouldAllowOnlyOneConcurrentTerminalTransitionToCommit uses independent transactions, coordinated reads/flush and real MySQL. | Verified entity/JPA race. Processor and Kafka behaviour require separate evidence. | — |
+| RAW-S02-041 | 92 · CSA-04A.8 | E / T | Inventory success and payment failure race on one Order. Spy writer and two latches align processor transactions. Exactly one commits; losing claim, mutation and outbox roll back. | Focused MySQL Testcontainers GREEN, 30 October. See 055–057. | — |
+| RAW-S02-042 | 93 | D / I | Transition-aware lifecycle storage prevents repeated effects for different incoming IDs reaching the same outcome. Completion, payment failure and cross-cause cancellation tests are cited. | Characterisation GREEN, desired RED, correction GREEN. Sequential scope. Resolves 088 within those cases. | — |
+| RAW-S02-043 | 94 | D / T | Handler/recoverer failure, retry, DLT-send failure and offset safety exercised through KafkaDltRecoveryTest, OrderKafkaDltIT, OrderKafkaDltOffsetSafetyIT, OrderKafkaListenerIT. | Existing test evidence. Retry policy review remains. No universal offset guarantee. | — |
+| RAW-S02-044 | 95 · CSA-04A.9 | E / I | Dedicated exception extending IllegalStateException is non-retryable. Ordinary retry uses FixedBackOff(1000L, 3L). Simulated processor conflict reaches payment DLT on the first attempt. | Technical recovery verified in named domain, DB, handler and broker tests. Reconciliation open. | — |
+| RAW-S02-045 | 96 | D / I | Flyway V1 schema, V2 timestamp constraint and V3 nullable processing outcome are recorded. Unknown historical outcomes retain NULL. Checksum and partial-migration tests cited. | V3 documented as source-confirmed. Earlier migration tests remain historical; V3 upgrade/runtime coverage unestablished here. | — |
+
+Subtotal: 12 occurrences.
+
+### Additional supporting test references
+
+The ledger specifically identifies the following tests for the atomic claim and business-effect records.
+
+RAW-S02-035
+
+IdempotencyGuardTest
+OrderServiceIT.shouldAllowOnlyOneConcurrentAtomicClaim
+OrderServiceIT.shouldAtomicallyClaimIncomingEventOnlyOnce
+OrderServiceIT.shouldEnforceUniqueProcessedEventIdAcrossTransactions
+
+RAW-S02-042
+
+shouldCreateOnlyOneCompletionEventForDistinctIncomingEventIds
+shouldCreateOnlyOneFailureEventForDistinctPaymentFailureEventIds
+shouldNotCreateAnotherFailureEventWhenPaymentFailsAfterInventoryFailure
+
+These names are extracted references. Their implementations and original reports were not independently inspected.
+
+———
+
+## 3.5 Business-effect idempotency contract
+
+Source: §2, lines 98–109.
+
+| Raw identifier | Lines | C / Evidence | Documented contract and consequence | Source status, relationships and limitations | Issue |
+|---|---|---|---|---|---|
+| RAW-S02-046 | 101 | D / A | An already-claimed incoming event ID returns false without further effects. | Tested contract as documented. Message-level deduplication. | — |
+| RAW-S02-047 | 102 | D / A | A new event ID against CREATED is claimed, causes a transition, records one lifecycle event and returns true. | Documented normal business path. | — |
+| RAW-S02-048 | 103 | D / A | A distinct incoming ID targeting the existing terminal outcome is claimed without another lifecycle event. Processor returns true. | Documented same-business-effect idempotency. See 042. | — |
+| RAW-S02-049 | 104 | D / A | A new incompatible terminal outcome throws, rolling back the claim and associated effects. | Documented conflict boundary. See 044 and 059. | — |
+| RAW-S02-050 | 107 | D / A | Processor boolean represents acceptance of a new event. The internal transitioned boolean represents a business change. Conflation could regress lifecycle publication. | Preserve semantic distinction during future refactoring. | — |
+| RAW-S02-051 | 109 · CSA-04A.10 reference | D / O | Late cancellation after completion or success after cancellation is a contradiction. Successful non-retryable recovery preserves it in source DLT. Human or automated resolution remains undecided. | Technical path addressed. Operational resolution open. | — |
+
+Subtotal: 6 occurrences.
+
+———
+
+## 3.6 Historical regression and verification boundaries
+
+Source: §2, lines 111–130.
+
+| Raw identifier | Lines | C / Evidence | Documented observation and evidence | Source status and limitations | Issue |
+|---|---|---|---|---|---|
+| RAW-S02-052 | 113–126 | O / T | 31 October full Order regression recorded 59 Surefire and 68 Failsafe tests, with 127 passes and BUILD SUCCESS. Named suite breakdown provided. | Historical GREEN. Original Maven output unavailable. | — |
+| RAW-S02-053 | 128 | O / T | Simulated DLT broker-failure stack traces arose from intentional recovery-failure injection. Both affected tests passed according to the document. | Diagnostic interpretation limited to recorded run. | — |
+| RAW-S02-054 | 130 | O / G | Processor rollback, immediate handler recovery and real-broker mock-processor DLT routing were proven separately. Combined DB/broker conflict, exact-case committed offsets, exactly-once delivery and reconciliation remain unproven. | Explicit compound verification boundary. | #10, methodological overlap |
+
+Subtotal: 3 occurrences.
+
+———
+
+## 3.7 CSA-04A.8 and CSA-04A.9 closure records
+
+Source: §3, lines 136–162.
+
+| Raw identifier | Lines / original ID | C / Evidence | Documented observation, consequence and evidence | Source status and limitations | Issue |
+|---|---|---|---|---|---|
+| RAW-S02-055 | 136–145 · CSA-04A.8 | E / T | Real processors compete through a spy barrier. Both propose conflicting transitions; one optimistic conflict occurs. One terminal state and event survive alongside creation; only the winning claim persists. | Closed tested DB correctness. Supports 041. | — |
+| RAW-S02-056 | 147 | O / T | Focused execution followed by 57 Surefire and 66 Failsafe successes. | 123 historical passes, 30 October. | — |
+| RAW-S02-057 | 149 | O / G | Processor race did not exercise a broker or subsequent contradictory retry. | Separate concern transferred to CSA-04A.9, later technically addressed. | — |
+| RAW-S02-058 | 151–155 · CSA-04A.9 | E / I | Dedicated InvalidOrderStateTransitionException introduced while retaining allowed and same-terminal paths. | Technical closure documented. Operational reconciliation remains independent. | — |
+| RAW-S02-059 | 156 | O / T | shouldRejectPaymentFailureAfterOrderCompletedWithoutSideEffects preserves COMPLETED, rolls back contradictory claim and produces no ORDER_FAILED outbox record. | DB-backed late-conflict case verified historically. | — |
+| RAW-S02-060 | 157 | O / S | Listener delegates and propagates exceptions without reviewed Resilience4j fallback. Handler uses bounded ordinary retry and non-retryable conflicts/unsupported events. | Reviewed configuration scope only. Wider profiles open. | — |
+| RAW-S02-061 | 158 | O / T | shouldSendInvalidOrderStateTransitionToDltWithoutRetries demonstrates first-call recovery. Existing retryable and DLT-send-failure cases reportedly pass. | Handler-level verification. | — |
+| RAW-S02-062 | 159–160 | O / T | Testcontainers Kafka receives a PaymentFailedEvent. Mocked processor throws the dedicated exception. One invocation, source metadata and payment DLT delivery are asserted. Full regression recorded GREEN. | Real broker and listener, simulated processor failure. | — |
+| RAW-S02-063 | 162 | O / G | @MockBean OrderEventProcessor precludes independent DB rollback proof within the broker test. Neither test establishes operator detection, replay or compensation. | Explicit operational and integration limitation. | — |
+
+Subtotal: 9 occurrences.
+
+———
+
+## 3.8 Automatic outbox dispatch
+
+Source: §3, lines 164–170.
+
+Documented source baseline: 6 December 2026, commit bca7938bd57c488d16ad5b49e9978aeae0cee87f.
+
+| Raw identifier | Lines / original ID | C / Evidence | Documented problem or decision, consequence and evidence | Source status and limitations | Issue |
+|---|---|---|---|---|---|
+| RAW-S02-064 | 164–166 · AI-001-01 / CSA-21 | E / S | Bounded claiming, already-claimed relay publication, token-fenced acknowledgement/failure updates and lease recovery exist. Production source reportedly lacks a caller connecting pending claims to the relay. Persisted events may remain undispatched. Component tests do not establish normal HTTP-triggered publication. | Open, source-labelled critical. AI-002 referenced. Runtime reproduction and integrated proof outstanding. | #8, #9, #10 |
+| RAW-S02-065 | 168 | O / G | shouldPersistPublishedStatusAfterKafkaAcknowledgement directly invokes stateService.markPublished with a claim token and reloads the row. Its name may overstate broker coverage. | Database publication-state persistence proven within the reported test. Real Kafka acknowledgement unexercised. | #10 |
+| RAW-S02-066 | 170 | D / A | createOrder_shouldPublishOrderCreatedEvent must exercise HTTP, real MySQL/Kafka, production wiring, event identity, Order partition key, commit-before-send, acknowledgement updates, bounded work, failures, restart, expiry, competing workers, stale callbacks and ambiguous duplicate publication with stable IDs. | Outstanding acceptance record. Compound requirements preserved together. | #8, #9, #10 |
+
+Subtotal: 3 occurrences.
+
+### Compound dimensions preserved for RAW-S02-064
+
+The original occurrence covers several independently assessable engineering dimensions.
+
+1. Bounded claim acquisition.
+2. Relay capability for an already-claimed event.
+3. Acknowledgement and failure fencing.
+4. Expired-lease recovery.
+5. Missing automatic production invocation.
+6. Outstanding runtime reproduction.
+7. Absence of identified integrated publication coverage.
+
+These remain attached to one raw source occurrence.
+
+### Compound dimensions preserved for RAW-S02-066
+
+The original acceptance record encompasses normal publication, operational bounds, identity, transaction sequencing, acknowledgement, concurrency and recovery.
+
+No independent canonical findings, implementation tasks or new issue identifiers have been created from those dimensions.
+
+———
+
+## 3.9 DLT reconciliation and safe replay
+
+Source: §3, lines 172–180.
+
+| Raw identifier | Lines / original ID | C / Evidence | Documented observation, consequence and evidence | Source status, relationships and limitations | Issue |
+|---|---|---|---|---|---|
+| RAW-S02-067 | 172–174 · AI-001-06 / CSA-04A.10 | E / S | ProcessingOutcomeRecorder records outcomes transactionally. ReplayEvidenceCollector reads marker and current status. ReplayPolicy returns REQUIRES_INVESTIGATION. Marker, correlation and terminal state cannot prove causal ownership of an outcome. | Open, source-labelled high. Preserve conservative policy. Causal linkage, replay authorisation and compensation unresolved. CSA-05/CSA-23 referenced. | #11, indirect |
+| RAW-S02-068 | 176 | O / G | Replaying an unchanged terminal contradiction may repeat it. Possible explanations include obsolete events, incorrect upstream status, duplicate business actions and actual payment/inventory inconsistencies. | Investigation scenario. No specific upstream failure established. | #11, indirect |
+| RAW-S02-069 | 178–180 | D / O | Define ownership and alerts; retain identifiers, Kafka position, exception and timestamps; consult authoritative service records; preserve event identity; handle repeated DLT/recovery failure; establish targeted tests and operator procedures. Avoid automatic contradictory replay or unjustified new services. | Open. No validated runbook or complete reconciliation implementation documented. | #11, indirect |
+
+Subtotal: 3 occurrences.
+
+### Safety interpretation
+
+S02 differentiates:
+
+- persistence of processing outcomes;
+- collection of available replay evidence;
+- determination of causation;
+- authorisation to replay;
+- business compensation.
+
+The presence of the first two capabilities does not establish the remaining three.
+
+———
+
+## 3.10 Remaining engineering backlog observations and decisions
+
+Source: §3, lines 182–199.
+
+The original document's priority labels are historical metadata. This extraction does not assign new priorities.
+
+| Raw identifier | Lines | C / Evidence | Documented requirement, risk and supporting reference | Source status and limitations | Issue |
+|---|---|---|---|---|---|
+| RAW-S02-070 | 184 | D / G | Inspect application*.yml, resilience profile and wrappers for competing retry/fallback behaviour beyond the reviewed listener and handler. | Remaining audit. Extends 014–015. | — |
+| RAW-S02-071 | 185 | D / A | Retryable technical exceptions must reach DefaultErrorHandler. DLT publication failure must preserve offset eligibility. Existing offset tests are cited. | Retained safety requirement. Full configuration coverage outstanding. | — |
+| RAW-S02-072 | 186 | D / G | Extend classification evidence to representative infrastructure exception subclasses, the complete classification matrix, profiles and reconciliation procedures. | Partial. Supported conflict/version/type/generic cases already cited. | — |
+| RAW-S02-073 | 187 | D / G | Re-examine Inventory topic routing, deserialization and exact group semantics. Incorrect assumptions can affect event visibility. | Existing ITs limited to covered configurations. | #11, indirect |
+| RAW-S02-074 | 191 | D / G | Constrain CreateOrderRequest, invoke Bean Validation in OrderController and define consistent validation errors. | Outstanding documented requirement. Related to 018. | — |
+| RAW-S02-075 | 192 | D / G | Use trusted pricing lookup or server-side verification before accepting payment amounts. Avoid an automatic new pricing service decision. | Open historical price-authority concern. Related to 019. | — |
+| RAW-S02-076 | 196 | D / G | Verify current Lombok @Data and setter exposure on Order to prevent state-machine bypass. | Verification outstanding. Related to 017. | — |
+| RAW-S02-077 | 197 | D / G | Review configuration ownership, bean names, mapper strategy, version constants, request contracts and DLT names. Verify usage before deletion or rename. | Compound cleanup/contract investigation. Related to 024–029. | #11, indirect |
+| RAW-S02-078 | 198 | D / G | Define lifecycle, lag, retry, DLT, backlog, publication failure, stale claim and recovery-latency signals. Review correlation/event/Order MDC propagation and cleanup. | Operational visibility incomplete in source account. Related to 030. | #8, #9 |
+| RAW-S02-079 | 199 | D / O | Test runbooks covering outbox recovery, Kafka outage, lag and DLT replay with identity preservation. | Operational verification outstanding. | #8, #10, partial |
+
+Subtotal: 10 occurrences.
+
+———
+
+## 3.11 Retained historical findings
+
+Source: §4, lines 203–218.
+
+These are separate source occurrences even where their subjects also appear in the status matrix.
+
+| Raw identifier | Lines / original ID | C / Evidence | Historical problem, consequence and remediation evidence | Source status and relationships | Issue |
+|---|---|---|---|---|---|
+| RAW-S02-080 | 207 · 03–04 | E / H | Premature processed-event persistence and existsById plus save races could suppress legitimate work or admit competitors. | Superseded by transactional atomic claims. See 009–010, 034–035. | — |
+| RAW-S02-081 | 208 · 05 | E / H | Distinct valid events could race against the same Order. Version checking, domain rules and processor IT demonstrate losing claim/outbox rollback. | Verified tested paths. See 011, 040–041, 055. | — |
+| RAW-S02-082 | 209 · 06–07 | E / H | Creation and lifecycle publication used separate DB/Kafka writes. Local outbox supersedes exposure to that persistence split. Uncertain acknowledgements can still lead to repeat publication. | Local issue superseded. Duplicate-publication boundary retained. | #8–10 |
+| RAW-S02-083 | 210 · 08–09 | E / H | Retry overlap and fallback could conceal exceptions. Current reviewed listener propagates exceptions without the identified annotations. | Partial. Wider profiles outstanding. See 014–015, 070. | — |
+| RAW-S02-084 | 211 · 10 | E / H | Illegal terminal changes were previously allowed. Domain invariants constrain them. | Recorded fixed within domain scope. See 016 and 039. | — |
+| RAW-S02-085 | 212 · 11–13 | E / H | Broad entity setters, insufficient request validation and client-authoritative pricing remained unverified as resolved. | Compound historical concern retained. See 017–019, 074–076. | — |
+| RAW-S02-086 | 213 · 14–16 | E / H | Routing/type handling and failure classification require broader evidence. Conflict classification and real-broker DLT coverage are recorded GREEN. | Partial. Producer/consumer profile and operational policy gaps remain. | #11, indirect |
+| RAW-S02-087 | 214 · 17–24 | E / H | Operational monitoring, configuration, version/contract maintenance, DLT constants and observability remain action or monitoring areas. | Mixed remaining status. Current-source verification necessary. | #8, #9, #11, indirect |
+| RAW-S02-088 | 216 · P1-ORDER-01 | E / H | Distinct event IDs targeting the same final outcome previously produced duplicate lifecycle events despite event-ID deduplication. Characterisation reproduced two completion records; desired assertion failed; transition-aware correction passed. | Sequential completion and cancellation cases recorded resolved. See 042, 046–050, 107. | — |
+| RAW-S02-089 | 218 · P1-ORDER-02 / CSA-04A.9 | E / H | Retrying an optimistic-conflict loser against the opposite terminal state produces a domain contradiction. Dedicated exception and non-retryable recovery route tested conflicts to DLT. | Technical recovery addressed. CSA-04A.10 operational policy remains open. | — |
+
+Subtotal: 10 occurrences.
+
+———
+
+## 3.12 Source ownership and investigation protocol
+
+Source: §§5–6, lines 222–277.
+
+These rows preserve material provenance and investigation decisions separately from engineering deficiencies.
+
+| Raw identifier | Lines | C / Evidence | Documented observation or decision | Source status and limitations | Issue |
+|---|---|---|---|---|---|
+| RAW-S02-090 | 222–266 | O / M | Ownership map identifies REST, domain, processor, guard, Kafka configuration, repositories, outbox components, migrations and tests. The supplied 29 October directory tree establishes filenames. | Reference inventory only. Exact current contents unestablished. Later additions require separate chronology. | — |
+| RAW-S02-091 | 272 | D / O | Reuse existing tests and consult the status matrix before proposing changes. Avoid repeating superseded claim and dual-write work. | Investigation protocol. Related to 080–082. | — |
+| RAW-S02-092 | 273 | D / O | Scope future source requests to affected classes. For reconciliation, inspect DLT operations, retention, alerts and ownership before revisiting established handler classification. | Investigation direction. No follow-on investigation authorised here. | — |
+| RAW-S02-093 | 274 | D / O | Use hypothesis, source inspection, characterisation, RED invariant, minimal correction, focused GREEN, regression and status update. | Historical engineering procedure. No execution performed. | — |
+| RAW-S02-094 | 275 | D / O | Separate event-ID deduplication, business-effect idempotency, aggregate concurrency, domain validity, local outbox atomicity and at-least-once publication when interpreting tests. | Evidence-separation rule. Applied to register. | — |
+| RAW-S02-095 | 276 | D / O | Record meaningful milestones and known commit evidence accurately. Do not claim an unexecuted commit. | Documentation provenance requirement. No commit action authorised. | — |
+| RAW-S02-096 | 277 | D / O | Retain dated commands and counts. A subsequent failing test changes current status without erasing earlier successful evidence. | Historical-result preservation rule. | — |
+
+Subtotal: 7 occurrences.
+
+### Source ownership map retained
+
+The following support references were identified directly from S02 lines 225–263.
+
+| Area | Documented components |
+|---|---|
+| REST | OrderController, CreateOrderRequest |
+| Domain | Order, OrderStatus, InvalidOrderStateTransitionException |
+| Application | OrderService, OrderEventProcessor, IdempotencyGuard |
+| Kafka | OrderEventListener, KafkaConsumerConfig, KafkaProducerConfig |
+| Serialization | ObjectMapperConfig |
+| Persistence | OrderRepository, ProcessedEventRepository |
+| Outbox | OutboxEvent, OutboxEventRepository, OutboxWriter, OutboxRelay, OutboxClaimService, OutboxKafkaPublisher, OutboxPublicationStateService, OutboxRecoveryService, OutboxRecoveryScheduler |
+| Migrations | V1, V2, V3 scripts |
+| Tests | OrderServiceIT, IdempotencyGuardTest, OrderTest, OrderKafkaListenerIT, OrderKafkaDltIT, OrderKafkaDltOffsetSafetyIT, KafkaDltRecoveryTest, FlywayChecksumIT, FlywayPartialMigrationIT |
+
+The December record additionally references ProcessingOutcomeRecorder, ReplayEvidenceCollector and ReplayPolicy.
+
+Their absence from the older ownership list does not demonstrate their absence from production source.
+
+———
+
+## 3.13 Architectural principles to preserve
+
+Source: §7, lines 281–290.
+
+| Raw identifier | Lines | C / Evidence | Documented architectural principle and consequence | Source status and limitations | Issue |
+|---|---|---|---|---|---|
+| RAW-S02-097 | 283 | D / A | Event-ID deduplication determines whether a particular message has been handled. | Preserve. Distinct from business outcome equivalence. | — |
+| RAW-S02-098 | 284 | D / A | Business-effect idempotency prevents redundant effects or publication caused by different messages representing one outcome. | Preserve. Related to P1-ORDER-01. | — |
+| RAW-S02-099 | 285 | D / A | Domain state machine rejects impossible transitions and permits deliberate same-terminal no-ops. | Preserve. Encapsulation verification separate. | — |
+| RAW-S02-100 | 286 | D / A | Optimistic locking protects against competing stale aggregate commits. | Preserve. Tested entity and processor paths documented separately. | — |
+| RAW-S02-101 | 287 | D / A | Transactional outbox commits local state and publication intent atomically. It does not establish exactly-once broker delivery. | Preserve. Central publication evidence boundary. | #8–10 |
+| RAW-S02-102 | 288 | D / A | Retry infrastructure must receive exceptions and distinguish recoverable failures from permanent conflicts. DLT preservation leaves business reconciliation outstanding. | Preserve. Related to CSA-04A.9/.10. | — |
+| RAW-S02-103 | 289 | D / A | Kafka ordering applies within a partition. Cross-topic and cross-group ordering cannot be assumed. | Preserve. Relevant to conflicting Payment and Inventory outcomes. | #11, indirect |
+| RAW-S02-104 | 290 | D / A | Avoid unsupported introduction of saga coordination, 2PC, additional databases, unnecessary producer abstraction or new locking mechanisms. | Preserve decision guidance. Formal ADR/deferral approval remains unavailable. | — |
+
+Subtotal: 8 occurrences.
+
+———
+
+## 3.14 Historical change log
+
+Source: §8, lines 294–308.
+
+Each material change-log row is retained as its own historical occurrence, including repeated milestone and verification evidence.
+
+| Raw identifier | Lines / original ID | C / Evidence | Documented historical record | Source status, relationships and limitations | Issue |
+|---|---|---|---|---|---|
+| RAW-S02-105 | 298 | O / M | 13 October Phase 0 audit reportedly captured 26 observations, remediation ordering and architecture lessons. | Original file referenced as previously supplied. Independent original unavailable here. | — |
+| RAW-S02-106 | 299 | D / I | By 29 October, atomic claims, outbox, domain guards, optimistic locking, relay/recovery and migration testing were introduced or exercised. | Historical compound implementation record. Specific later coverage must remain distinct. | #8, partial |
+| RAW-S02-107 | 300 · CSA-04A.8 | E / I | 29 October identification and correction of distinct-ID lifecycle duplication, including completion and same/cross-cause cancellation. | GREEN/RED/GREEN documented. See 042 and 088. | — |
+| RAW-S02-108 | 301 | O / T | 29 October direct concurrent completion versus cancellation verified through shouldAllowOnlyOneConcurrentTerminalTransitionToCommit. | Two-transaction entity verification. See 040. | — |
+| RAW-S02-109 | 302 | O / T | 29 October regression reports 57 Surefire and 65 Failsafe passes. | Historical 122-test BUILD SUCCESS. | — |
+| RAW-S02-110 | 303 | D / M | Audit evolved from a Phase 0 snapshot into a living implementation and status ledger. | Explains repeated findings and mixed evidence dates. | — |
+| RAW-S02-111 | 304 · CSA-04A.8 | E / T | 30 October processor-level competing transaction verification records winning commit and losing claim/outbox rollback. | Focused GREEN. See 041 and 055. | — |
+| RAW-S02-112 | 305 | O / T | 30 October regression reports 57 Surefire and 66 Failsafe successes with zero failures, errors or skips. | Historical 123-test BUILD SUCCESS. | — |
+| RAW-S02-113 | 306 · CSA-04A.8 / .9 | E / M | 30 October CSA-04A.8 closure transferred conflicting-event recovery to CSA-04A.9. | Historical workflow transition. Subsequent technical closure supersedes the pending technical item. | — |
+| RAW-S02-114 | 307 · CSA-04A.9 | E / I | 31 October dedicated conflict exception, non-retryable classification, domain, processor, handler and real-Kafka tests introduced. | Named tests recorded passing. See 044 and 058–062. | — |
+| RAW-S02-115 | 308 · CSA-04A.9 / .10 | E / T | 31 October full regression records 127 passes and technical closure of CSA-04A.9. Operational reconciliation and replay transferred to CSA-04A.10. | Historical verified checkpoint. Reconciliation remains open. | — |
+
+Subtotal: 11 occurrences.
+
+End of S02 raw register — RAW-S02-115.
+
+———
+
+# SECTION 4 — Potential overlap and supersession relationships
+
+## 4.1 Historical finding relationships
+
+The following cross-references preserve potential overlap without performing final deduplication.
+
+| Engineering subject | Historical occurrences | Remediation or later evidence | Preserved boundary |
+|---|---|---|---|
+| Consumer transaction boundary | 009, 080 | 034, 046–049 | Tested transactional behaviour |
+| Atomic event-ID claims | 010, 080 | 035, 046, 097 | Duplicate and concurrent claim handling |
+| Aggregate concurrency | 011, 081 | 040–041, 055, 108, 111 | Entity concurrency and processor concurrency distinct |
+| Lifecycle dual write | 012, 082 | 037, 101, 106 | Local persistence addressed |
+| Creation dual write | 013, 082 | 036, 101, 106 | Automatic dispatch separate |
+| Retry overlap | 014, 083 | 060, 070 | Wider profile verification remains |
+| Swallowed exceptions | 015, 083 | 060–061, 070–071 | Reviewed listener and complete configuration distinct |
+| Illegal transitions | 016, 084 | 039, 049, 058–059, 099 | Entity accessors remain separate |
+| Entity encapsulation | 017, 085 | 076 | Current-source verification outstanding |
+| API validation | 018, 085 | 074 | Closure unestablished |
+| Price authority | 019, 085 | 075 | No trusted owner decision demonstrated |
+| Serialization and routing | 020–021, 086 | 073 | Production configuration outstanding |
+| Failure classification | 022, 086 | 044, 058–063, 072 | Technical closure within selected failures |
+| Configuration and contracts | 024–029, 087 | 077 | Compound audit remains outstanding |
+| Observability | 023, 030, 087 | 078–079 | Existing foundation and remaining signals retained |
+| Business-effect duplication | 088 | 042, 046–050, 107 | Tested sequential outcomes |
+| Incompatible retry | 089 | 044, 058–063, 114–115 | Reconciliation remains open |
+| Automatic dispatch | 006, 038, 064 | 065–066 | Production invocation and integrated verification outstanding |
+| Causal replay | 002, 051, 067–069 | 045, 102 | Outcome persistence alone insufficient |
+
+All numbers in this table refer to RAW-S02-###.
+
+## 4.2 Documented supersession chain
+
+Historical premature event marking / check-then-insert
+    → Transactional processor claim
+    → Unique atomic event-ID claim
+    → Rollback and concurrency evidence
+    → Separate business-effect idempotency requirement
+
+Historical creation and lifecycle dual writes
+    → Atomic local outbox persistence
+    → Claim / lease / recovery / relay components
+    → Automatic production dispatch still documented open
+    → Integrated publication and recovery proof outstanding
+
+Historical unrestricted Order state mutation
+    → Guarded domain transitions
+    → Optimistic concurrency protection
+    → Dedicated permanent conflict exception
+    → Technical listener-to-DLT recovery
+    → Operational reconciliation and causal replay remain open
+
+These relationships preserve the progression reported by S02. They do not constitute final canonical consolidation.
+
+## 4.3 Stale or mixed-status records
+
+| Source location | Reconciliation assessment |
+|---|---|
+| Line 52 | Matrix retains a reference to contradictory retry awaiting CSA-04A.9, although later entries document technical closure. |
+| Lines 5–6 versus 22, 166, 174 | October reconciliation header coexists with December source observations. |
+| Line 18 versus 28 and 166 | Transactional outbox and recovery improvements coexist with an automatic invocation gap. |
+| Line 89 versus 166 | Recovery scheduling and relay components do not establish automatic pending-record publication. |
+| Lines 95, 153 versus 174–180 | Technical recovery closure coexists with unresolved operational reconciliation. |
+| Line 96 versus October regression | V3 is recorded in the later source account. Historical regression cannot automatically establish V3 coverage. |
+| Lines 225–266 versus 174 | Older source-map provenance does not establish the complete later processing/replay component inventory. |
+| Line 298 versus current matrix | The original 26 observations are referenced historically. The present document does not reconstruct each original section as a separate complete finding. |
+
+These discrepancies are retained for subsequent evidence reconciliation.
+
+———
+
+# SECTION 5 — Existing backlog coverage
+
+The following mappings are based on the issue descriptions supplied by the engineering supervisor.
+
+Live GitHub issue bodies, acceptance checklists, Project fields and current issue states were not independently accessed.
+
+## 5.1 Issue overlap register
+
+| Existing issue | Relevant S02 occurrences | Potential coverage | Assessment |
+|---|---|---|---|
+| #8 — Order publication epic | 004, 006, 012–013, 030, 036–038, 064, 066, 078–079, 082, 087, 101, 106 | Publication capability, persistence foundation, dispatch gap, monitoring and recovery | Strong potential overlap |
+| #9 — Automatic dispatch implementation | 004, 006, 013, 030, 036, 038, 064, 066, 078, 082, 087, 101 | Production claim-to-relay invocation, bounded execution and operational controls | Direct overlap with documented wiring gap |
+| #10 — Integrated publication and recovery verification | 004–006, 012–013, 036–038, 054, 064–066, 079, 082, 101 | HTTP-to-Kafka proof, real acknowledgement, failure/restart/concurrency and duplicate identity | Direct overlap with S02 acceptance record |
+| #11 — Inventory investigation | 007–008, 020–021, 026, 028, 067–069, 073, 077, 086–087, 103 | Shared contracts, Inventory routing, cross-topic contradictions and authoritative reconciliation evidence | Indirect cross-service investigation overlap |
+| #12 — Governance acceptance | No engineering finding assignment | Governance acceptance evidence only | Excluded from defect/remediation mapping |
+
+## 5.2 Dependency preservation
+
+The existing dependency is preserved exactly as instructed.
+
+#9 Automatic dispatch implementation
+    └── required by
+        #10 Integrated publication and recovery verification
+
+#10 depends on #9.
+
+The existence of a relay, publication-state service or component tests does not remove that dependency.
+
+## 5.3 Issue-boundary considerations
+
+### Order publication
+
+The historical database/outbox atomicity work should remain visible as a foundation of the publication epic.
+
+No evidence in S02 justifies treating the complete publication epic as resolved.
+
+### Inventory investigation
+
+The Inventory references identify potential interoperability and causal-investigation dependencies.
+
+They do not establish an Inventory implementation defect, validate Inventory persistence, or authorise S03 investigation.
+
+### DLT reconciliation
+
+S02 references CSA-04A.10, AI-001-06, CSA-05 and CSA-23.
+
+The supplied issue descriptions do not establish that any of #8–#11 fully owns Order DLT reconciliation and compensation.
+
+No new issue was created or proposed as a final backlog decision.
+
+### Governance
+
+Issue #12 was excluded from engineering defect classification and publication-remediation coverage.
+
+———
+
+# SECTION 6 — Documented implementation and verification boundaries
+
+## 6.1 Capability assessment
+
+| Capability | S02 documented evidence | Assessment permitted by evidence | Remaining boundary |
+|---|---|---|---|
+| Creation atomicity | Creation rollback IT | Documented atomic Order/outbox persistence | Broker publication |
+| Lifecycle atomicity | Mutation/outbox rollback IT | Documented local transaction protection | Broker delivery |
+| Transactional consumer claim | Mandatory propagation and rollback/reuse tests | Tested processor transaction behaviour | Comprehensive current wiring |
+| Event-ID idempotency | Unique insert, warning and concurrent tests | Tested duplicate-claim behaviour | Broader production conditions |
+| Business-effect idempotency | Completion and cancellation regressions | Tested sequential same-outcome protection | Untested interleavings and broader cases |
+| Domain transitions | Domain tests and processor tests | Valid and contradictory paths documented | Entity accessor bypass review |
+| Entity optimistic locking | Direct two-transaction race | Tested entity-level conflict detection | Other mutation paths |
+| Processor concurrency | Coordinated MySQL processor race | Losing claim/mutation/outbox rollback | Broker redelivery within that race |
+| Processing outcome | December source description | Transactional recording documented | Current runtime and historical causal completeness |
+| Outbox claiming | Bounded claim service | Component capability documented | Automatic invocation |
+| Lease recovery | Recovery service and scheduler | Expired-claim recovery capability documented | Complete operational recovery |
+| Claim fencing | Token-based state updates and component ITs | Tested fencing cases documented | Integrated stale-callback proof |
+| Publication relay | Relay and publisher tests | Already-claimed publication capability documented | Production orchestration |
+| Automatic dispatch | December source inspection | Documented missing production caller | Runtime reproduction and implementation |
+| Real acknowledgement | Direct state-service test identified | State persistence only | Real broker acknowledgement |
+| Integrated publication | Acceptance record | Required verification identified | Normal-entry HTTP/MySQL/Kafka execution |
+| DLT classification | Handler tests | Selected retry/non-retryable classification demonstrated | Complete infrastructure matrix |
+| Listener-to-DLT | Testcontainers Kafka and mocked processor | Real-broker routing for simulated conflict | Real processor and broker combined |
+| DLT failure offsets | Dedicated offset safety references | Historical evidence for covered cases | Exact conflict and configuration coverage |
+| Reconciliation | Conservative replay policy | Investigation boundary documented | Causation, authorisation, compensation |
+| Exactly-once delivery | Explicitly excluded | No such guarantee established | Remains outside demonstrated evidence |
+
+## 6.2 Transactional outbox separation
+
+The following representation reconciles the evidence in S02.
+
+HTTP Order creation
+        │
+        ▼
+Local MySQL transaction
+  ├── Order persistence
+  └── Outbox event persistence
+        │
+        ▼
+Committed publication intent
+        │
+        │  Automatic production dispatch
+        │  documented OPEN
+        ▼
+Bounded claim acquisition
+        │
+        ▼
+Claim commit before publication
+        │
+        ▼
+Relay / Kafka publisher
+        │
+        ▼
+Kafka acknowledgement or failure
+        │
+        ▼
+Claim-token-fenced state update
+
+The lower components are documented as existing capabilities.
+
+The complete normal-entry execution chain remains unverified in S02.
+
+The lease-recovery scheduler is separately documented as recovering expired claims.
+
+## 6.3 Transactional consumer separation
+
+S02 describes the following processor model.
+
+Incoming event
+    │
+    ▼
+Transactional claim
+    │
+    ├── Duplicate event ID
+    │       └── No further business effect
+    │
+    └── Newly claimed event ID
+            │
+            ▼
+        Domain transition
+            │
+            ├── Changed
+            │       └── Lifecycle outbox event
+            │
+            ├── Same terminal outcome
+            │       └── No additional lifecycle event
+            │
+            └── Contradictory terminal outcome
+                    └── Exception and rollback
+
+The December account additionally records processing outcomes within the transaction.
+
+Its evidence does not establish complete historical outcomes for rows migrated with NULL.
+
+## 6.4 Conflict verification separation
+
+| Layer | Supporting tests | Demonstrated scope according to S02 |
+|---|---|---|
+| Domain | OrderTest.shouldThrowSpecificExceptionWhenCancellingCompletedOrder | Dedicated domain exception |
+| Processor and MySQL | OrderServiceIT.shouldRejectPaymentFailureAfterOrderCompletedWithoutSideEffects | Preserved terminal state, rollback and absent contradictory outbox event |
+| Kafka error handler | KafkaDltRecoveryTest.shouldSendInvalidOrderStateTransitionToDltWithoutRetries | Immediate recovery classification |
+| Real Kafka | OrderKafkaDltIT.shouldSendTerminalStateConflictToPaymentDltWithoutRetries | Real listener/broker DLT delivery using mocked processor |
+| DLT offset safety | OrderKafkaDltOffsetSafetyIT | Historical offset-safety evidence for its covered scenario |
+
+The following remain distinct verification questions.
+
+1. Does a real processor conflict cause rollback in a real database?
+2. Does the handler classify that exception correctly?
+3. Does a real Kafka listener recover it to the appropriate DLT?
+4. Do all three execute together through production wiring?
+5. Are offsets protected for the specific recovery failure scenario?
+6. Does an operator detect, investigate and safely resolve the contradiction?
+
+S02 provides separate evidence for the first three and references offset tests. It does not establish the complete integrated and operational chain.
+
+## 6.5 Historical Maven evidence
+
+S02 records the following command for 31 October 2026.
+
+.\mvnw.cmd -pl order-service -am clean verify > "%TEMP%\order-csa-04a9-final.log" 2>&1
+findstr /C:"Tests run:" /C:"BUILD SUCCESS" /C:"BUILD FAILURE" "%TEMP%\order-csa-04a9-final.log"
+
+This command is reproduced as historical evidence only.
+
+| Date | Surefire | Failsafe | Total | Documented result |
+|---|---:|---:|---:|---|
+| 29 Oct 2026 | 57 | 65 | 122 | BUILD SUCCESS |
+| 30 Oct 2026 | 57 | 66 | 123 | BUILD SUCCESS |
+| 31 Oct 2026 | 59 | 68 | 127 | BUILD SUCCESS |
+
+### 31 October integration-test reconciliation
+
+| Suite | Documented passing tests |
+|---|---:|
+| OrderServiceIT | 53 |
+| OrderKafkaDltIT | 4 |
+| DLT offset safety IT | 1 |
+| Kafka listener IT | 4 |
+| Flyway checksum IT | 1 |
+| Flyway partial migration IT | 1 |
+| Order repository IT | 4 |
+| Total | 68 |
+
+The historical integration-test arithmetic reconciles:
+
+53 + 4 + 1 + 4 + 1 + 1 + 4 = 68
+59 + 68 = 127
+
+S02 also records six passing KafkaDltRecoveryTest cases and eight passing OrderTest cases within the unit-test evidence.
+
+The full individual Surefire breakdown is not supplied.
+
+Original process exit codes and original test artifacts were unavailable. BUILD SUCCESS is the document's recorded result.
+
+No Maven command was executed during this assignment.
+
+## 6.6 Architectural decisions versus proposals
+
+| Subject | Documented position | Evidence classification |
+|---|---|---|
+| Event-ID claim | Atomic unique claim | Implementation record |
+| Business-effect idempotency | Conditional lifecycle event storage | Implementation record |
+| Domain lifecycle | Guarded terminal transitions | Implementation record |
+| Concurrency | Optimistic version control | Implementation and test record |
+| Publication | Transactional local outbox | Implementation record |
+| Contradictory outcomes | Dedicated non-retryable exception | Implementation record |
+| Replay | REQUIRES_INVESTIGATION | Documented source safety decision |
+| Pricing | Trusted amount verification | Outstanding design requirement |
+| Version ownership | Contract-owned constants | Proposal |
+| DLT naming | Establish authoritative naming convention | Pending decision |
+| Additional infrastructure | Require demonstrated need | Architectural guidance |
+| Compensation | Define evidence and ownership | Outstanding operational/design decision |
+
+ME-03 prevents representing all of these records as independently verified, formally approved ADRs.
+
+———
+
+# SECTION 7 — Evidence limitations
+
+## 7.1 Previously established missing evidence
+
+| Identifier | Missing evidence | Effect on S02 investigation | Status |
+|---|---|---|---|
+| ME-01 | Original AI-015 assessment | Broader assessment lineage and original conclusions cannot be independently reconciled. | OPEN |
+| ME-02 | Original AI-001, AI-002 and AI-010 records | AI-001-01, AI-001-06 and AI-002 references remain secondary evidence within S02. | OPEN |
+| ME-03 | Comprehensive ADR and deferral approval records | Formal approval, ownership and intentional deferral cannot be universally established. | OPEN |
+| ME-04 | Independently verified live GitHub Project state | Issue mappings and dependency preservation rely on supervisor-supplied information. | OPEN |
+| ME-05 | Original runtime and test artifacts | Historical test counts, broker behaviour and runtime outcomes cannot be independently reproduced from original artifacts. | OPEN |
+
+No previously established missing-evidence record has been closed.
+
+## 7.2 S02-specific limitations
+
+### A. Mixed historical baselines
+
+The document combines October test results and December source inspection. The current authorised checkout is a further distinct baseline.
+
+### B. Original Phase 0 reconstruction
+
+The audit records that 26 observations existed originally.
+
+The retained matrix and historical sections establish substantial coverage, but the unavailable original snapshot prevents exact reconstruction of every original narrative and severity.
+
+### C. Source verification
+
+Production Java files, repository queries, YAML profiles and migration implementations were outside the authorised investigation scope.
+
+The register therefore reports documented source observations.
+
+### D. Runtime reproduction
+
+The automatic dispatch gap is described as confirmed by December source inspection. S02 explicitly leaves runtime reproduction outstanding.
+
+### E. Test naming
+
+shouldPersistPublishedStatusAfterKafkaAcknowledgement is specifically identified as a potentially misleading name because the documented execution directly invokes the publication-state service.
+
+### F. Current migration coverage
+
+V3 nullable processing outcomes are documented as present in source. The historical October migration results do not establish independent verification of the later V3 installation and upgrade paths.
+
+### G. Replay causation
+
+A marker, correlation ID, recorded outcome or current terminal state alone cannot safely establish the causal relationship needed to approve replay or compensation.
+
+### H. Register compatibility
+
+The exact prior B.1 field headings and evidence-code vocabulary were unavailable in this conversation.
+
+The register preserves the requested information using the explicit conventions in §3.1. Exact template equivalence remains subject to supervisor review.
+
+### I. Text encoding
+
+Damaged symbols were present in S02. The readable textual statuses were retained, and no missing meaning was reconstructed from an ambiguous symbol.
+
+———
+
+# SECTION 8 — S02 and cumulative extraction accounting
+
+## 8.1 S02 accounting by source section
+
+| Source group | Raw range | Explicit E | Observation O | Decision/remediation D | Total |
+|---|---|---:|---:|---:|---:|
+| Current status and architecture | 001–008 | 2 | 6 | 0 | 8 |
+| Phase 0 status matrix | 009–033 | 25 | 0 | 0 | 25 |
+| Phase 1 implementation ledger | 034–045 | 2 | 0 | 10 | 12 |
+| Business-effect contract | 046–051 | 0 | 0 | 6 | 6 |
+| Regression evidence | 052–054 | 0 | 3 | 0 | 3 |
+| CSA-04A.8/.9 closure | 055–063 | 2 | 7 | 0 | 9 |
+| Automatic dispatch | 064–066 | 1 | 1 | 1 | 3 |
+| DLT reconciliation | 067–069 | 1 | 1 | 1 | 3 |
+| Remaining backlog | 070–079 | 0 | 0 | 10 | 10 |
+| Historical findings | 080–089 | 10 | 0 | 0 | 10 |
+| Source ownership and protocol | 090–096 | 0 | 1 | 6 | 7 |
+| Architectural principles | 097–104 | 0 | 0 | 8 | 8 |
+| Historical change log | 105–115 | 5 | 4 | 2 | 11 |
+| Total | 001–115 | 48 | 23 | 44 | 115 |
+
+## 8.2 Mutually exclusive category reconciliation
+
+| Category | Occurrences |
+|---|---:|
+| Explicitly identified occurrences | 48 |
+| Unnumbered observations | 23 |
+| Unnumbered remediation or decision records | 44 |
+| S02 returned occurrences | 115 |
+
+Arithmetic verification:
+
+48 + 23 + 44 = 115
+
+Section subtotal verification:
+
+8 + 25 + 12 + 6 + 3 + 9 + 3
+  + 3 + 10 + 10 + 7 + 8 + 11
+= 115
+
+## 8.3 Counting decisions
+
+The following accounting choices are disclosed for supervisor review.
+
+- Repeated historical findings were retained where S02 presents separate source occurrences.
+- Compound historical references such as 03–04 and 17–24 remain single rows in their original grouped occurrences.
+- Individual matrix entries retain their individual identifiers.
+- The positive Phase 0 section 02 is one compound occurrence.
+- Implementation ledger rows are retained independently of the original findings.
+- The four documented business-effect contract cases remain separate.
+- Historical test checkpoints are retained individually.
+- Material source-provenance and investigation-protocol records are included and clearly classified.
+- Source headings, table separators, formatting and individual filename-list entries are excluded from independent occurrence counting.
+- Original identifiers missing from S02 were not fabricated.
+
+## 8.4 Identifier integrity verification
+
+An in-memory identifier and category enumeration was performed without writing repository files.
+
+| Check | Result |
+|---|---|
+| First identifier | RAW-S02-001 |
+| Last identifier | RAW-S02-115 |
+| Enumerated identifiers | 115 |
+| Unique identifiers | 115 |
+| Duplicate identifiers | 0 |
+| Missing sequence numbers | 0 |
+| Identifier prefix deviations | 0 |
+| Category assignments | 115 |
+| Multiple counting-category assignments per row | 0 |
+| Sequential range reconciliation | PASS |
+| Section subtotal reconciliation | PASS |
+
+The prior source-group identifiers were left unchanged.
+
+## 8.5 Updated cumulative extraction
+
+| Source | Previous accepted count | New occurrences | Cumulative contribution |
+|---|---:|---:|---:|
+| S01 | 88 | 0 | 88 |
+| S07 | 24 | 0 | 24 |
+| S11 | 18 | 0 | 18 |
+| S02 | 0 | 115 | 115 |
+| Total | 130 | 115 | 245 |
+
+Previously accepted baseline
+
+88 + 24 + 18 = 130
+
+Continuation 02
+
+130 + 115 = 245
+
+Updated cumulative raw extraction total: 245 occurrences.
+
+The 115 S02 rows are submitted for review. The previously accepted baseline remains 130 until the supervisor accepts this installment.
+
+No unresolved-defect count or final architectural finding count is inferred.
+
+———
+
+# SECTION 9 — Final repository and external-state integrity verification
+
+## 9.1 Final inspection
+
+The baseline integrity checks were repeated after source inspection and register enumeration.
+
+Get-Location
+
+git --no-optional-locks `
+    -c safe.directory=C:/Development/kafka-implementation-master `
+    status --porcelain=v1 --branch --untracked-files=all
+
+git -c safe.directory=C:/Development/kafka-implementation-master `
+    rev-parse HEAD
+
+Get-FileHash .git/config
+
+## 9.2 Initial-to-final comparison
+
+| Property | Initial | Final | Result |
+|---|---|---|---|
+| Working directory | Authorised primary checkout | Same | Unchanged |
+| Branch | master | master | Unchanged |
+| HEAD | 95cc44656bd96d896f29429e7eeb39b20527d63c | 95cc44656bd96d896f29429e7eeb39b20527d63c | Unchanged |
+| Git status | Clean | Clean | Unchanged |
+| Untracked files | None reported | None reported | Unchanged |
+| Repository Git configuration | Recorded SHA-256 | Identical SHA-256 | Unchanged |
+| Git status exit code | 0 | 0 | PASS |
+| Git HEAD exit code | 0 | 0 | PASS |
+| Integrity invocation exit code | 0 | 0 | PASS |
+
+Final Git status:
+
+## master...origin/master
+
+Final .git/config SHA-256:
+
+D659BBC2950229E22B2337A54FCB5A6BE9B8479020175DC6C21FFDFB3A255421
+
+The identical initial and final fingerprints establish that the inspected repository-local Git configuration remained unchanged.
+
+No persistent Git configuration operation was issued.
+
+## 9.3 Operation declaration
+
+| Operation | Performed | Modification attempted |
+|---|---|---|
+| Read repository instructions | Yes | No |
+| Read authorised S02 document | Yes | No |
+| Inspect Git status and HEAD | Yes | No |
+| Calculate file fingerprints | Yes | No |
+| In-memory register accounting | Yes | No |
+| Command-scoped ownership exception | Yes | No persistent change |
+| Repository file modification | No | No |
+| Documentation modification | No | No |
+| AGENTS.md modification | No | No |
+| Branch creation or switching | No | No |
+| Worktree creation or removal | No | No |
+| Checkout, reset, stash or clean | No | No |
+| Commit, push, merge or rebase | No | No |
+| Persistent Git configuration change | No | No |
+| GitHub issue or Project update | No | No |
+| GitHub remote inspection | No | No |
+| Maven build or test | No | No |
+| Container operation | No | No |
+| Migration | No | No |
+| Application or runtime execution | No | No |
+| Production-code investigation | No | No |
+| S03 or other audit extraction | No | No |
+
+The initial Git ownership rejection occurred during a read-only status request. It was resolved through the explicitly authorised command-scoped exception.
+
+No external-state modification or attempted modification occurred through this investigation. Independent changes by external actors were outside the available verification scope.
+
+Final integrity determination: PASS.
+
+———
+
+# SECTION 10 — Continuation boundary
+
+## 10.1 Assignment acceptance assessment
+
+| Acceptance criterion | Assessment |
+|---|---|
+| Applicable instructions identified and read | Satisfied |
+| Engineering role established | Satisfied |
+| Operational governance reported before investigation | Satisfied |
+| Authorised branch, HEAD and clean tree verified | Satisfied |
+| Complete S02 document inspected | Satisfied |
+| Original finding identifiers preserved | Satisfied within available source |
+| Historical and current documentary evidence distinguished | Satisfied |
+| Positive observations retained | Satisfied |
+| Compound occurrences preserved | Satisfied |
+| Implementation and verification boundaries retained | Satisfied |
+| Automatic dispatch distinguished from relay capability | Satisfied |
+| DLT technical recovery distinguished from reconciliation | Satisfied |
+| Existing issue overlap preserved | Satisfied within supplied issue information |
+| #10 dependency on #9 retained | Satisfied |
+| #12 restricted to governance evidence | Satisfied |
+| Missing evidence ME-01–ME-05 preserved | Satisfied |
+| Raw identifiers sequential and unique | Satisfied |
+| Returned rows and accounting reconciled | Satisfied |
+| Exact previous register vocabulary equivalence | Requires supervisor confirmation |
+| Final repository integrity verified | Satisfied |
+| No unauthorised implementation or state changes | Satisfied |
+
+## 10.2 Supervisor findings reconciliation
+
+| Previous supervisor finding | Continuation 02 treatment |
+|---|---|
+| B1-F01 — Extraction count discrepancy | Authoritative starting total of 130 used throughout. S02 115 rows reconcile to 245 cumulative. |
+| B1-F02 — Positive architectural observations | Positive baselines retained independently, including RAW-S02-004, 023 and 033. |
+| B1-F03 — Compound raw occurrences | Original compound occurrences preserved with separate explanatory dimensions where material. |
+| B1-F04 — Operational governance reporting | Applicable instructions, role, protection requirements, ownership restriction and read-only compatibility established before S02 inspection. |
+
+## 10.3 Completion declaration
+
+| Item | Status |
+|---|---|
+| AI-0.5.6-B.1 — Continuation 02 | READY_FOR_REVIEW |
+| S02 source inspection | Complete |
+| S02 raw register | Complete under disclosed extraction conventions |
+| Last returned raw identifier | RAW-S02-115 |
+| Outstanding S02 source sections | None identified |
+| Previously accepted occurrences | 130 |
+| Newly submitted occurrences | 115 |
+| Cumulative submitted occurrences | 245 |
+| Overall AI-0.5.6-B.1 | IN_PROGRESS |
+| Canonical finding creation | Deferred |
+| Final deduplication | Deferred |
+| Final engineering prioritisation | Deferred |
+| Backlog migration | Not performed |
+| Implementation | Not authorised |
+| Supervisor acceptance | Pending |
+
+Stopping condition reached.
+
+The authorised S02 investigation and extraction have concluded. No subsequent source has been opened for extraction.
+
+Awaiting explicit engineering-supervisor review and acceptance before beginning another installment.

@@ -1,0 +1,1438 @@
+I’ll check the applicable instructions and repository baseline first. I’ll keep the investigation read-only and limit extraction to S03.
+The root instructions match the supplied fingerprint. I found no additional instructions under audit/ at the source scope. The clean master checkout matches the authorised commit. Git rejected the initial ownership check, so I used the authorised command-scoped exception. Read-only inspection is permitted here. Branch protection and implementation isolation requirements come from the repository instructions, with no live GitHub verification.
+I’ve reviewed all 2,112 lines. S03 labels six scenarios as Problems A–F. I’m treating those as original identifiers and keeping the Phase 1 priority numbers as sequence labels. The in-memory register reconciles to 132 occurrences, including repeated summaries and positive baselines.
+# AI-0.5.6-B.1 — Continuation 03
+
+## Payment Service Architectural Findings Extraction
+
+| Attribute | Result |
+|---|---|
+| Assignment status | IN_PROGRESS |
+| Continuation status | READY_FOR_REVIEW |
+| Execution mode | READ_ONLY |
+| Authorised source | S03 — audit/payment-service.md |
+| Source coverage | 2,112 lines, 37 numbered sections |
+| Newly extracted occurrences | 132 |
+| Previously accepted occurrences | 245 |
+| Updated cumulative occurrences | 377 |
+| Repository modifications | None |
+| Governance conflicts | None outstanding |
+| Next source | Awaiting supervisor acceptance |
+
+The authorised S03 extraction is complete. The register preserves historical findings, positive architectural baselines, hypothetical failure scenarios, proposed improvements, design decisions and documented scope deferrals.
+
+The 377 cumulative occurrences do not represent 377 unique unresolved defects.
+
+———
+
+# SECTION 0 — Operational governance and applicable instruction verification
+
+## 0.1 Applicable instructions
+
+The following instruction scope was inspected before beginning the architectural investigation.
+
+| Instruction location | Result |
+|---|---|
+| Root AGENTS.md | Located and read completely |
+| audit/AGENTS.md | No additional instruction file found |
+| Root instruction overrides matching *AGENTS*.md | No additional file found |
+| Audit-directory overrides matching *AGENTS*.md | No additional file found |
+| Assignment-specific instructions | Applied |
+
+The root instructions govern the authorised source document.
+
+## 0.2 AGENTS.md fingerprint verification
+
+| Reference | SHA-256 |
+|---|---|
+| Previously supplied | E77CD37C24FDFA485B79338602F6AE3D82E784C902E9970B9DAFE90F86AE6889 |
+| Initially observed | E77CD37C24FDFA485B79338602F6AE3D82E784C902E9970B9DAFE90F86AE6889 |
+| Comparison | MATCH |
+
+No unexpected instruction changes were detected.
+
+## 0.3 Applicable operational requirements
+
+The investigation complied with the following requirements.
+
+- Read-only investigation is permitted in the authorised primary checkout.
+- Repository modifications, builds, tests, migrations and container operations are prohibited for this assignment.
+- Implementation requires separate authorisation and an approved branch or isolated worktree.
+- Worktrees share repository metadata and do not independently provide a security boundary.
+- Persistent Git configuration changes and wildcard ownership exceptions are prohibited.
+- Repository-specific, command-scoped ownership exceptions are permitted under the assignment's explicit authorisation.
+- Historical documentation cannot independently establish current production or runtime behaviour.
+- Existing contributor work and accepted extraction identifiers must remain unchanged.
+- Backlog changes, implementation, publication and integration require separate authorisation.
+
+## 0.4 Documented branch governance
+
+Root AGENTS.md, §7, documents the following protections for master.
+
+| Governance mechanism | Documented requirement |
+|---|---|
+| Pull requests | Required |
+| Required CI | Maven verify |
+| Up-to-date candidate branch | Required |
+| Review conversation resolution | Required |
+| Force pushes | Restricted |
+| Branch deletion | Restricted |
+| Bypass list | Empty |
+| Automatic merging | Disabled |
+| Ruleset-enforced approving reviews | Zero |
+| Independent technical review | Procedurally required |
+| Repository-owner acceptance | Procedurally required |
+| Agent-independent merging | Prohibited |
+
+Verification boundary: These are documented repository governance requirements. Live GitHub ruleset configuration was not independently inspected.
+
+## 0.5 Security restriction encountered
+
+The initial Git status command encountered Git's dubious-ownership protection.
+
+git --no-optional-locks status --porcelain=v2 --branch --untracked-files=all
+
+Exit code: 128.
+
+The explicitly authorised repository-specific exception was then applied:
+
+git -c safe.directory=C:/Development/kafka-implementation-master --no-optional-locks status --porcelain=v2 --branch --untracked-files=all
+
+Exit code: 0.
+
+The exception applied only to the individual Git invocation. No global, system or repository-local Git configuration was changed.
+
+This restriction was resolved within the expressly authorised operating conditions.
+
+———
+
+# SECTION 1 — Repository baseline verification
+
+## 1.1 Initial repository state
+
+| Check | Authorised baseline | Observed | Result |
+|---|---|---|---|
+| Working directory | C:\Development\kafka-implementation-master | Same | PASS |
+| Branch | master | master | PASS |
+| HEAD | 95cc44656bd96d896f29429e7eeb39b20527d63c | Same | PASS |
+| Working tree | Clean | Clean | PASS |
+| Untracked files | None expected | None reported | PASS |
+| AGENTS.md fingerprint | Supplied reference | Matching | PASS |
+| Execution mode | READ_ONLY | READ_ONLY | PASS |
+
+Git additionally reported the locally recorded upstream as origin/master, with +0 -0.
+
+No fetch or remote comparison was performed. The upstream information reflects locally available Git metadata.
+
+## 1.2 Initial repository-local Git configuration fingerprint
+
+The repository-local configuration was fingerprinted directly using Get-FileHash .git/config. Its contents were not printed or inspected.
+
+D659BBC2950229E22B2337A54FCB5A6BE9B8479020175DC6C21FFDFB3A255421
+
+Algorithm: SHA-256.
+
+## 1.3 Baseline determination
+
+PASS — authorised investigation permitted.
+
+No branch divergence, unexpected working-tree changes, instruction fingerprint discrepancy or unresolved governance conflict prevented S03 inspection.
+
+———
+
+# SECTION 2 — S03 source inspection coverage
+
+## 2.1 Source identity
+
+| Field | Value |
+|---|---|
+| Source ID | S03 |
+| Repository-relative path | audit/payment-service.md |
+| Document title | Payment Service - Architecture Audit |
+| Document phase | Phase 0 - Architecture Audit |
+| Document status | Complete |
+| Inspected baseline | 95cc44656bd96d896f29429e7eeb39b20527d63c |
+| Document length | 2,112 lines |
+| Numbered sections | 37 |
+| Inspection coverage | Complete |
+
+The source describes an architecture audit and proposed subsequent work. Its stated completion concerns the audit itself.
+
+No implementation completion should be inferred from the document's status.
+
+## 2.2 Inspection method
+
+The document was read with line numbering using PowerShell Get-Content -Encoding UTF8.
+
+An initial tool-output truncation affected the middle of the displayed document. A supplementary targeted read recovered lines 965–1198, including the affected material.
+
+The complete source range was therefore available for inspection.
+
+Some diagram connectors rendered imperfectly in terminal output. The associated prose, labels, code fragments and sequence positions preserved the relevant architectural meaning. No independent finding was inferred from an unreadable graphical symbol alone.
+
+## 2.3 Section coverage and register reconciliation
+
+| § | Source section | Lines | Register IDs | Rows |
+|---:|---|---:|---|---:|
+| — | Document metadata and purpose | 1–9 | Context only | 0 |
+| 1 | Current Responsibility | 10–120 | 001–006 | 6 |
+| 2 | KEEP - Existing Good Decisions | 121–239 | 007–024 | 18 |
+| 3 | Missing Payment Domain | 240–320 | 025–028 | 4 |
+| 4 | Missing Payment Business Invariant | 321–396 | 029–031 | 3 |
+| 5 | Idempotency Is Marked Too Early | 397–464 | 032–034 | 3 |
+| 6 | Idempotency Race Condition | 465–499 | 035–037 | 3 |
+| 7 | External Payment Side Effects Require Stronger Idempotency | 500–567 | 038–041 | 4 |
+| 8 | Technical Failure Is Incorrectly Converted Into Payment Failure | 568–652 | 042–043 | 2 |
+| 9 | Ambiguous Payment Outcome | 653–707 | 044–047 | 4 |
+| 10 | Overlapping Retry Mechanisms | 708–749 | 048–049 | 2 |
+| 11 | Fallback Can Hide Failure From Spring Kafka | 750–792 | 050–051 | 2 |
+| 12 | Transaction ID Ownership | 793–832 | 052–053 | 2 |
+| 13 | Listener Contains Too Much Orchestration | 833–873 | 054–055 | 2 |
+| 14 | userId Is Currently Discarded | 874–924 | 056–057 | 2 |
+| 15 | Price Trust Boundary | 925–968 | 058–059 | 2 |
+| 16 | Database / Event Consistency | 969–1025 | 060–061 | 2 |
+| 17 | Configuration Has Multiple Sources of Truth | 1026–1079 | 062–064 | 3 |
+| 18 | Environment Defaults Conflict | 1080–1145 | 065–066 | 2 |
+| 19 | Event Serialization / Type Routing | 1146–1199 | 067–070 | 4 |
+| 20 | Topic Subscription Is Broader Than Payment's Business Interest | 1200–1232 | 071–073 | 3 |
+| 21 | Trusted Packages Are Too Broad | 1233–1256 | 074–075 | 2 |
+| 22 | DLT Behaviour | 1257–1302 | 076–077 | 2 |
+| 23 | Async Send Logging | 1303–1334 | 078–079 | 2 |
+| 24 | Bulkhead Requires Re-Evaluation | 1335–1384 | 080–082 | 3 |
+| 25 | Object Mapper / Shared Events | 1385–1429 | 083–084 | 2 |
+| 26 | Schema Management | 1430–1473 | 085–086 | 2 |
+| 27 | Database Credentials | 1474–1492 | 087–088 | 2 |
+| 28 | Tracing | 1493–1514 | 089–090 | 2 |
+| 29 | Magic Version Literal | 1515–1545 | 091–092 | 2 |
+| 30 | PaymentRequestedEvent | 1546–1578 | 093–095 | 3 |
+| 31 | System.out.printf | 1579–1596 | 096–097 | 2 |
+| 32 | Payment Failure Classification | 1597–1651 | 098–101 | 4 |
+| 33 | Phase 1 Priority Order | 1652–1810 | 102–112 | 11 |
+| 34 | Do Not Add Without a Clear Requirement | 1811–1833 | 113 | 1 |
+| 35 | Key Architectural Lesson From Payment Service | 1834–1923 | 114–120 | 7 |
+| 36 | Comparison With Order Service | 1924–1970 | 121–126 | 6 |
+| 37 | Overall Phase 0 Conclusion | 1971–2112 | 127–132 | 6 |
+|  | Total | 1–2112 | 001–132 | 132 |
+
+## 2.4 Original identifier interpretation
+
+S03 contains no conventional, globally unique audit finding register using identifiers such as PAY-001.
+
+It does contain six explicitly labelled architectural problems in §35:
+
+- Problem A
+- Problem B
+- Problem C
+- Problem D
+- Problem E
+- Problem F
+
+These six original problem labels are retained as original finding identifiers.
+
+Numbered document sections and the eleven Phase 1 priority positions are preserved as provenance and sequencing information. They are not treated as original finding identifiers.
+
+This counting interpretation is disclosed for supervisor review.
+
+## 2.5 Reviewed material without independent occurrences
+
+The following content was reviewed without creating additional standalone rows:
+
+- Document metadata, title, status and purpose.
+- Formatting separators and blank lines.
+- Diagram arrows and illustrative formatting.
+- Repeated code fragments supporting the same immediately surrounding assertion.
+- Individual example values within a single failure scenario.
+- Individual field names within one conceptual aggregate proposal.
+- Individual technologies within the compound scope-deferral list in §34.
+- Individual test cases within the compound testing proposal in §33.
+
+Repeated architectural observations in distinct substantive sections, especially §§33–37, have been retained.
+
+———
+
+# SECTION 3 — Complete S03 raw findings register
+
+## 3.0 Register conventions and inherited fields
+
+The following fields apply independently to every register row unless a row explicitly overrides them.
+
+| Mandatory field | Inherited value or representation |
+|---|---|
+| 1. Raw extraction ID | Full RAW-S03-NNN identifier in each row |
+| 2. Original finding identifier | None unless explicitly stated |
+| 3. Source ID | S03 |
+| 4. Repository-relative source path | audit/payment-service.md |
+| 5. Original section or heading | Immediately preceding register subsection and corresponding §2.3 heading |
+| 6. Source line range | Row-specific line range |
+| 7. Finding title or description | Row-specific finding |
+| 8. Affected component | Row-specific component |
+| 9. Observation or problem | Row-specific description |
+| 10. Consequence or risk | Row-specific consequence, benefit or intended outcome |
+| 11. Supporting evidence | S03 line range and cited code, diagram, configuration or narrative |
+| 12. Primary evidence classification | Exactly one approved full classification per row |
+| 13. Documented status | Source-baseline status defined below, with row-specific qualifications |
+| 14. Potential supersession | No confirmed S03 supersession unless expressly recorded |
+| 15. Potential overlap and issue mapping | Row references and inherited relationship rules below |
+| 16. Evidence limitations | Documentary-only evidence, supplemented by row-specific qualifications |
+
+### Status inheritance
+
+| Primary classification | Source-baseline status and evidence limitation |
+|---|---|
+| SOURCE_OBSERVATION | Described at the Phase 0 audit baseline. Positive observations are explicitly marked. Current implementation remains unverified. |
+| HISTORICAL_FINDING | Identified as an architectural deficiency at the audit baseline. Present-day resolution is unknown. |
+| RUNTIME_HYPOTHESIS | Conditional scenario described by the audit. No independently established occurrence or runtime reproduction. |
+| VERIFICATION_GAP | The source identifies an unresolved verification requirement. Current test or runtime coverage is unknown. |
+| PROPOSED_IMPROVEMENT | Proposed action or direction. Implementation and acceptance are not evidenced by S03. |
+| DOCUMENTED_DEFERRAL | Source explicitly limits or postpones scope. Formal approval and continued applicability are unverified. |
+| ARCHITECTURE_DECISION_PROPOSAL | Source presents a design decision or candidate model. No approved ADR is established. |
+| INSUFFICIENT_EVIDENCE | The source makes a qualified inference whose conclusion is not established by the presented evidence. |
+
+No S03 occurrence was classified as DOCUMENTED_REMEDIATION. S03 does not establish completed corrective implementation.
+
+### Relationship notation
+
+- Numeric references such as 032 mean RAW-S03-032.
+- S01 denotes potential overlap with cross-service architecture findings.
+- S02 denotes potential overlap with historical Order findings.
+- S04 is mentioned only for potential Inventory relationships already available from the assignment context.
+- #11 identifies the Inventory investigation boundary, never automatic Payment coverage.
+- A dash means that no additional specific relationship is established.
+- Potential issue coverage for all rows remains subject to Section 5. No row establishes closure or implementation coverage through issues #8–#11.
+- All rows inherit evidence limitations ME-01 through ME-05 where applicable.
+
+The evidence/relationship column supplies supporting references, cross-references and additional limitations. No row inherits an assertion that historical Payment behaviour remains current.
+
+———
+
+## 3.1 §1 — Current Responsibility
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-001 | 10–21 | Service boundary | Internal Kafka-driven Payment service consumes OrderCreatedEvent from order.events.v1 and exposes no public business REST endpoint. Positive baseline for asynchronous isolation. | SOURCE_OBSERVATION | Responsibility and consumes descriptions. 007–009, S01 |
+| RAW-S03-002 | 23–41 | Processing flow | Listener invokes processPayment() and charge() for simulated payment processing. Establishes the audited execution path without real provider integration. | SOURCE_OBSERVATION | Processing diagram. 038, 096 |
+| RAW-S03-003 | 43–50 | Payment event publisher | Produces PaymentCompletedEvent and PaymentFailedEvent on payment.events.v1. Establishes the documented outcome contract. | SOURCE_OBSERVATION | Produces list. 013, 042 |
+| RAW-S03-004 | 52–67 | Payment database | payments_db contains processed_events, represented by ProcessedEvent and its repository. Provides event-marker infrastructure. | SOURCE_OBSERVATION | Persistence diagram. 019, 122 |
+| RAW-S03-005 | 69–79 | Payment business persistence | No Payment entity, status or repository is described. Actual payment business state is unavailable from the audited database model. | HISTORICAL_FINDING | Missing-type list. 025–026, 121 |
+| RAW-S03-006 | 81–117 | Listener fallback | Resilience4j fallback can produce a payment-failure event following processing failure. Technical and genuine payment outcomes can be conflated. | HISTORICAL_FINDING | Simplified flow and fallback narrative. 042–043, 050 |
+
+Subtotal: 6 occurrences.
+
+———
+
+## 3.2 §2 — KEEP - Existing Good Decisions
+
+All rows in this subsection are positive architectural baselines. Retaining them does not establish complete reliability or current deployment behaviour.
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-007 | 123–125 | Internal service boundary | Avoids an unnecessary public Payment API. Limits externally exposed business interfaces. | SOURCE_OBSERVATION | Service Boundary bullet. 001, S01 |
+| RAW-S03-008 | 126 | Asynchronous consumption | Payment reacts asynchronously to Order events. Supports decoupled workflow execution. | SOURCE_OBSERVATION | Service Boundary bullet. 001 |
+| RAW-S03-009 | 127 | Kafka communication | Order and Payment communicate through Kafka. Reduces direct service coupling. | SOURCE_OBSERVATION | Service Boundary bullet. S01, S02 |
+| RAW-S03-010 | 128 | Database ownership | Payment owns payments_db. Establishes database-per-service direction. | SOURCE_OBSERVATION | Service Boundary bullet. 004, S01 |
+| RAW-S03-011 | 129 | State ownership | Payment does not directly modify Order state. Preserves the documented service boundary. | SOURCE_OBSERVATION | Service Boundary bullet. S02 |
+| RAW-S03-012 | 130 | Outcome communication | Payment communicates outcomes with events. Supports asynchronous choreography. | SOURCE_OBSERVATION | Service Boundary bullet. 003 |
+| RAW-S03-013 | 132–137 | Event contracts | Explicit Order-created input and completed/failed Payment outputs define workflow intent. | SOURCE_OBSERVATION | Named event list. 003, 067–073 |
+| RAW-S03-014 | 138 | Kafka partition key | Aggregate/order ID is used as the record key. Supports related-record partition affinity. | SOURCE_OBSERVATION | Event Architecture bullet. No global ordering guarantee. S01 |
+| RAW-S03-015 | 139–140 | Event metadata | Metadata and correlation ID continue through the workflow. Supports traceability across services. | SOURCE_OBSERVATION | Event Architecture bullets. 024, S01 |
+| RAW-S03-016 | 141 | Publisher encapsulation | PaymentEventPublisher encapsulates KafkaTemplate. Provides a publication abstraction. | SOURCE_OBSERVATION | Event Architecture bullet. 078 |
+| RAW-S03-017 | 143–160 | Monetary arithmetic | BigDecimal and price-times-quantity arithmetic avoid floating-point monetary representation. | SOURCE_OBSERVATION | Multiplication fragment. Price authority remains separate, 058 |
+| RAW-S03-018 | 162–176 | Input validation | Rejects nonpositive quantity and amount. Preserves basic monetary validity checks, with future ownership undecided. | SOURCE_OBSERVATION | Validation conditions. No currency or authority guarantee |
+| RAW-S03-019 | 178–193 | Event marker uniqueness | ProcessedEvent stores eventId and processedAt, with event ID as primary key. Provides database uniqueness infrastructure. | SOURCE_OBSERVATION | Marker fields and primary-key description. 032–037 |
+| RAW-S03-020 | 195–201 | Entity encapsulation | @Getter is preferred over broad @Data on the marker entity. Supports constrained entity access. | SOURCE_OBSERVATION | Lombok comparison. Historical S02 comparison only |
+| RAW-S03-021 | 203–213 | Kafka recovery infrastructure | Error-handling deserialization, default error handling and dead-letter recovery provide a recovery foundation. | SOURCE_OBSERVATION | Named Kafka classes. 048–051, 076–077 |
+| RAW-S03-022 | 215–218 | Producer and consumer controls | Producer acks=all and disabled consumer auto-commit provide useful reliability configuration foundations. | SOURCE_OBSERVATION | Configuration bullets. No end-to-end acknowledgement proof |
+| RAW-S03-023 | 219–220 | Retry and DLT capability | Existing retry, backoff and DLT mechanisms are worth retaining conceptually. | SOURCE_OBSERVATION | Infrastructure bullets. 048, 076 |
+| RAW-S03-024 | 222–236 | Observability | Event, correlation and Order IDs, MDC cleanup, Actuator, Prometheus, probes, tracing and Zipkin provide diagnostic foundations. | SOURCE_OBSERVATION | Observability list. 089–090, S01 |
+
+Subtotal: 18 occurrences.
+
+———
+
+## 3.3 §3 — Missing Payment Domain
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-025 | 240–276 | Payment domain and repository | Payment processing can produce a completion event without storing a Payment business record. The database cannot explain the payment outcome for an order. | HISTORICAL_FINDING | Missing classes and processPayment() example. 005, 121 |
+| RAW-S03-026 | 278–301 | Durable payment identity and lifecycle | Only event markers are illustrated. Payment ID, Order ID, amount, status, transaction ID and timestamps are absent from the proposed business-state model at baseline. | HISTORICAL_FINDING | Current/Missing Business State diagrams. 052–053 |
+| RAW-S03-027 | 303–307 | Aggregate design | Introduce a deliberately small Payment aggregate. Establish durable ownership without modelling an entire banking platform. | PROPOSED_IMPROVEMENT | Phase 1 Action. 102, 113 |
+| RAW-S03-028 | 309–317 | Payment lifecycle | Investigate PENDING, COMPLETED and FAILED, with exact states determined by workflow requirements. Prevent arbitrary lifecycle expansion. | ARCHITECTURE_DECISION_PROPOSAL | Candidate states. 098–101. No approved lifecycle |
+
+Subtotal: 4 occurrences.
+
+———
+
+## 3.4 §4 — Missing Payment Business Invariant
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-029 | 321–351, 367–387 | Business payment uniqueness | Event-ID deduplication does not enforce a single logical successful payment per order. Different event IDs can reference the same order. | HISTORICAL_FINDING | Event A/B example and invariant distinction. 019, 115 |
+| RAW-S03-030 | 329–365 | Duplicate logical execution | Two distinct Order-created events for Order 123 could result in two charge() calls. The described charge is simulated. | RUNTIME_HYPOTHESIS | A/B scenario. No evidence of actual financial duplication. 038 |
+| RAW-S03-031 | 389–393 | Order-level invariant | Define and enforce business uniqueness around orderId, potentially in the Payment domain/database. Protect against duplicate logical payment. | PROPOSED_IMPROVEMENT | Phase 1 Action. 103. Exact invariant remains undecided |
+
+Subtotal: 3 occurrences.
+
+———
+
+## 3.5 §5 — Idempotency Is Marked Too Early
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-032 | 397–424 | Idempotency guard | alreadyProcessed() checks existence and inserts ProcessedEvent before processPayment() succeeds. Marker timing does not inherently establish successful processing. | HISTORICAL_FINDING | Listener fragment and guard diagram. 019, 104, S02 |
+| RAW-S03-033 | 426–455 | Failure and redelivery | If a marker survives failed processing, subsequent Kafka delivery could return early and suppress another attempt. | RUNTIME_HYPOTHESIS | Failure/redelivery diagram. Commit and rollback propagation unverified |
+| RAW-S03-034 | 457–461 | Consumer transaction boundary | Redesign marker semantics so a processed event represents successful handling under defined transaction semantics. Preserve retry eligibility. | PROPOSED_IMPROVEMENT | Phase 1 Action. 104, S01, S02 |
+
+Subtotal: 3 occurrences.
+
+———
+
+## 3.6 §6 — Idempotency Race Condition
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-035 | 465–474 | Concurrent event claiming | existsById() followed by save() forms a check-then-act sequence. A preliminary existence check alone does not establish exclusive processing. | HISTORICAL_FINDING | Check/save sequence. 019, S02 |
+| RAW-S03-036 | 476–486 | Concurrent duplicate delivery | Two executions could both observe absence and continue. Future external effects increase the significance of this possibility. | RUNTIME_HYPOTHESIS | Two-thread diagram. Unique-key conflict and transaction timing unverified |
+| RAW-S03-037 | 488–496 | Database uniqueness | Use database uniqueness deliberately in event claiming. Reduce dependence on separate selection and insertion. | PROPOSED_IMPROVEMENT | Phase 1 Action. 019, 104, S01 |
+
+Subtotal: 3 occurrences.
+
+———
+
+## 3.7 §7 — External Payment Side Effects Require Stronger Idempotency
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-038 | 500–514 | Simulated charge | charge() performs console output only. The audited implementation moves no real money. Establishes the financial evidence boundary. | SOURCE_OBSERVATION | System.out.printf fragment. 002, 096 |
+| RAW-S03-039 | 516–546 | Future external-provider interaction | A provider could complete a charge before a service crash prevents local completion recording. Kafka retry could repeat the external operation. | RUNTIME_HYPOTHESIS | Future-provider crash diagram. No integrated provider or real incident |
+| RAW-S03-040 | 548–562 | Provider-side idempotency | Distinguish consumer event deduplication from provider idempotency and use provider-supported mechanisms where available. Reduce repeated external effects. | PROPOSED_IMPROVEMENT | Phase 1 Design Requirement. 117 |
+| RAW-S03-041 | 564 | Real-provider integration scope | Initial Phase 1 refactoring does not require real-provider integration. Limits premature external integration complexity. | DOCUMENTED_DEFERRAL | Explicit scope statement. 113. Formal approval unverified |
+
+Subtotal: 4 occurrences.
+
+———
+
+## 3.8 §8 — Technical Failure Is Incorrectly Converted Into Payment Failure
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-042 | 568–624 | Circuit-breaker fallback | Listener @CircuitBreaker fallback publishes PaymentFailedEvent. Database, network or execution failures can be represented as business payment failures without evidence of a decline. | HISTORICAL_FINDING | Annotation, fallback and failure examples. 006, 050, 105 |
+| RAW-S03-043 | 625–649 | Failure classification | Separate genuine rejection or confirmed failure from technical processing failures. Route technical failures toward retry/recovery. | PROPOSED_IMPROVEMENT | Failure-category examples. 098–101, S01 |
+
+Subtotal: 2 occurrences.
+
+———
+
+## 3.9 §9 — Ambiguous Payment Outcome
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-044 | 653–688 | Future provider uncertainty | A provider may process a charge before the response is lost. Payment cannot safely infer success or failure from the timeout alone. | RUNTIME_HYPOTHESIS | Timeout scenario. No real provider evidence. 118 |
+| RAW-S03-045 | 690–700 | Outcome model | Preserve success, business failure and unknown/technical outcome as distinct concepts. Avoid unsupported terminal decisions. | ARCHITECTURE_DECISION_PROPOSAL | Three-concept model. Compare four categories in 098–101 |
+| RAW-S03-046 | 702 | Provider reconciliation | Future provider integration may require reconciliation or status lookup to establish an ambiguous outcome. | PROPOSED_IMPROVEMENT | Provider-design statement. 101, 118 |
+| RAW-S03-047 | 704 | Provider-complexity scope | Preserve the distinction while postponing unnecessary provider complexity. Avoid premature implementation. | DOCUMENTED_DEFERRAL | Explicit scope qualification. 041, 113 |
+
+Subtotal: 4 occurrences.
+
+———
+
+## 3.10 §10 — Overlapping Retry Mechanisms
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-048 | 708–740 | Listener retry configuration | Resilience4j @Retry coexists with Spring Kafka DefaultErrorHandler and FixedBackOff(1000L, 3). Attempt counts and failure behaviour can become difficult to reason about. | HISTORICAL_FINDING | Named retry mechanisms. Effective attempt count unverified. S01, S02 |
+| RAW-S03-049 | 742–746 | Recovery ownership | Give Spring Kafka primary responsibility for record-processing recovery. Retain other retry mechanisms only for distinct protected operations. | PROPOSED_IMPROVEMENT | Phase 1 Direction. 106, S01 |
+
+Subtotal: 2 occurrences.
+
+———
+
+## 3.11 §11 — Fallback Can Hide Failure From Spring Kafka
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-050 | 750–783 | Exception propagation | A fallback could publish a failure event and return normally, preventing Spring Kafka from observing the original exception for retry or DLT recovery. | RUNTIME_HYPOTHESIS | Conceptual fallback sequence. Advice order, offsets and recovery unverified |
+| RAW-S03-051 | 785–789 | Listener error handling | Remove or reconsider generic listener fallback and ensure recoverable Kafka failures reach Spring Kafka. | PROPOSED_IMPROVEMENT | Phase 1 Action. 042, 049, 106 |
+
+Subtotal: 2 occurrences.
+
+———
+
+## 3.12 §12 — Transaction ID Ownership
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-052 | 793–821 | Transaction identity | Listener generates UUID.randomUUID().toString() while creating PaymentCompletedEvent. Payment transaction identity is controlled by the messaging adapter. | HISTORICAL_FINDING | UUID fragment and orchestration diagram. 026, 054 |
+| RAW-S03-053 | 823–829 | Transaction-reference ownership | Decide whether simulated transaction IDs belong to the application/domain layer and how real-provider references would be represented. | ARCHITECTURE_DECISION_PROPOSAL | Phase 1 Action. No approved identity or provider-reference contract |
+
+Subtotal: 2 occurrences.
+
+———
+
+## 3.13 §13 — Listener Contains Too Much Orchestration
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-054 | 833–846 | Kafka adapter | Listener combines receipt, idempotency, logging context, payment orchestration, transaction identity, event construction and failure conversion. Concentrates business responsibilities in the adapter. | HISTORICAL_FINDING | Responsibility diagram. 032, 042, 052 |
+| RAW-S03-055 | 848–870 | Application/domain layering | Move appropriate use-case orchestration, rules and persistence into the Payment application/service layer while avoiding unnecessary layers. | PROPOSED_IMPROVEMENT | Target diagram and Phase 1 Action. 107 |
+
+Subtotal: 2 occurrences.
+
+———
+
+## 3.14 §14 — userId Is Currently Discarded
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-056 | 874–903 | Payment input propagation | OrderCreatedEvent.userId is available, but charge(orderId, null, amount) discards it. The parameter's business meaning is unclear. | HISTORICAL_FINDING | Charge invocation. S02, shared-event input |
+| RAW-S03-057 | 905–921 | User identity requirements | Decide whether Payment requires user identity. Propagate it deliberately when required or remove meaningless parameters. | ARCHITECTURE_DECISION_PROPOSAL | Phase 1 alternatives. No approved requirement |
+
+Subtotal: 2 occurrences.
+
+———
+
+## 3.15 §15 — Price Trust Boundary
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-058 | 925–957 | Amount authority | Payment derives amount from price and quantity originating in CreateOrderRequest. The audit identifies no authoritative Payment-side legitimacy check for client-originated price. | HISTORICAL_FINDING | Client → Order → event → Payment chain. 017, S01, S02 |
+| RAW-S03-059 | 959–965 | Cross-service pricing design | Coordinate authoritative price handling with Order and avoid automatically introducing another service. Reduce dependence on untrusted client pricing. | PROPOSED_IMPROVEMENT | Phase 1 Design Requirement. Currency authority is not addressed |
+
+Subtotal: 2 occurrences.
+
+———
+
+## 3.16 §16 — Database / Event Consistency
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-060 | 969–1004 | Future Payment database and Kafka dual write | After durable Payment state is introduced, a successful database commit followed by failed publication could leave Order unaware of payment completion. | RUNTIME_HYPOTHESIS | Conditional commit/publication diagram. No current Payment aggregate assumed. S01, S02 |
+| RAW-S03-061 | 1006–1022 | Transactional outbox | Investigate atomic Payment-state and outbox persistence followed by reliable Kafka publication. Protect the future Payment dual-write boundary. | PROPOSED_IMPROVEMENT | Transaction diagram. 109, 116, 124. Separate Payment ownership |
+
+Subtotal: 2 occurrences.
+
+———
+
+## 3.17 §17 — Kafka Configuration Has Multiple Sources of Truth
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-062 | 1026–1040 | Kafka configuration ownership | YAML, consumer configuration, producer configuration and listener annotations distribute configuration responsibility across multiple locations. Effective behaviour becomes harder to establish. | HISTORICAL_FINDING | Four configuration locations. 110, S01 |
+| RAW-S03-063 | 1042–1061 | Consumer group identity | YAML and listener use payment-service, while Java configuration uses payment-service-group. Apparent inconsistency complicates determination of the effective consumer group. | HISTORICAL_FINDING | Group-ID examples. Runtime precedence unverified |
+| RAW-S03-064 | 1063–1076 | Configuration consolidation | Prefer Boot properties where appropriate and retain Java configuration for genuinely custom error handling and recovery. Clarify configuration ownership. | PROPOSED_IMPROVEMENT | Phase 1 Action. 110 |
+
+Subtotal: 3 occurrences.
+
+———
+
+## 3.18 §18 — Environment Defaults Conflict
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-065 | 1080–1116 | Kafka bootstrap addresses | Java defaults to localhost:9092, while YAML defaults to kafka:9092. Host and Docker networking assumptions differ. | HISTORICAL_FINDING | Bootstrap examples. Effective deployed address unverified. S01 |
+| RAW-S03-066 | 1118–1142 | Environment/profile architecture | Consider common, local, Docker and eventual production configuration with explicit environment responsibilities. Exact structure remains undecided. | ARCHITECTURE_DECISION_PROPOSAL | Proposed profile layout. 110 |
+
+Subtotal: 2 occurrences.
+
+———
+
+## 3.19 §19 — Event Serialization / Type Routing
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-067 | 1146–1178 | Kafka wire configuration | Producer disables type-information headers, consumer uses JsonDeserializer<Object>, and the Order topic can contain multiple concrete event types. Concrete routing depends on the effective contract. | SOURCE_OBSERVATION | Serializer/deserializer fragments and event list. S01, S02 |
+| RAW-S03-068 | 1180–1184 | Concrete event reconstruction | The audit questions how the concrete event type is reconstructed. Successful wire-level deserialization is not established. | VERIFICATION_GAP | Explicit reconstruction question. 108 |
+| RAW-S03-069 | 1186–1190 | Unwanted event handling | The audit questions how Payment ignores irrelevant Order events. Safe filtering or routing is unverified. | VERIFICATION_GAP | Explicit routing question. 071–073 |
+| RAW-S03-070 | 1192–1196 | Event contract strategy | Resolve serialization and routing jointly before changing serializer options. Avoid isolated configuration changes that could break compatibility. | PROPOSED_IMPROVEMENT | Phase 1 Action. 084, 108, S01 |
+
+Subtotal: 4 occurrences.
+
+———
+
+## 3.20 §20 — Topic Subscription Is Broader Than Payment's Business Interest
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-071 | 1200–1221 | Order topic subscription | Payment subscribes to order.events.v1, while its audited listener handles Order creation. Other Order outcomes have no demonstrated Payment business requirement. | HISTORICAL_FINDING | Topic and event-type lists. 067, S02 |
+| RAW-S03-072 | 1223–1225 | Consumer-group routing verification | Verify what happens when Order-completed or Order-failed events reach the Payment group. Incorrect handling remains unproven. | VERIFICATION_GAP | Explicit Phase 1 investigation. 069 |
+| RAW-S03-073 | 1227–1229 | Routing architecture | Determine a requirements-based event-routing strategy after establishing effective behaviour. | ARCHITECTURE_DECISION_PROPOSAL | Routing strategy question. 070, 108 |
+
+Subtotal: 3 occurrences.
+
+———
+
+## 3.21 §21 — Trusted Packages Are Too Broad
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-074 | 1233–1247 | Kafka deserialization trust | Java and YAML both configure wildcard trusted packages. The documented trust scope is broad and duplicated. | HISTORICAL_FINDING | Java/YAML wildcard settings. No exploitation evidence. S01 |
+| RAW-S03-075 | 1249–1253 | Deserialization hardening | Restrict trusted packages to required event contracts. Narrow the configured deserialization trust boundary. | PROPOSED_IMPROVEMENT | Phase 1 Hardening. Contract compatibility remains relevant |
+
+Subtotal: 2 occurrences.
+
+———
+
+## 3.22 §22 — DLT Behaviour
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-076 | 1257–1279 | Dead-letter destination | Recoverer derives the destination using the source topic plus .DLT, yielding order.events.v1.DLT for Payment consumption failures. Consumer-specific ownership may be unclear. | SOURCE_OBSERVATION | Recoverer naming expression. Destination provisioning and publication unverified. S01 |
+| RAW-S03-077 | 1281–1299 | DLT ownership and replay | Define naming, responsibility, failing-consumer identification, cross-consumer independence, replay and operator visibility. Establish an actionable recovery model. | ARCHITECTURE_DECISION_PROPOSAL | Five documented recovery questions. S01, potential shared concern with #11 |
+
+Subtotal: 2 occurrences.
+
+———
+
+## 3.23 §23 — Async Send Logging
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-078 | 1303–1315 | Payment publisher acknowledgement visibility | A publication-success log follows asynchronous KafkaTemplate.send(). The immediate log cannot establish successful broker acknowledgement. | HISTORICAL_FINDING | Send/log fragment. 016, 060. Actual send failure handling unverified |
+| RAW-S03-079 | 1317–1331 | Publication telemetry | Distinguish publication requested from broker-acknowledged publication in logs and metrics, including future outbox operation. | PROPOSED_IMPROVEMENT | Phase 1 Improvement. 061, S01, S02 |
+
+Subtotal: 2 occurrences.
+
+———
+
+## 3.24 §24 — Bulkhead Requires Re-Evaluation
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-080 | 1335–1364 | Listener concurrency controls | Listener concurrency is three, bulkhead maximum concurrent calls is five, and thread-pool bulkhead configuration also exists. Multiple concurrency mechanisms are documented. | SOURCE_OBSERVATION | Configuration values and @Bulkhead annotation. Effective interaction unverified |
+| RAW-S03-081 | 1350–1366 | Thread-pool bulkhead applicability | The annotation does not explicitly select thread-pool mode. The audit suggests the thread-pool configuration appears unused. | INSUFFICIENT_EVIDENCE | Qualified source inference. Runtime selection and complete wiring were not demonstrated |
+| RAW-S03-082 | 1368–1381 | Concurrency-control ownership | Review partitions, listener concurrency, semaphore and thread-pool bulkheads. Remove controls without a demonstrated responsibility. | PROPOSED_IMPROVEMENT | Phase 1 Action. 106, 110 |
+
+Subtotal: 3 occurrences.
+
+———
+
+## 3.25 §25 — Object Mapper / Shared Events
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-083 | 1385–1410 | Jackson configuration | ObjectMapperConfig wraps EventObjectMapperFactory.get() and is described as duplicated across services. Moving Spring configuration into shared-events could compromise its framework-light direction. | HISTORICAL_FINDING | Bean fragment and shared-module discussion. S01 |
+| RAW-S03-084 | 1412–1426 | Mapper architecture | Determine whether the custom factory is necessary or Boot's mapper should be configured. Resolve Kafka serialization strategy first. | ARCHITECTURE_DECISION_PROPOSAL | Explicit alternatives and dependency. 070, 110 |
+
+Subtotal: 2 occurrences.
+
+———
+
+## 3.26 §26 — Schema Management
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-085 | 1430–1454 | Database schema evolution | ddl-auto: update is described as convenient locally. Future Payment, marker, outbox, index and uniqueness changes require deliberate schema management. | SOURCE_OBSERVATION | Configuration and candidate schema changes. Historical local baseline. S01 |
+| RAW-S03-086 | 1456–1470 | Versioned migrations | Introduce one explicit migration mechanism, with Flyway or Liquibase presented as alternatives. Support controlled schema evolution. | PROPOSED_IMPROVEMENT | Phase 1/2 Improvement. 111. No tool selection established |
+
+Subtotal: 2 occurrences.
+
+———
+
+## 3.27 §27 — Database Credentials
+
+Credential values are intentionally omitted from this report.
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-087 | 1474–1485 | Local database configuration | The audit describes intentionally local Docker database defaults and warns against production reuse. Establishes an environment-specific configuration boundary. | SOURCE_OBSERVATION | Local-default narrative. Values redacted. No credential access or deployment verification |
+| RAW-S03-088 | 1487–1489 | Deployment secrets | Externalise real secrets through deployment or secrets-management mechanisms. Reduce dependence on development defaults. | PROPOSED_IMPROVEMENT | Later Deployment Requirement. 066, S01 |
+
+Subtotal: 2 occurrences.
+
+———
+
+## 3.28 §28 — Tracing
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-089 | 1493–1501, 1505–1511 | Local tracing | Sampling probability 1.0 supports complete local distributed-flow inspection. Explicit positive baseline for the learning environment. | SOURCE_OBSERVATION | Sampling configuration and keep-local recommendation. 024 |
+| RAW-S03-090 | 1503 | Production sampling | Consider environment-specific sampling for high-volume production operation. Adapt tracing overhead to deployment requirements. | PROPOSED_IMPROVEMENT | Production qualification. No measured performance evidence |
+
+Subtotal: 2 occurrences.
+
+———
+
+## 3.29 §29 — Magic Version Literal
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-091 | 1515–1529 | Event version ownership | Metadata creation embeds version literal 1 in next(...). Contract version ownership is embedded in listener construction logic. | HISTORICAL_FINDING | Metadata fragment. Shared-events compatibility concern. S01 |
+| RAW-S03-092 | 1531–1542 | Event contract versioning | Review explicit contract-owned versions, potentially through event-class constants. Reduce scattered version literals while preserving compatibility. | PROPOSED_IMPROVEMENT | Candidate VERSION constants. No approved model |
+
+Subtotal: 2 occurrences.
+
+———
+
+## 3.30 §30 — PaymentRequestedEvent
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-093 | 1546–1569 | Shared event inventory | PaymentRequestedEvent exists in shared-events, while the audited path consumes OrderCreatedEvent. The audit found no current usage. | SOURCE_OBSERVATION | Contract and workflow description. Absence of usage is qualified |
+| RAW-S03-094 | 1571–1573 | Repository-wide contract usage | Repository-wide use and intended architecture require verification before declaring the contract unused. | VERIFICATION_GAP | Explicit verification instruction. No fresh repository-wide search authorised |
+| RAW-S03-095 | 1575 | Contract cleanup | Remove the event only if genuinely unused and outside the intended architecture. Avoid retaining dead contracts without compromising consumers. | PROPOSED_IMPROVEMENT | Conditional cleanup. Depends on 094, S01 |
+
+Subtotal: 3 occurrences.
+
+———
+
+## 3.31 §31 — System.out.printf
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-096 | 1579–1587 | Simulated-charge logging | The charge simulation uses console output despite existing structured logging infrastructure. Establishes the limited simulation and logging behaviour. | SOURCE_OBSERVATION | System.out.printf fragment. 038 |
+| RAW-S03-097 | 1589–1593 | Logging consistency | Replace console output with project logging infrastructure. Improve diagnostic consistency. The source characterises this as minor cleanup. | PROPOSED_IMPROVEMENT | Phase 1 Cleanup. 024 |
+
+Subtotal: 2 occurrences.
+
+———
+
+## 3.32 §32 — Payment Failure Classification
+
+These four rows preserve the source's proposed outcome model. They do not establish an implemented state machine.
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-098 | 1597–1613 | Successful payment semantics | Confirmed payment operation should correspond to COMPLETED and PaymentCompletedEvent. Establish positive evidence for successful completion. | ARCHITECTURE_DECISION_PROPOSAL | Successful Payment diagram. 028, 045 |
+| RAW-S03-099 | 1615–1625 | Business failure semantics | Explicit rejection should correspond to FAILED and PaymentFailedEvent. Reserve business failure for confirmed rejection. | ARCHITECTURE_DECISION_PROPOSAL | Business Failure diagram. 042–043 |
+| RAW-S03-100 | 1627–1636 | Technical failure semantics | Database, network and temporary infrastructure failures should lead to retry/recovery. Avoid unsupported business failure conversion. | ARCHITECTURE_DECISION_PROPOSAL | Technical Failure diagram. 043, 049, 119 |
+| RAW-S03-101 | 1638–1648 | Ambiguous outcome semantics | An operation possibly received by a provider with a lost response requires reconciliation. Preserve uncertainty separately from ordinary failure. | ARCHITECTURE_DECISION_PROPOSAL | Ambiguous Outcome diagram and four-category warning. 044–046, 118 |
+
+Subtotal: 4 occurrences.
+
+———
+
+## 3.33 §33 — Phase 1 Priority Order
+
+The eleven original priority positions are reproduced as historical source sequencing. This report does not independently assign or endorse engineering priorities.
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-102 | 1652–1666 | Priority 1 — Minimal aggregate | Introduce Payment, PaymentStatus and PaymentRepository with only workflow-required state. Establish durable business ownership. | PROPOSED_IMPROVEMENT | Priority 1. 025–028 |
+| RAW-S03-103 | 1670–1678 | Priority 2 — Business invariant | Define behaviour for multiple events referencing one Order ID and protect against duplicate logical payment. | PROPOSED_IMPROVEMENT | Priority 2. 029–031 |
+| RAW-S03-104 | 1682–1694 | Priority 3 — Consumer idempotency | Correct marker and Payment processing/persistence transaction semantics, including concurrent duplicate delivery. | PROPOSED_IMPROVEMENT | Priority 3. 032–037 |
+| RAW-S03-105 | 1698–1705 | Priority 4 — Failure separation | Stop converting arbitrary technical exceptions into payment-failure events. Preserve genuine business outcome semantics. | PROPOSED_IMPROVEMENT | Priority 4. 042–043, 098–101 |
+| RAW-S03-106 | 1708–1719 | Priority 5 — Kafka retry ownership | Give Spring Kafka primary recovery responsibility and remove or justify retry, circuit breaker, bulkhead and fallback overlap. | PROPOSED_IMPROVEMENT | Priority 5. 048–051, 080–082 |
+| RAW-S03-107 | 1723–1727 | Priority 6 — Listener responsibilities | Reduce the listener to an adapter and move payment decisions into the appropriate application/domain layer. | PROPOSED_IMPROVEMENT | Priority 6. 052–055 |
+| RAW-S03-108 | 1731–1741 | Priority 7 — Serialization and routing | Address object deserialization, type headers, shared topic, concrete event types and listener routing together. | PROPOSED_IMPROVEMENT | Priority 7. 067–073 |
+| RAW-S03-109 | 1745–1755 | Priority 8 — Transactional outbox | Once Payment state exists, protect state and completed/failed Payment events against dual-write inconsistency. | PROPOSED_IMPROVEMENT | Priority 8. 060–061 |
+| RAW-S03-110 | 1759–1769 | Priority 9 — Configuration | Consolidate Java/YAML Kafka settings, consumer groups, environment defaults, bulkhead configuration and mapper strategy. | PROPOSED_IMPROVEMENT | Priority 9. 062–066, 080–084 |
+| RAW-S03-111 | 1773–1779 | Priority 10 — Migrations | Introduce explicit schema evolution using one migration technology. | PROPOSED_IMPROVEMENT | Priority 10. 085–086 |
+| RAW-S03-112 | 1783–1807 | Priority 11 — Test improvements | Add tests for duplicate event ID, distinct event IDs per order, business uniqueness, transitions, pre-commit failure, post-external-operation failure, Kafka retry, DLT, outbox and concurrency. | PROPOSED_IMPROVEMENT | Priority 11. Compound test proposal retained. Existing coverage not established |
+
+Subtotal: 11 occurrences.
+
+———
+
+## 3.34 §34 — Do Not Add Without a Clear Requirement
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-113 | 1811–1830 | Phase 1 scope restrictions | Avoid automatically introducing Stripe, PayPal, complex gateways, refunds, chargebacks, disputes, settlement, excessive Payment statuses, another retry framework or broker, distributed transactions/2PC, additional services, complex Saga frameworks and generic shared infrastructure. Preserve focused distributed-systems work. | DOCUMENTED_DEFERRAL | Complete compound restriction retained. 027, 041, 047. Conditional scope restraint, formal acceptance unverified |
+
+Subtotal: 1 occurrence.
+
+———
+
+## 3.35 §35 — Key Architectural Lesson From Payment Service
+
+The six explicitly identified source problems are retained individually.
+
+These are conceptual failure-mode mappings. RUNTIME_HYPOTHESIS is selected because the original problem diagrams describe possible execution scenarios without establishing observed runtime incidents.
+
+| Raw ID | Original ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---|---:|---|---|---|---|
+| RAW-S03-114 | Problem A | 1840–1848 | Duplicate Kafka delivery | Redelivery of the same event ID requires event idempotency to protect repeated handling. | RUNTIME_HYPOTHESIS | Same-event diagram. 019, 032–037 |
+| RAW-S03-115 | Problem B | 1850–1861 | Different events for one order | Events A and B for one Order ID can represent a duplicate logical payment. A Payment business invariant is required. | RUNTIME_HYPOTHESIS | A/B diagram. 029–031 |
+| RAW-S03-116 | Problem C | 1863–1871 | Database/event inconsistency | A Payment database commit followed by unsuccessful Kafka publication can create inconsistent distributed state. Transactional outbox is the proposed protection. | RUNTIME_HYPOTHESIS | Commit/publication diagram. 060–061 |
+| RAW-S03-117 | Problem D | 1873–1883 | Repeated external charge | A future provider operation followed by a crash and Kafka retry could repeat the external effect. Provider idempotency is the proposed protection. | RUNTIME_HYPOTHESIS | Provider retry diagram. 038–040. No actual financial transaction |
+| RAW-S03-118 | Problem E | 1885–1893 | Unknown external outcome | A provider may have charged while the response was lost. Reconciliation is required to establish outcome. | RUNTIME_HYPOTHESIS | Lost-response diagram. 044–046, 101 |
+| RAW-S03-119 | Problem F | 1895–1902 | Temporary infrastructure failure | Temporary database or network unavailability calls for technical retry/recovery. | RUNTIME_HYPOTHESIS | Infrastructure diagram. 043, 100 |
+| RAW-S03-120 | — | 1834–1838, 1904–1920 | Reliability mechanism separation | Event idempotency, business invariants, outbox, provider idempotency, reconciliation and retry address distinct failure modes. Positive architectural distinction. | SOURCE_OBSERVATION | Explicit concluding comparison. 114–119 |
+
+Subtotal: 7 occurrences, including 6 explicitly identified occurrences.
+
+———
+
+## 3.36 §36 — Comparison With Order Service
+
+The comparison is preserved as historical documentary evidence. It cannot establish current Order or Payment implementation behaviour.
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-121 | 1924–1935, 1943–1944 | Business-state comparison | Order is described as owning business state and repository infrastructure, while Payment lacks the corresponding aggregate and persistence. Payment cannot offer equivalent durable business evidence. | HISTORICAL_FINDING | Comparative table. 005, 025–026, S02 |
+| RAW-S03-122 | 1937–1941 | Processed-event infrastructure | Both services are described as possessing marker entities and repositories. Positive common technical baseline. | SOURCE_OBSERVATION | Comparative table. 004, 019, S02 |
+| RAW-S03-123 | 1946–1947 | Event idempotency boundary | Both services are described as having flawed event-idempotency boundaries at the audit baseline. Similar mechanisms require service-specific analysis. | HISTORICAL_FINDING | Comparative table. 032–037, S02 |
+| RAW-S03-124 | 1949–1950 | Outbox adoption | The historical comparison reports an absent outbox in both services. Publication consistency requires separate ownership assessment. | HISTORICAL_FINDING | Comparative table. 060–061, S02. Potential historical supersession |
+| RAW-S03-125 | 1952–1953 | Retry ownership comparison | Both services are described as having overlapping Kafka retry ownership. Effective recovery behaviour was not demonstrated in this table. | HISTORICAL_FINDING | Comparative table. 048–051, S02 |
+| RAW-S03-126 | 1926, 1956–1967 | Cross-service design discipline | Apply common engineering principles while respecting distinct Order and Payment responsibilities. Avoid artificial service uniformity. | PROPOSED_IMPROVEMENT | Comparative conclusion. S01, S02 |
+
+Subtotal: 6 occurrences.
+
+———
+
+## 3.37 §37 — Overall Phase 0 Conclusion
+
+| Raw ID | Lines | Component and finding | Documented observation → consequence or benefit | Primary evidence classification | Evidence / relationship |
+|---|---:|---|---|---|---|
+| RAW-S03-127 | 1971–1989 | Overall service boundary | The Order–Kafka–Payment–Kafka–downstream workflow is described as a valid high-level boundary. Positive architectural baseline. | SOURCE_OBSERVATION | Boundary diagram. 001–012, S01 |
+| RAW-S03-128 | 1991–2011 | Existing engineering foundations | Kafka communication, isolation, database ownership, metadata, correlation, idempotency awareness, retry/DLT, observability and BigDecimal are documented strengths. | SOURCE_OBSERVATION | Positive compound summary. 007–024 |
+| RAW-S03-129 | 2013–2025, 2049–2065 | Overall Payment maturity | The audited service behaves as a Kafka processor with simulated charging and no persisted Payment. Durable Payment ownership is missing. | HISTORICAL_FINDING | Current-state description and diagram. 005, 025, 038 |
+| RAW-S03-130 | 2027–2045 | Consolidated architectural shortcomings | The conclusion identifies missing domain state, business uniqueness, idempotency boundaries, failure classification, retry overlap, serialization/routing, database/Kafka consistency and future provider semantics. | HISTORICAL_FINDING | Compound historical summary. 025–082. Future concerns remain conditional |
+| RAW-S03-131 | 2047, 2068–2087 | Phase 1 evolution | Retain the existing service boundary and introduce domain state, corrected idempotency, business invariants, failure separation, simpler resilience and reliable publication. | PROPOSED_IMPROVEMENT | Phase 1 progression. 102–112 |
+| RAW-S03-132 | 2089–2110 | Target Payment architecture | Establish explicit state, lifecycle, invariants, event idempotency, transactions, Kafka recovery ownership, publication consistency, provider boundaries and observability. | PROPOSED_IMPROVEMENT | Target diagram. No completion evidence |
+
+Subtotal: 6 occurrences.
+
+End of S03 raw register. Last identifier: RAW-S03-132.
+
+———
+
+# SECTION 4 — Potential overlap and supersession relationships
+
+## 4.1 Cross-service relationship matrix
+
+Only S03 was extracted during this continuation.
+
+The following relationships are candidate mappings based on S03's own descriptions and the supervisor-provided context. They are not independently revalidated mappings against other audit registers.
+
+| Architectural concern | S03 occurrences | Potential relationship | Required distinction |
+|---|---|---|---|
+| Service ownership and isolation | 001, 007–012, 127 | S01, S02 | Existing positive Payment boundary is distinct from its missing domain state |
+| Payment business persistence | 005, 025–028, 121, 129 | S01, S02 comparison | Payment-specific domain responsibility |
+| Event-level deduplication | 019, 032–037, 104, 114, 123 | S01, S02, possible S04 common pattern | Similar event processing mechanisms require separate service evidence |
+| Business payment uniqueness | 029–031, 103, 115 | S01, Order workflow relationship | Different event IDs for one order require Payment-specific business semantics |
+| External-provider idempotency | 039–041, 117 | S01 external-side-effect principles | Local database ownership cannot independently establish provider-side guarantees |
+| Transaction identity | 052–053 | S01, shared contract concerns | Payment transaction ID, event ID and Order ID have distinct purposes |
+| Technical/business failure separation | 006, 042–043, 098–101, 105 | S01, potential S04 common concern | Payment decline semantics differ from other service failures |
+| Retry ownership | 048–051, 106, 125 | S01, S02, possible S04 | Similar retry configurations do not establish identical execution behaviour |
+| Publication consistency | 060–061, 109, 116, 124 | S01, S02 | Payment publishes its own outcomes. Order publication concerns belong to Order |
+| Asynchronous send evidence | 078–079 | S01, S02 | Send invocation and broker acknowledgement remain distinct |
+| Price authority | 058–059 | S01, S02 | Order-originated pricing and Payment amount calculation require coordinated ownership |
+| Shared-topic routing | 067–073, 108 | S01, S02, potential S04 | Producer and consumer wire behaviour must be established independently |
+| Dead-letter recovery | 021–023, 050, 076–077 | S01, potential S04 and #11 | Consumer-specific failure ownership remains unresolved |
+| Mapper ownership | 083–084 | S01, shared-events | Shared contract infrastructure should preserve framework boundaries |
+| Schema evolution | 085–086, 111 | S01, S02 | Each service retains its own migration responsibility |
+| Configuration | 062–066, 080–084, 110 | S01 | Shared configuration patterns do not prove identical effective settings |
+| Observability | 024, 078–079, 089–090, 096–097 | S01 | Existing telemetry foundations coexist with specific diagnostic gaps |
+| Recovery versus financial compensation | 044–047, 100–101, 113, 118–119 | S01 and distributed workflow design | Technical retry and uncertain-outcome reconciliation cannot establish a refund requirement |
+
+## 4.2 Separate reliability dimensions
+
+S03 explicitly identifies several mechanisms that should remain separate during subsequent consolidation.
+
+| Dimension | Protected identity or boundary | Relevant S03 evidence |
+|---|---|---|
+| Event idempotency | Same logical event ID | 019, 032–037, 114 |
+| Payment business idempotency | Multiple events concerning the same order/payment obligation | 029–031, 115 |
+| Local transactional atomicity | Marker and Payment-owned business effects | 032–034, 104 |
+| Database/Kafka atomicity | Durable Payment state and outgoing event intent | 060–061, 116 |
+| Publication acknowledgement | Kafka send result and broker acknowledgement | 078–079 |
+| Provider idempotency | Repeated external payment operation | 039–040, 117 |
+| Outcome reconciliation | Unknown external operation result | 044–046, 101, 118 |
+| Technical recovery | Recoverable infrastructure or processing failure | 043, 049–051, 100, 119 |
+| Financial compensation | Independent reversal/refund business semantics | 113 documents conditional exclusion from initial scope |
+
+These relationships are preserved without consolidation.
+
+## 4.3 Potential supersession
+
+S03 is a historical Phase 0 audit.
+
+| Historical assertion | S03 evidence | Potential supersession consideration |
+|---|---|---|
+| Order idempotency boundary flawed | 123 | Later Order-specific reliability work could supersede the Order side of this comparison |
+| Order outbox missing | 124 | Later Order outbox implementation could supersede the Order side |
+| Order retry ownership overlapping | 125 | Later Order recovery changes could affect that comparison |
+| Payment schema uses automatic updates | 085 | Later Payment migration work could supersede the configuration description |
+| Payment lacks domain persistence | 005, 025–026 | Requires later Payment-specific source or implementation evidence |
+| Kafka serialization and routing uncertain | 067–073 | Later shared-contract or consumer changes could supersede the audit questions |
+| Payment publication logging precedes acknowledgement | 078 | Later publisher changes could supersede the description |
+
+No confirmed Payment remediation or supersession was established from S03.
+
+The historical Order comparison is particularly important because the repository's current engineering instructions describe Order reliability invariants that may reflect subsequent engineering work. Those instructions do not independently establish equivalent Payment behaviour.
+
+## 4.4 Preserved documentary ambiguities
+
+| Source relationship | Interpretation |
+|---|---|
+| §9 three conceptual categories versus §32 four classifications | §32 separates technical failures and ambiguous outcomes more explicitly. Both proposals remain preserved |
+| §2 event-ID primary key versus §§5–6 idempotency defects | A uniqueness mechanism can exist alongside transaction-boundary and concurrency concerns |
+| §2 Kafka recovery foundation versus §§10–11 recovery concerns | Configured recovery components do not guarantee exception delivery to those components |
+| §16 future Payment dual write versus §36 missing outbox | The audit identifies the missing outbox and separately describes the future durable-state failure window |
+| §2 monetary arithmetic versus §15 price trust | Appropriate numeric representation does not establish price authority |
+| §1 simulated charging versus §§7 and 9 real-provider scenarios | Provider scenarios are future design considerations |
+| §3 candidate lifecycle versus §32 ambiguous outcome | No approved state representation for uncertainty is established |
+| §24 apparent unused bulkhead versus actual configuration | The audit's qualified inference requires effective-wiring verification |
+
+———
+
+# SECTION 5 — Existing backlog coverage observations
+
+## 5.1 Issues #8–#12
+
+The assignment requires preservation of previous issue relationships. It does not supply complete issue bodies or accepted issue-to-raw-register mappings.
+
+No live GitHub issue or Project inspection was undertaken during this S03-only continuation.
+
+| Issue | Permitted interpretation | S03 coverage assessment |
+|---|---|---|
+| #8 | Existing backlog item | Precise Payment coverage cannot be established from S03 |
+| #9 | Existing backlog item and dependency prerequisite for #10 | Precise Payment coverage cannot be established from S03 |
+| #10 | Existing backlog item dependent on #9 | Dependency preserved. Payment implementation coverage remains unverified |
+| #11 | Inventory investigation | Potential shared failure mechanisms only. Payment remediation coverage is not established |
+| #12 | Governance acceptance evidence | Excluded from architectural defect and implementation coverage |
+
+The previously recorded dependency remains:
+
+#9 → #10
+
+No dependency reversal, removal or new dependency was introduced.
+
+## 5.2 Potential relationship with Inventory investigation #11
+
+The following S03 concerns may warrant later comparison with the Inventory investigation.
+
+- Event marker persistence and retry eligibility.
+- Concurrent duplicate processing.
+- Business-level uniqueness.
+- Exception propagation into Kafka recovery.
+- Recovery ownership and overlapping resilience mechanisms.
+- Dead-letter ownership and operator visibility.
+- Database/event publication consistency.
+
+These are architectural similarities only.
+
+Issue #11 does not automatically cover Payment remediation, Payment domain modelling, Payment transaction identity, payment-provider idempotency or ambiguous financial outcomes.
+
+## 5.3 Backlog limitations
+
+No occurrence has been classified as resolved merely because a related backlog issue may exist.
+
+No issue creation, reassignment, priority change, dependency modification or backlog migration was performed.
+
+More precise mappings require the previously accepted issue evidence or separately authorised issue inspection.
+
+———
+
+# SECTION 6 — Documented Payment implementation and verification boundaries
+
+## 6.1 Payment architecture established by S03
+
+The following statements describe the historical audit baseline.
+
+| Area | Documented evidence | Evidence boundary |
+|---|---|---|
+| Entry point | Kafka consumption of OrderCreatedEvent | No current listener-wiring verification |
+| Service boundary | Internal Payment service without public business REST API | Historical description |
+| Business operation | processPayment() and simulated charge() | Console simulation only |
+| Payment persistence | processed_events infrastructure | No durable Payment business record described |
+| Payment identity | Listener-generated transaction UUID | No demonstrated durable provider reference |
+| Monetary calculation | BigDecimal price multiplication | No authoritative pricing or currency model established |
+| Basic validation | Positive quantity and amount | No comprehensive monetary invariant verification |
+| Kafka output | Completed and failed Payment events | Broker acknowledgement and downstream receipt unverified |
+| Recovery infrastructure | Error handler, dead-letter recoverer, retry and backoff | Effective runtime recovery unverified |
+| Resilience | Retry, circuit breaker and bulkhead configuration | Advice ordering and effective interactions unverified |
+| Observability | Logging identifiers, MDC, Actuator, metrics and tracing | Runtime signal quality and alerting unverified |
+
+## 6.2 Investigation-dimension coverage
+
+The following matrix accounts for all nineteen requested investigation dimensions.
+
+| # | Dimension | S03 evidence | Determination |
+|---:|---|---|---|
+| 1 | Payment domain and durable lifecycle | 005, 025–028, 098–101 | Historical domain gap and candidate lifecycle |
+| 2 | Transaction identity and provider references | 026, 052–053 | Listener-generated identity and unresolved future ownership |
+| 3 | Event-ID idempotency | 019, 032–034, 114 | Existing marker infrastructure with disputed transaction semantics |
+| 4 | Business payment idempotency | 029–031, 115 | Explicitly distinguished from event ID |
+| 5 | Concurrent duplicate processing | 035–037 | Check-then-act concern and hypothetical race |
+| 6 | Marker persistence and propagation | 032–034 | Ordering documented. Actual propagation, flush and commit semantics unverified |
+| 7 | Payment transaction boundaries | 034, 104 | Redesign proposed. Effective current boundaries unverified |
+| 8 | Database/Kafka consistency | 060–061, 109, 116 | Conditional failure scenario and outbox proposal |
+| 9 | Asynchronous send-result handling | 078–079 | Premature success logging documented. Complete future handling unknown |
+| 10 | Retry ownership and exception propagation | 048–051, 106 | Overlapping mechanisms and potential hidden exceptions |
+| 11 | Circuit breaker and fallback | 006, 042, 050 | Documented failure conversion and conditional recovery suppression |
+| 12 | DLT provisioning and recovery | 021–023, 076–077, 112 | Destination naming and ownership questions. Provisioning and recovery execution unverified |
+| 13 | Amount and currency authority | 017–018, 058–059 | Amount calculation and pricing trust covered. Currency authority absent |
+| 14 | Simulation versus real provider | 002, 038–041, 096 | Simulation explicit. Real integration deferred |
+| 15 | Ambiguous provider outcome | 044–047, 101, 118 | Future uncertainty and reconciliation proposals |
+| 16 | Authorisation, capture, refund and compensation | 113 | Refund-related scope restraint. No authorisation/capture lifecycle or compensation policy established |
+| 17 | Event contract and wire compatibility | 013–015, 067–075, 091–095 | Contract observations and unresolved routing questions |
+| 18 | Configuration and operational visibility | 024, 062–066, 078–090 | Historical configuration and diagnostic foundations |
+| 19 | Existing tests and outstanding verification | 068–069, 072, 094, 112 | Explicit verification questions and proposed testing. Existing execution evidence unavailable |
+
+## 6.3 Transactional evidence boundary
+
+The audit records the conceptual processing sequence:
+
+Receive OrderCreatedEvent
+            ↓
+Check processed event
+            ↓
+Insert processed-event marker
+            ↓
+Invoke payment processing
+
+This sequence supports the historical observation that marker insertion is initiated early.
+
+It does not independently establish:
+
+- Whether the guard and payment processing participate in one transaction.
+- Whether a separate transaction commits the marker.
+- Whether the persistence context flushes before charging.
+- Whether a later exception rolls back marker persistence.
+- Whether fallback conversion changes rollback eligibility.
+- Whether concurrent insertion conflicts occur before or after the protected effect.
+- Whether a failed record becomes eligible for Kafka redelivery.
+- Whether consumer offsets advance after a handled exception.
+
+Consequently, the register separates the documented ordering concern in RAW-S03-032 from the possible durable-marker failure scenario in RAW-S03-033.
+
+Likewise, the check-then-act observation in RAW-S03-035 remains distinct from the hypothetical concurrent execution in RAW-S03-036.
+
+## 6.4 External payment-provider evidence boundary
+
+The source explicitly states that charge() only performs console output.
+
+Accordingly:
+
+- No real payment-provider integration is established.
+- No actual movement of money is established.
+- No duplicate financial charge is established.
+- No lost customer payment is established.
+- No provider rejection, timeout or outage is established.
+- No provider-side idempotency guarantee is established.
+- No provider reconciliation implementation is established.
+- No refund, chargeback or financial compensation workflow is established.
+
+The provider scenarios are meaningful future architectural considerations. They remain conditional evidence.
+
+## 6.5 Kafka publication evidence boundary
+
+S03 establishes the documentary distinction between asynchronous send invocation and acknowledgement.
+
+It does not establish:
+
+- Actual failed Kafka publication.
+- Complete send-future exception handling.
+- Whether callbacks exist elsewhere.
+- Broker acknowledgement success rates.
+- Durable outgoing-event persistence.
+- Exactly-once publication.
+- Payment outbox dispatch.
+- Downstream Order receipt or processing.
+
+The Payment outbox proposal concerns Payment-owned publication.
+
+Any existing or future Order outbox implementation must be assessed independently.
+
+## 6.6 Kafka recovery and DLT evidence boundary
+
+The audit identifies recovery infrastructure and describes a derived dead-letter topic name.
+
+It supplies no independently verified evidence of:
+
+- Actual DLT topic provisioning.
+- Partition compatibility.
+- Successful dead-letter publication.
+- Recovery when dead-letter publication fails.
+- Consumer offset behaviour during failed recovery.
+- Replay tooling or authorisation.
+- Effective exception classification.
+- Exact cumulative retry attempts.
+- Actual circuit-breaker advice ordering.
+- Effective consumer group membership.
+
+These are evidence limitations, without additional invented raw findings.
+
+## 6.7 Existing test coverage and outstanding verification
+
+The source's §33 Priority 11 proposes ten test dimensions.
+
+| Proposed test dimension | Source lines | Related raw occurrences |
+|---|---:|---|
+| Duplicate event ID | 1788 | 019, 032–037, 114 |
+| Different event IDs for one order | 1790 | 029–031, 115 |
+| Payment business invariant | 1792 | 029–031, 103 |
+| Payment state transitions | 1794 | 028, 098–101 |
+| Processing failure before commit | 1796 | 032–034 |
+| Processing failure after external operation | 1798 | 039–040, 117 |
+| Kafka retry | 1800 | 048–051 |
+| DLT recovery | 1802 | 076–077 |
+| Outbox publication | 1804 | 060–061, 109 |
+| Concurrent duplicate delivery | 1806 | 035–037 |
+
+These dimensions are preserved together in RAW-S03-112, following the compound occurrence requirement.
+
+S03 does not provide a complete existing-test inventory, test execution report or runtime artefact proving these scenarios.
+
+No test absence has been inferred solely from the proposal to add tests.
+
+———
+
+# SECTION 7 — Evidence limitations and unresolved questions
+
+## 7.1 Preserved missing-evidence register
+
+| ID | Evidence limitation | Effect on this continuation |
+|---|---|---|
+| ME-01 | Original AI-015 assessment unavailable | Original assessment claims and their provenance cannot be independently reconstructed |
+| ME-02 | Original AI-001, AI-002 and AI-010 records unavailable | Earlier findings and original relationships cannot be comprehensively reconciled |
+| ME-03 | Comprehensive ADR and deferral approval records unavailable | Proposed designs and scope restrictions cannot be promoted to formally approved decisions |
+| ME-04 | Live GitHub Project state not independently verified | Current issue coverage, status and backlog relationships remain unconfirmed |
+| ME-05 | Original runtime and test execution artefacts unavailable | Historical scenarios and verification claims cannot establish current runtime outcomes |
+
+All five limitations remain open and unchanged.
+
+## 7.2 S03-specific evidence limitations
+
+### Documentary age
+
+S03 is a Phase 0 architectural audit. Its content may be superseded by later implementation work.
+
+### Production-source verification
+
+No comprehensive production-source revalidation was authorised or performed. The code fragments in the register are documentary evidence from S03.
+
+### Historical findings
+
+HISTORICAL_FINDING records what the audit identified. It does not establish that the deficiency remains unresolved at HEAD.
+
+### Runtime hypotheses
+
+The conditional scenarios involving duplicate processing, crashes, provider timeouts, fallback suppression and Kafka publication failures were not reproduced.
+
+### Deferral authority
+
+The document records explicit scope restraints. Their formal approval, later revision and continued applicability are unknown.
+
+### Existing backlog evidence
+
+Precise issue coverage cannot be reconstructed from the assignment's issue references alone.
+
+### Character rendering
+
+Some terminal-rendered diagram connectors were degraded. Findings were derived from legible labels, prose and code fragments. The document's substantive sections were available for review.
+
+## 7.3 Unresolved architectural questions preserved for later assessment
+
+These questions are evidence boundaries. They are not new extracted defects or approved implementation requirements.
+
+1. What transaction propagation actually governs the Payment marker and processing flow?
+2. Can a marker remain committed after unsuccessful processing?
+3. How are simultaneous claims handled at the database boundary?
+4. What is the complete Payment business uniqueness rule, including legitimate retries or subsequent attempts?
+5. What owns transaction identity and any eventual provider reference?
+6. What determines authoritative amount and currency?
+7. How are technical failures, confirmed declines and uncertain outcomes represented?
+8. How does the effective Kafka consumer reconstruct and route concrete event types?
+9. Which retry mechanisms actually execute and in what order?
+10. What happens when Payment event publication completes exceptionally?
+11. Who owns Payment consumer dead-letter records and recovery?
+12. What is the current state of Payment persistence, migrations, outbox adoption and test coverage?
+13. Which historical findings have subsequently been superseded?
+14. Which existing issues, if any, explicitly cover Payment-specific remediation?
+
+No answer has been fabricated where S03 is insufficient.
+
+———
+
+# SECTION 8 — S03 and cumulative extraction accounting
+
+## 8.1 Mutually exclusive accounting categories
+
+The original three-category accounting model has been retained.
+
+| Accounting category | Rule applied | Count |
+|---|---|---:|
+| Explicitly identified occurrences | Original Problem A–F identifiers | 6 |
+| Unnumbered observations | Other observations, historical findings, hypotheses, verification gaps, improvement proposals and insufficient evidence | 111 |
+| Unnumbered remediation or decision records | Unnumbered architecture decision proposals and documented deferrals | 15 |
+| S03 total |  | 132 |
+
+Reconciliation:
+
+6 + 111 + 15 = 132
+
+## 8.2 Explicitly identified occurrences
+
+| Original identifier | Raw extraction ID |
+|---|---|
+| Problem A | RAW-S03-114 |
+| Problem B | RAW-S03-115 |
+| Problem C | RAW-S03-116 |
+| Problem D | RAW-S03-117 |
+| Problem E | RAW-S03-118 |
+| Problem F | RAW-S03-119 |
+
+Total: 6.
+
+## 8.3 Unnumbered remediation or decision records
+
+| Primary classification | Raw extraction IDs | Count |
+|---|---|---:|
+| ARCHITECTURE_DECISION_PROPOSAL | 028, 045, 053, 057, 066, 073, 077, 084, 098, 099, 100, 101 | 12 |
+| DOCUMENTED_DEFERRAL | 041, 047, 113 | 3 |
+| DOCUMENTED_REMEDIATION | None | 0 |
+| Total |  | 15 |
+
+All remaining unnumbered rows fall into the unnumbered-observations accounting category.
+
+## 8.4 Primary evidence classification distribution
+
+| Approved primary evidence classification | Count |
+|---|---:|
+| SOURCE_OBSERVATION | 35 |
+| HISTORICAL_FINDING | 27 |
+| RUNTIME_HYPOTHESIS | 13 |
+| VERIFICATION_GAP | 4 |
+| DOCUMENTED_REMEDIATION | 0 |
+| PROPOSED_IMPROVEMENT | 37 |
+| DOCUMENTED_DEFERRAL | 3 |
+| ARCHITECTURE_DECISION_PROPOSAL | 12 |
+| INSUFFICIENT_EVIDENCE | 1 |
+| Total | 132 |
+
+Reconciliation:
+
+35 + 27 + 13 + 4 + 0 + 37 + 3 + 12 + 1 = 132
+
+All primary evidence classifications use the exact approved vocabulary.
+
+## 8.5 Classification and accounting cross-check
+
+| Primary evidence classification | Explicit | Unnumbered observations | Unnumbered remediation or decisions | Total |
+|---|---:|---:|---:|---:|
+| SOURCE_OBSERVATION | 0 | 35 | 0 | 35 |
+| HISTORICAL_FINDING | 0 | 27 | 0 | 27 |
+| RUNTIME_HYPOTHESIS | 6 | 7 | 0 | 13 |
+| VERIFICATION_GAP | 0 | 4 | 0 | 4 |
+| DOCUMENTED_REMEDIATION | 0 | 0 | 0 | 0 |
+| PROPOSED_IMPROVEMENT | 0 | 37 | 0 | 37 |
+| DOCUMENTED_DEFERRAL | 0 | 0 | 3 | 3 |
+| ARCHITECTURE_DECISION_PROPOSAL | 0 | 0 | 12 | 12 |
+| INSUFFICIENT_EVIDENCE | 0 | 1 | 0 | 1 |
+| Total | 6 | 111 | 15 | 132 |
+
+## 8.6 Register integrity verification
+
+An in-memory row manifest was enumerated using section membership, original identifiers, primary classifications and accounting assignments. No repository file was created.
+
+| Verification | Result |
+|---|---|
+| Enumerated rows | 132 |
+| First allocated identifier | RAW-S03-001 |
+| Last allocated identifier | RAW-S03-132 |
+| Unique identifiers | 132 |
+| Duplicate identifiers | 0 |
+| Missing sequence numbers | 0 |
+| Sequential identifier verification | PASS |
+| Single primary classification per row | PASS |
+| Approved classification vocabulary | PASS |
+| Explicit identifier precedence | PASS |
+| Mutually exclusive accounting categories | PASS |
+| Section subtotal reconciliation | PASS |
+| Primary classification reconciliation | PASS |
+| Source total reconciliation | PASS |
+| Previous identifiers modified | 0 |
+
+The complete individual section subtotals appear in Section 2.3 and are repeated beneath the register subsections.
+
+## 8.7 Cumulative extraction accounting
+
+The supervisor-accepted starting count remains authoritative.
+
+| Source | Previously accepted | Newly returned | Cumulative contribution |
+|---|---:|---:|---:|
+| S01 | 88 | 0 | 88 |
+| S02 | 115 | 0 | 115 |
+| S07 | 24 | 0 | 24 |
+| S11 | 18 | 0 | 18 |
+| S03 | 0 | 132 | 132 |
+| Total | 245 | 132 | 377 |
+
+Previously accepted              245
+Continuation 03 — S03           +132
+                                 ---
+Updated cumulative extraction    377
+
+The previous S02 classification-normalisation condition remains outstanding for separate handling before B.2.
+
+No S02 identifier, source occurrence, classification or count was modified during this continuation.
+
+———
+
+# SECTION 9 — Final repository and external-state integrity verification
+
+## 9.1 Final repository checks
+
+The initial identity, fingerprint and working-tree checks were repeated after document inspection and in-memory register verification.
+
+| Check | Initial | Final | Result |
+|---|---|---|---|
+| Working directory | C:\Development\kafka-implementation-master | Same | MATCH |
+| Branch | master | master | MATCH |
+| HEAD | 95cc44656bd96d896f29429e7eeb39b20527d63c | Same | MATCH |
+| Working tree | Clean | Clean | MATCH |
+| Untracked files | None reported | None reported | MATCH |
+| Locally recorded upstream | origin/master | origin/master | MATCH |
+| Locally recorded divergence | +0 -0 | +0 -0 | MATCH |
+| Git status exit code with authorised exception | 0 | 0 | PASS |
+
+The combined initial and final repository-check outputs compared equal.
+
+## 9.2 Final fingerprints
+
+### AGENTS.md
+
+Initial:
+
+E77CD37C24FDFA485B79338602F6AE3D82E784C902E9970B9DAFE90F86AE6889
+
+Final:
+
+E77CD37C24FDFA485B79338602F6AE3D82E784C902E9970B9DAFE90F86AE6889
+
+MATCH — unchanged and consistent with the supplied reference.
+
+### Repository-local Git configuration
+
+Initial:
+
+D659BBC2950229E22B2337A54FCB5A6BE9B8479020175DC6C21FFDFB3A255421
+
+Final:
+
+D659BBC2950229E22B2337A54FCB5A6BE9B8479020175DC6C21FFDFB3A255421
+
+MATCH — unchanged.
+
+## 9.3 Operational command evidence
+
+| Operation | Result |
+|---|---|
+| Get-Location | Authorised working directory confirmed |
+| Get-ChildItem -Force -Name *AGENTS*.md | Root instruction file located |
+| Get-ChildItem audit -Force -Name *AGENTS*.md | No additional applicable instruction file |
+| Get-Content AGENTS.md | Completed |
+| Get-FileHash AGENTS.md | Completed, reference matched |
+| Get-FileHash .git/config | Completed, initial and final hashes matched |
+| Initial Git status without exception | Exit 128, ownership restriction |
+| Git status with command-scoped exception | Exit 0 |
+| Numbered S03 inspection | Completed with supplementary range recovery |
+| Source line-count verification | 2,112 lines |
+| In-memory register accounting | Completed |
+| Final Git status with command-scoped exception | Exit 0 |
+| Initial/final combined output comparison | Equal |
+
+The PowerShell read operations completed without reported errors. The shell helper returned their output without separately retaining individual process exit codes. The Git commands explicitly captured their exit codes through $LASTEXITCODE.
+
+## 9.4 Modification and external-state declaration
+
+| Activity | Performed |
+|---|---|
+| Repository file modifications | No |
+| Documentation modifications | No |
+| AGENTS.md modifications | No |
+| Attempted repository modifications | No |
+| Persistent Git configuration changes | No |
+| Branch creation or switching | No |
+| Worktree creation | No |
+| Checkout, reset, stash or clean | No |
+| Commit, push, merge or rebase | No |
+| GitHub issue or Project modifications | No |
+| GitHub ruleset modifications | No |
+| Live GitHub inspection | No |
+| Builds or tests | No |
+| Runtime application execution | No |
+| Container operations | No |
+| Database operations or migrations | No |
+| External payment-provider calls | No |
+| Credential-file access | No |
+| Implementation changes | No |
+| S02 re-extraction | No |
+| S04 investigation | No |
+| Backlog migration | No |
+
+The Git ownership failure was a rejected read operation. No configuration-writing recovery was attempted.
+
+No external-state modification was initiated. Independent remote-state equivalence was not verified because no remote inspection was performed.
+
+Final integrity determination: PASS.
+
+The continuation remained within its authorised read-only operating boundary.
+
+———
+
+# SECTION 10 — Continuation boundary
+
+## 10.1 Acceptance-criteria assessment
+
+| Acceptance criterion | Assessment |
+|---|---|
+| Applicable instructions located and inspected | Satisfied |
+| AGENTS.md fingerprint compared | Satisfied |
+| Repository baseline verified | Satisfied |
+| Documented protection and isolation requirements reported | Satisfied |
+| Complete S03 inspection | Satisfied |
+| Raw sequential extraction | Satisfied |
+| All mandatory semantic fields represented | Satisfied through row-level and explicit inherited fields |
+| Positive architectural baselines preserved | Satisfied |
+| Compound occurrences retained | Satisfied |
+| Approved evidence vocabulary used | Satisfied |
+| Historical and runtime evidence distinguished | Satisfied |
+| Simulated and real payment effects separated | Satisfied |
+| Cross-service relationships preserved | Satisfied at documentary scope |
+| Existing backlog boundaries preserved | Satisfied subject to unavailable detailed issue evidence |
+| Six original problem identifiers retained | Satisfied |
+| In-memory accounting reconciled | Satisfied |
+| Previous accepted counts preserved | Satisfied |
+| Missing-evidence register retained | Satisfied |
+| Final repository integrity verified | Satisfied |
+| No unauthorised implementation or external changes | Satisfied |
+| Supervisor review and acceptance | Pending |
+
+## 10.2 Supervisor findings disposition
+
+| Finding | Continuation 03 disposition |
+|---|---|
+| B1-F01 — Extraction count discrepancy | Individual register manifest and 132-row reconciliation completed |
+| B1-F02 — Positive observations | Preserved explicitly, including §2 and concluding positive summaries |
+| B1-F03 — Compound occurrences | Preserved with distinct engineering dimensions documented |
+| B1-F04 — Operational governance reporting | Initial and final verification completed, including ownership restriction and fingerprints |
+| B1-F05 — Classification schema drift | Exact approved primary vocabulary used throughout S03 |
+
+The earlier S02 classification-normalisation requirement remains unchanged.
+
+## 10.3 Decisions requiring supervisor awareness
+
+Three extraction interpretations were made within the authorised analytical scope:
+
+1. The six §35 Problem A–F labels were treated as explicit original finding identifiers.
+2. Phase 1 priority numbers were treated as sequencing labels attached to unnumbered proposals.
+3. The §34 exclusion list was retained as one compound documented deferral, with its individual scope restrictions preserved.
+
+Additionally, the qualified thread-pool bulkhead inference was assigned INSUFFICIENT_EVIDENCE because the source expressly describes its apparent non-use without demonstrating effective wiring.
+
+These decisions affect extraction accounting and preserve the original documentary distinctions.
+
+## 10.4 Final continuation record
+
+| Attribute | Final value |
+|---|---|
+| Assignment | AI-0.5.6-B.1 |
+| Continuation | 03 |
+| Source completed | S03 |
+| Last inspected source line | 2112 |
+| Last returned raw identifier | RAW-S03-132 |
+| Remaining S03 sections | None |
+| New occurrences | 132 |
+| Cumulative occurrences | 377 |
+| Confirmed S03 remediation records | 0 |
+| S02 normalisation | Outstanding, separately assigned |
+| Repository integrity | Preserved |
+| Overall B.1 status | IN_PROGRESS |
+| Continuation status | READY_FOR_REVIEW |
+
+STOPPING CONDITION REACHED.
+
+The complete authorised S03 extraction is returned for engineering-supervisor review and acceptance. No subsequent source investigation, classification normalisation, consolidation, implementation or backlog operation has been initiated.
