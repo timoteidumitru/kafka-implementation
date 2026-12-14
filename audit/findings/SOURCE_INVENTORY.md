@@ -1,27 +1,29 @@
 # Source inventory
 
-A.1 establishes identities and A.2 qualifies their use. Paths resolve at the extraction checkout in [the manifest](EXTRACTION_MANIFEST.md). Dates below are in 2026. Complete means accepted B.1 extraction, including the S02 condition. Outstanding includes sources previously consulted for context. Later evidence qualifies only the claims it covers.
+A.1 establishes identities and A.2 qualifies their use. Paths resolve at the extraction checkout in [the manifest](EXTRACTION_MANIFEST.md). Audit dates are in 2026. The roadmap extends into 2027. Complete means accepted B.1 extraction, including the S02 condition. See [final supervisor acceptance](SUPERVISOR_REVIEW.md#final-supervisor-acceptance-of-continuations-06-10). Later evidence qualifies only the claims it covers.
 
 | ID | Source and purpose | B.1 | Historical scope, limits and possible supersession |
 |---|---|---|---|
 | S01 | Cross-service architecture · `audit/cross-service-architecture&deployment-integration.md` | Complete | 9 Oct saga and deployment audit. 6 Dec follow-up at bca7938bd57c488d16ad5b49e9978aeae0cee87f and S02 qualify earlier Order outbox claims. Local persistence alone cannot prove dispatch. |
 | S02 | Order Service · `audit/order-service.md` | Complete | 13 Oct audit with successive implementation and recovery checkpoints. Use each ledger section’s baseline. Compare December updates and #8–#10 for remaining publication evidence. |
 | S03 | Payment Service · `audit/payment-service.md` | Complete | Undated here. Business identity, DB/Kafka consistency and failure scenarios include proposals. Compare S01 December compatibility updates. |
-| S04 | Inventory Service · `audit/inventory-service.md` | Accepted, locally committed | Phase 0 reservation, locking and claims. S01 and #11 refine risks. Runtime hypotheses remain unproven. |
-| S05 | Notification Service · `audit/notification-service.md` | Accepted, uncommitted | 3 Oct subscriptions and retries. December AI-001-05 revisits N-01 only. |
-| S06 | Infrastructure and Kafka · `audit/infrastructure&kafka-integration.md` | Outstanding | 8 Oct provisioning, profiles and topics. Runtime checks pending in audit. Compare S01 compatibility and S02 recovery scope. |
+| S04 | Inventory Service · `audit/inventory-service.md` | Complete | Phase 0 reservation, locking and claims. S01 and #11 refine risks. Runtime hypotheses remain unproven. |
+| S05 | Notification Service · `audit/notification-service.md` | Complete | 3 Oct subscriptions and retries. December AI-001-05 revisits N-01 only. |
+| S06 | Infrastructure and Kafka · `audit/infrastructure&kafka-integration.md` | Complete | 8 Oct provisioning, profiles and topics. Runtime checks pending in audit. Compare S01 compatibility and S02 recovery scope. |
 | S07 | Shared Events · `audit/shared-events.md` | Complete | Contract versions and topology. Recompilation is historical. Compare S01 and S06 for wire compatibility. |
-| S08 | API Gateway · `audit/api-gateway.md` | Outstanding | 5 Oct routing and readiness. Authentication planned. S01 adds deployment context. |
-| S09 | Eureka Server · `audit/eureka-server.md` | Outstanding | 6 Oct discovery and health. S01 overlaps without establishing closure. |
-| S10 | Observability · `audit/observability.md` | Outstanding | 7 Oct metrics, tracing and alerts. Deferred tooling lacks comprehensive later closure evidence. Compare S12 plans. |
+| S08 | API Gateway · `audit/api-gateway.md` | Complete | 5 Oct routing and readiness. Authentication planned. S01 adds deployment context. |
+| S09 | Eureka Server · `audit/eureka-server.md` | Complete | 6 Oct discovery and health. S01 overlaps without establishing closure. |
+| S10 | Observability · `audit/observability.md` | Complete | 7 Oct metrics, tracing and alerts. Deferred tooling lacks comprehensive later closure evidence. Compare S12 plans. |
 | S11 | Repository and build · `audit/repository&build.md` | Complete | Build ownership and operational history. Root mvnw and mvnw.cmd supersede the missing-wrapper observation. Upgrade deferred. |
-| S12 | System improvement roadmap · `SYSTEM_IMPROVE_ROADMAP.md` | Outstanding | Phase 0 and future work. December Order revisions overlap S02. Checklists and ADR proposals cannot establish approval. |
+| S12 | System improvement roadmap · `SYSTEM_IMPROVE_ROADMAP.md` | Complete | Phase 0 and future work. December Order revisions overlap S02. Checklists and ADR proposals cannot establish approval. |
 
 ## Candidate coverage
 
 P.2B imported the five complete groups without extracting new sources. S01, S07 and S11 share Continuation 01. S02 uses Continuation 02 and S03 uses Continuation 03. See [batch hashes and counts](EXTRACTION_MANIFEST.md). [PR #13 integration](SUPERVISOR_REVIEW.md#continuation-04-integration-confirmation) closed persistence verification for those five groups.
 
-PR #13 integrated 377 occurrences in five groups. S04 has 115 accepted and locally committed occurrences. All 137 persisted S05 occurrences have independent and supervisor acceptance, with 0 committed. Together these seven extracted and accepted groups total 629 occurrences (136 E / 373 O / 120 D, 514 approved non-null classifications and 115 conditional S02 nulls). The combined PR will add 252 accepted occurrences. Neither S04 nor S05 has been published or integrated into master. No successful candidate CI result is recorded. Five groups await extraction (S06, S08, S09, S10 and S12). Canonical findings 0.
+Seven groups (S01-S05, S07, S11) are accepted and integrated with 629 occurrences, E/O/D 136/373/120, 514 approved classifications and 115 conditional S02 nulls. See [integration closure](SUPERVISOR_REVIEW.md#pr-14-integration-closure). Canonical findings 0.
+
+S06 (154), S08 (87), S09 (109), S10 (114) and S12 (576) are each `ACCEPTED_WITH_DOCUMENTED_NON_BLOCKING_LIMITATIONS`. These 1,040 occurrences await integration. Acceptance covers 12/12 groups and 1,669 occurrences. Integration covers 7/12 groups. B.1 remains in progress.
 
 ## S04 section coverage
 
@@ -111,3 +113,23 @@ Phase 0, 03 October 2026 (1-8). Only AI-001-05 / N-01 has a 6 December 2026 chec
 | 1168-1187 | Scope limits | 113-123 |
 | 1188-1239 | Conclusion | 124-136 |
 | 1240-1253 | Next stage | 137 |
+
+## S06 section coverage
+
+Phase 0, 8 October 2026. Supplied files only. 309 lines, 21 headings, 20 explicit context lines. Register lines 48-201. See [heading ranges, context and occurrences](evidence/B1-continuation-06.txt).
+
+## S08 section coverage
+
+Phase 0, 5 October 2026. Audit complete, Phase 1 actions prospective. 458 lines, 47 headings, 11 explicit context lines. Register lines 65-151. See [heading ranges, context and occurrences](evidence/B1-continuation-07.txt).
+
+## S09 section coverage
+
+Phase 0, 6 October 2026. Standalone local registry. 1045 lines, 76 headings, 23 explicit context lines. Register lines 106-214. See [heading ranges, context and occurrences](evidence/B1-continuation-08.txt).
+
+## S10 section coverage
+
+Phase 0, 7 October 2026. Phase 1 proposals and local choices. 622 lines, 81 headings, 6 explicit context lines. Register lines 94-207. See [heading ranges, context and occurrences](evidence/B1-continuation-09.txt).
+
+## S12 section coverage
+
+Roadmap timeline 1 October 2026 to 28 February 2027. Order changes at 6e8adc332dc6b2ec396f3f3d362e8d4b78878998 on 6 December 2026. 1423 lines, 74 headings, 56 explicit context lines. Register lines 137-712. See [heading ranges, context and occurrences](evidence/B1-continuation-10.txt).

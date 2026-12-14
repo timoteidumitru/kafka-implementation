@@ -196,3 +196,69 @@ AI-0.5.6-B.1-CONTINUATION-05-F records supervisor-supplied independent review ev
 * The initial ephemeral validator exited 1 because the reviewer omitted the inherited scope statement at audit line 1170 from expected references for RAW-S05-113 through RAW-S05-122. The candidate preserved it correctly. Corrected full validation exited 0 without candidate changes. The supervisor closed the matter as a reviewer expectation error (CLOSED). No implementation defect was found.
 
 October N-01 retains its historical Critical priority. December AI-001-05 records the Medium OPEN subscription mismatch separately. Historical deferrals establish no formal approval. Proposed tests and recovery mechanisms establish no reproduced runtime guarantees. Publication screening identified no material requiring redaction and provides limited assurance only. It was not an exhaustive security or privacy review.
+
+## PR #14 integration closure
+
+AI-0.5.6-B.1-FINAL-EXTRACTION resumes from 6a63fd54c48e7f18c7ae8987a4bff21df0155552. Local Git confirms ordered parents 211dcf935534b82f27f4fda8f047df0cf82df0b4 and 8425114d20071b1df1e7a60c31a3d9772f971295 (S05), via 11269b8bbbbf59f18d7c226690d465df86be5090 (S04) from the first parent. Candidate and merge share tree 174c263baa694fb068f159ab3c8f6796558d229e.
+
+The supervisor verified [PR #14](https://github.com/timoteidumitru/kafka-implementation/pull/14), remote candidate identity, ancestry, paths, governance and candidate-specific [Maven verify](https://github.com/timoteidumitru/kafka-implementation/actions/runs/49190364869/job/151323822239) SUCCESS (run 49190364869, job 151323822239). The owner accepted and merged by merge commit at 2026-12-14T01:23:38Z. Supervisor-supplied owner checks covered 10/10 changed paths, 23/23 checkout paths, 10/10 exact evidence matches, 7/7 structured batches, 13 permitted line-ending conversions and zero integrity failures. The owner fast-forwarded master, removed the prior engineering worktree, deleted the prior local branch and retired its remote branch. No remote checks rerun here.
+
+This supersedes the Continuation 05 publication plan. Seven accepted groups and 629 occurrences are integrated. Continuations 06-10 require independent review. All nine persistence findings and S04-REC-OBS-001 remain CLOSED. B1-F05 and ME-01 through ME-05 remain OPEN.
+
+## Final extraction review boundary
+
+AI-0.5.6-B.1-FINAL-EXTRACTION-R supplied the independent review evidence for Continuations 06-10. The reviewer inspected and structurally verified all 1,040 occurrences. Before correction, 1,004 were semantically acceptable and 36 required component corrections. None were unverified. The reviewer found zero substantive source omissions and accepted the granularity, including 143 S06 compound occurrences, 15 repeated S09 finding-register entries and 576 S12 historical occurrences including 522 proposed improvements.
+
+The reviewer corrected three validator expectations. Historical hexadecimal digests compare without regard to case, YAML comments do not count as Markdown headings and register rows end before accounting footers. The corrected validations passed on the unchanged reviewed candidate.
+
+The supervisor accepts the independent assessment of the 1,004 unaffected occurrences subject to exact representation preservation. Batch review labels describe extraction time. AI-0.5.6-B.1-FINAL-EXTRACTION-C1 updates component lists, corresponding register rows and embedded copies, report hashes and manifest links. At C1 the four corrections below awaited independent regression review of the 36 rows. Numbers are raw occurrence suffixes within each source.
+
+| Finding | Source | Component changes |
+|---|---|---|
+| B1-FINAL-RF-001 | S06 | Add Compose to 031 and Gateway to 032. Remove Gateway from 033. |
+| B1-FINAL-RF-002 | S06 | Add Spring Boot to 050, Spring Kafka to 057, Spring to 062, 063 and 069, and Spring Data/JPA to 066. |
+| B1-FINAL-RF-003 | S09 | Add micrometer-tracing-bridge-otel, opentelemetry-exporter-zipkin, micrometer-registry-prometheus and spring-boot-starter-actuator to 045. EU-13 remains a verification gap. |
+| B1-FINAL-RF-004 | S12 | Add CI/CD to 042, 341-348 and 521, SQL and JVM to 044, Transactional Outbox to 232-233, Payment to 271 and Inventory to 272. For the proposal in 365 retain Redis and add Load Balancer, EC2, Docker Services and RDS. Replace Java with SQL in 404-413 under the separate SQL and connection-pool heading at line 1005. |
+
+At C1 the reviewer requested owner clarification for S10 before publication. The reviewer found no immediate redaction requirement.
+
+## Final supervisor acceptance of Continuations 06-10
+
+AI-0.5.6-B.1-FINAL-EXTRACTION-F, 14 December 2026. The supervisor formally accepts the supplied independent reviewer evidence for AI-0.5.6-B.1-FINAL-EXTRACTION-C1-R (`TECHNICAL_CORRECTIONS_VERIFIED`).
+
+The reviewer inspected and accepted 36/36 corrected records. Using the previously supplied SHA-256 fingerprints, the reviewer reversed the corrections and exactly reconstructed 6/6 originally reviewed artifacts. The reviewer verified 15/15 candidate fingerprints and confirmed preservation of 4/4 unaffected artifacts, 1,004/1,004 unaffected candidate occurrences, 629/629 integrated occurrences and all occurrence boundaries. Structural and historical accounting reconciled. There were zero unauthorised representation changes, unverified occurrences or further corrections required.
+
+The reviewer resolved intermediate assertions about checkout line endings and hexadecimal fingerprint casing. All 20 inspected governance and build files matched indexed content. Existing LF/CRLF checkout differences accounted for the discrepancy. Canonical content was unchanged. Both diagnostics are resolved without candidate defects.
+
+| Finding | Disposition | Basis |
+|---|---|---|
+| B1-FINAL-RF-001 | CLOSED | S06 component attribution verified for three rows. |
+| B1-FINAL-RF-002 | CLOSED | S06 framework identities verified for six rows. |
+| B1-FINAL-RF-003 | CLOSED | S09 dependency identities verified for one row. EU-13 remains a verification gap. |
+| B1-FINAL-RF-004 | CLOSED | S12 component corrections verified for 26 rows. |
+| B1-FINAL-RF-005 | CLOSED | `OWNER_CONFIRMED_ILLUSTRATIVE_VALUES` |
+
+The supervisor independently located the historical SMTP example in `setup/3.monitoring/alertmanager/alertmanager.yml`, mounted by `setup/3.monitoring/monitor-compose.yml`. The observability audit and configuration were already public. On 14 December 2026 at 02:08:32 UTC the repository owner stated:
+
+> RF-005 owner clarification: These were dummy development values. I approve their retention in the public repository.
+
+The supervisor accepts this clarification. Retain the audit and both S10 artifacts unchanged without redaction. Approval covers retention of this historical example only. It establishes neither SMTP delivery nor production configuration quality and provides no exhaustive security or privacy assurance.
+
+The supervisor accepts each of the five independently reviewed groups as `ACCEPTED_WITH_DOCUMENTED_NON_BLOCKING_LIMITATIONS`.
+
+| Source | Accepted occurrences |
+|---|---:|
+| S06 | 154 |
+| S08 | 87 |
+| S09 | 109 |
+| S10 | 114 |
+| S12 | 576 |
+| Total | 1,040 |
+
+All 12/12 groups are accepted with 1,669 occurrences (337 E / 1,105 O / 227 D), 1,554 non-null primary classifications and 115 conditional S02 nulls. Seven groups (629 occurrences) are integrated. Five groups (1,040 occurrences) await integration. Canonical findings remain zero.
+
+All nine earlier persistence findings and S04-REC-OBS-001 remain CLOSED. B1-F05 remains OPEN for separate classification normalisation before B.2. ME-01 through ME-05 remain OPEN. B.1 remains in progress.
+
+Outstanding final-extraction technical corrections and identified publication concerns both stand at zero. The candidate remains unstaged, uncommitted and unpublished. Controlled staging awaits owner instructions. Publication of the whole candidate and integration require separate repository-owner decisions.
+
+B1-F05 and ME-01 through ME-05 remain OPEN. Earlier persistence closures stand.
