@@ -64,7 +64,33 @@ Under AI-0.5.6-B.1-P.2B-F the supervisor accepted the supplied P.2B-C2-R indepen
 * The reviewer reconstructed 3/3 prior amended-batch fingerprints and verified 2/2 unchanged batch fingerprints, 8/8 local original artifacts and 21/21 pre-checkpoint candidate fingerprints. There were no new material findings and no records requiring correction, investigation or further verification within scope.
 * The supervisor closes P2BC-RF-001 and P2BC-RF-002 as CLOSED. P2A-RF-001 through P2A-RF-003 and P2B-RF-001 through P2B-RF-003 remain CLOSED. All eight historical migration findings are CLOSED. No further corrections are required under the bounded evidence contract.
 
-Acceptance covers historical representation only. Current application correctness, runtime behaviour and final architectural dispositions remain outside this decision. P2B-SF-001, B1-F05 and ME-01 through ME-05 remain OPEN. Integration has not started. Git lifecycle checks, mandatory candidate CI and separate repository-owner authority for publication and integration remain outstanding.
+At P.2B-F, acceptance covered historical representation only. Current application correctness, runtime behaviour and final architectural dispositions remain outside this decision. P2B-SF-001, B1-F05 and ME-01 through ME-05 remain OPEN. Integration has not started. Git lifecycle checks, mandatory candidate CI and separate repository-owner authority for publication and integration remain outstanding.
+
+## Continuation 04 integration confirmation
+
+AI-0.5.6-B.1-P technical persistence and repository integration COMPLETE. P2B-SF-001 CLOSED. All eight migration review findings remain CLOSED. B1-F05 and ME-01 through ME-05 remain OPEN.
+
+Continuation 04 supervisor evidence records owner merge of [PR #13](https://github.com/timoteidumitru/kafka-implementation/pull/13) at 2026-12-12T04:31:55Z following successful [Maven verify](https://github.com/timoteidumitru/kafka-implementation/actions/runs/48930208097). Local Git confirms integrated master 211dcf935534b82f27f4fda8f047df0cf82df0b4 has ordered parents 95cc44656bd96d896f29429e7eeb39b20527d63c (original extraction and persistence base) and 26c0b66d1269318a9538ba0f7cce4dd6467ae4bb (accepted candidate). Candidate and merge share tree 8831fcedbb3f3498c37ba3e5a62cc9891fba6d3a. S04 restarted at the merge.
+
+The supervisor checked PR metadata, all 21 paths, CI steps, threads, ruleset, ancestry, tree equality and remote identity. Working files before staging, staged blobs and committed blobs each matched 21/21. Fresh Windows checkout and integrated local master each matched eight originals exactly with thirteen permitted line-ending-only conversions. Integrated blobs matched 21/21 with zero integrity failures. The supervisor confirmed removal of the verification and completed documentation worktrees, retirement of local and remote documentation branches, candidate reachability and aligned local and remote master. This summary relies on the assignment for lifecycle and remote evidence. Original transcripts and independent reports are unavailable here.
+
+### S04 review boundary
+
+Five groups with 377 occurrences are integrated. S04 has 115 extracted, 115 persisted, 115 independently accepted, 115 supervisor-accepted and 0 integrated. The accepted candidate covers six groups and 492 occurrences (107 E / 301 O / 84 D, 377 approved non-null classifications and 115 conditional S02 nulls). Six outstanding groups are S05, S06, S08, S09, S10 and S12. Canonical findings 0.
+
+Under AI-0.5.6-B.1-CONTINUATION-04-F the engineering supervisor accepts AI-0.5.6-B.1-CONTINUATION-04-R. The independent recommendation was READY_WITH_DOCUMENTED_NON_BLOCKING_LIMITATIONS. The supervisor disposition is ACCEPTED_WITH_DOCUMENTED_NON_BLOCKING_LIMITATIONS for all 115 historical occurrences and their persisted representations. No raw corrections are required or authorised.
+
+The supervisor supplied the following independent review results. The original transcript is unavailable here.
+
+* The reviewer inspected 576 lines, reconciled 55/55 heading intervals and verified 115/115 occurrences structurally and semantically. None needed correction or remained unverified. There were no substantive source omissions or new critical, major or minor findings.
+* Review covered 36 compound occurrences, 127 individually mapped excerpts, 162 related raw-ID references, 26 overlap and issue entries and 35 gap references. All nine #11 associations remain investigation only.
+* Fingerprint continuity preserved 377/377 prior occurrences, five batches and eight byte-identical originals. All 115 S02 exceptions remain. RAW-S03-112 retains ten compound dimensions, 39 associations and 30 distinct related identifiers.
+* Incorrect in-memory Unicode delimiter normalisation caused validator exit 1. The corrected full rerun exited 0. This was a reviewer error. All seven candidate fingerprints stayed unchanged throughout review, with no repository or Git mutations.
+* Publication screening found no credentials, secret values, unnecessary personal information or unexpectedly sensitive material requiring redaction. Security and privacy assurance remains limited to that screening.
+
+S04-REC-OBS-001 — CLOSED. The only retained observation concerned [README](README.md) wording. Finalisation verified the PR #13 five-batch checkpoint, completed byte checks and current accounting links.
+
+The [register](evidence/B1-continuation-04.txt) records the extraction stage. Historical acceptance establishes no current application correctness, reproduced runtime guarantees or completed architectural remediation.
 
 ## Reversible amendments
 

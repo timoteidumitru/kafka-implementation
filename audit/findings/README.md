@@ -1,14 +1,14 @@
 # Architectural evidence
 
-Start with [Progress](PROGRESS.md) for the last accepted checkpoint and the candidate under review. Read [Supervisor review](SUPERVISOR_REVIEW.md) and [Evidence gaps](EVIDENCE_GAPS.md) before interpreting counts. Use the [Source inventory](SOURCE_INVENTORY.md) to locate an audit, the [Extraction manifest](EXTRACTION_MANIFEST.md) to locate its register and the [Schema](FINDINGS_SCHEMA.md) to interpret the JSON batches.
+Use [Progress](PROGRESS.md) and the [Extraction manifest](EXTRACTION_MANIFEST.md) for the current authoritative population and acceptance state. Read [Supervisor review](SUPERVISOR_REVIEW.md) and [Evidence gaps](EVIDENCE_GAPS.md) before interpreting counts. Use the [Source inventory](SOURCE_INVENTORY.md) to locate an audit, the [Extraction manifest](EXTRACTION_MANIFEST.md) to locate its register and the [Schema](FINDINGS_SCHEMA.md) to interpret the JSON batches.
 
 ## Candidate evidence
 
-The [manifest](EXTRACTION_MANIFEST.md) links eight preserved [artifacts](evidence/) and five [batches](raw/). Start from a raw ID, open its group’s batch and use originalFields._context.reportLine to find the exact row in originalReportReference. Source reference lines point into the audit itself. Consult the report legends and relationship sections before interpreting combined fields. S02 codes remain conditional under B1-F05.
+The previously integrated [PR #13 checkpoint](SUPERVISOR_REVIEW.md#continuation-04-integration-confirmation) preserved eight original [artifacts](evidence/) and five [batches](raw/). Start from a raw ID, open its group’s batch and use originalFields._context.reportLine to find the exact row in originalReportReference. Source reference lines point into the audit itself. Consult the report legends and relationship sections before interpreting combined fields. S02 codes remain conditional under B1-F05.
 
 For RAW-S03-112, each proposed dimension in compoundParts has a matching evidenceReferences entry with four pipe-separated fields (description, audit locator, report locator and comma-separated raw IDs). relatedRawIds records their union. The proposal establishes neither test execution nor missing coverage.
 
-Use the [component retrieval rules](FINDINGS_SCHEMA.md#component-retrieval) when filtering. The [current review](SUPERVISOR_REVIEW.md#component-review) links the approved scope to exact before and after arrays. See [current batch hashes](EXTRACTION_MANIFEST.md#current-batches) and [pending Git byte checks](EXTRACTION_MANIFEST.md#p2b-sf-001-byte-checks).
+Use the [component retrieval rules](FINDINGS_SCHEMA.md#component-retrieval) when filtering. The [current review](SUPERVISOR_REVIEW.md#component-review) links the approved scope to exact before and after arrays. PR #13 completed [P2B-SF-001 byte-preservation verification](EXTRACTION_MANIFEST.md#p2b-sf-001-byte-checks).
 
 ## Which evidence answers the question?
 
