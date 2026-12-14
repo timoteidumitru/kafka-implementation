@@ -93,3 +93,16 @@ Five groups with 377 occurrences are integrated. S04 has 115 extracted, 115 pers
 115 rows, E/O/D 0/104/11. SOURCE_OBSERVATION 21, HISTORICAL_FINDING 14, RUNTIME_HYPOTHESIS 4, VERIFICATION_GAP 2, PROPOSED_IMPROVEMENT 63, ARCHITECTURE_DECISION_PROPOSAL 11, DOCUMENTED_REMEDIATION 0, DOCUMENTED_DEFERRAL 0, INSUFFICIENT_EVIDENCE 0.
 
 One row per independent statement, checklist item or test scenario. Combined diagrams retain their parts. [Review and supervisor acceptance](SUPERVISOR_REVIEW.md#s04-review-boundary) followed extraction. The register retains its original execution-stage statements.
+
+## Continuation 05 candidate
+
+audit/notification-service.md at 11269b8bbbbf59f18d7c226690d465df86be5090. Working CRLF 32111 bytes SHA-256 FF6A34EA79007D2B4008EBB61220A09F51D2A2A7FBB5827F58E85C941D37382A. Committed LF 30858 bytes SHA-256 B69997E1859BC22668F5B8AAF5E6DC72E5BA4A4154B1BC96CE6DAA000E1C9294. Only CRLF conversion differs.
+
+PR #13 integrated 377 occurrences in five groups. S04 has 115 accepted and locally committed occurrences. All 137 persisted S05 occurrences have independent and supervisor acceptance, with 0 committed. Together these seven extracted and accepted groups total 629 occurrences (136 E / 373 O / 120 D, 514 approved non-null classifications and 115 conditional S02 nulls). The combined PR will add 252 accepted occurrences. Neither S04 nor S05 has been published or integrated into master. No successful candidate CI result is recorded. Five groups await extraction (S06, S08, S09, S10 and S12). Canonical findings 0.
+
+137 rows, E/O/D 29/72/36. SOURCE_OBSERVATION 22, HISTORICAL_FINDING 27, RUNTIME_HYPOTHESIS 3, VERIFICATION_GAP 5, DOCUMENTED_REMEDIATION 0, PROPOSED_IMPROVEMENT 41, DOCUMENTED_DEFERRAL 13, ARCHITECTURE_DECISION_PROPOSAL 26, INSUFFICIENT_EVIDENCE 0.
+
+* [S05 register](evidence/B1-continuation-05.txt) lines 153-289, exact SHA-256 `57EE734B750B0068C7996FC07A928C5E03363B9DB317CB2B559A8357D263FDDB`.
+* [S05-batch-001](raw/S05/batch-001.json) RAW-S05-001 through RAW-S05-137, canonical SHA-256 `BD418F340571F0D468D3630F38551FAFB15DACE1DC2A23549A21EDE94354C0F9`.
+
+Both use UTF-8 without BOM and final LF. The historical checksum list is unchanged. The S04 local commit is the extraction, persistence and continuation baseline. See [owner evidence](SUPERVISOR_REVIEW.md#continuation-05-checkpoint) and [coverage](SOURCE_INVENTORY.md#s05-section-coverage). The 29 E entries comprise N-01 through N-22, CS-01 through CS-06 and the December checkpoint. Repeated actions, scope limits and summary items retain separate rows. [Independent review and supervisor acceptance](SUPERVISOR_REVIEW.md#s05-review-and-acceptance) cover the unchanged register and batch. Their extraction-stage metadata remains historical.

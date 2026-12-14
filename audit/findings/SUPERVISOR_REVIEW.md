@@ -175,3 +175,24 @@ AI-0.5.6-B.1-P.2B-C2-I, 2026-12-12. Each row restores standalone identities for 
 | RAW-S03-129 | 778 | `["Payment", "Overall Payment maturity"]` | `["Payment", "Overall Payment maturity", "Kafka"]` |
 | RAW-S03-130 | 779 | `["Payment", "Consolidated architectural shortcomings"]` | `["Payment", "Consolidated architectural shortcomings", "Kafka"]` |
 | RAW-S03-132 | 781 | `["Payment", "Target Payment architecture"]` | `["Payment", "Target Payment architecture", "Kafka"]` |
+
+## Continuation 05 checkpoint
+
+AI-0.5.6-B.1-CONTINUATION-05. Supervisor-supplied owner execution evidence reports successful pre-commit and committed-blob verification of all eight S04 candidate paths, two clean worktrees and unchanged protected master. Local Git confirms commit 11269b8bbbbf59f18d7c226690d465df86be5090, tree 8c52db9baf63ae9db71d448ab8c78cc372c8bb79 and sole parent 211dcf935534b82f27f4fda8f047df0cf82df0b4. This local checkpoint establishes no S04 publication, CI result, fresh checkout or integration.
+
+PR #13 integrated 377 occurrences in five groups. S04 has 115 accepted and locally committed occurrences. All 137 persisted S05 occurrences have independent and supervisor acceptance, with 0 committed. Together these seven extracted and accepted groups total 629 occurrences (136 E / 373 O / 120 D, 514 approved non-null classifications and 115 conditional S02 nulls). The combined PR will add 252 accepted occurrences. Neither S04 nor S05 has been published or integrated into master. No successful candidate CI result is recorded. Five groups await extraction (S06, S08, S09, S10 and S12). Canonical findings 0.
+
+The supervisor and owner plan one future S04 and S05 pull request. A subsequent S06, S08, S09, S10 and S12 extraction PR depends on evidence volume and separate authority. Controlled S05 staging and local commit come next. Publication and integration require separate authorisation. Further extraction remains on hold.
+
+All nine persistence findings and S04-REC-OBS-001 remain CLOSED. B1-F05 and ME-01 through ME-05 remain OPEN. Candidate screening found no values requiring redaction. Screening gives limited assurance. See [limitations](EVIDENCE_GAPS.md#s05-limits) and [accounting](EXTRACTION_MANIFEST.md#continuation-05-candidate).
+
+## S05 review and acceptance
+
+AI-0.5.6-B.1-CONTINUATION-05-F records supervisor-supplied independent review evidence for AI-0.5.6-B.1-CONTINUATION-05-R. The original review transcript was unavailable. The reviewer returned `READY_WITH_DOCUMENTED_NON_BLOCKING_LIMITATIONS`. The supervisor returned `ACCEPTED_WITH_DOCUMENTED_NON_BLOCKING_LIMITATIONS` and accepted all 137 historical occurrences (RAW-S05-001 through RAW-S05-137) and their existing persisted representations.
+
+* The reviewer inspected 137/137 occurrences, structurally verified 137/137 and found 137/137 semantically acceptable. No corrections, unverified occurrences, substantive source omissions or new critical, major or minor findings remained.
+* Review covered 1,253 source lines, reconciled 86/86 heading intervals and accounted for 44/44 explicit contextual and exclusion lines. It covered 49 compound occurrences with 226 individually mapped excerpts, 334 related raw-ID references, 28 overlap and issue entries and 51 evidence-gap references.
+* Review confirmed preservation of 492/492 previously accepted occurrences, six JSON batches, nine byte-identical evidence artifacts and 115 S02 classification exceptions. The reviewer verified the accepted S04 artifacts and sole-parent ancestry. All seven candidate fingerprints remained unchanged during review.
+* The initial ephemeral validator exited 1 because the reviewer omitted the inherited scope statement at audit line 1170 from expected references for RAW-S05-113 through RAW-S05-122. The candidate preserved it correctly. Corrected full validation exited 0 without candidate changes. The supervisor closed the matter as a reviewer expectation error (CLOSED). No implementation defect was found.
+
+October N-01 retains its historical Critical priority. December AI-001-05 records the Medium OPEN subscription mismatch separately. Historical deferrals establish no formal approval. Proposed tests and recovery mechanisms establish no reproduced runtime guarantees. Publication screening identified no material requiring redaction and provides limited assurance only. It was not an exhaustive security or privacy review.

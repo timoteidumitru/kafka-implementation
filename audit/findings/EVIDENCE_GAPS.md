@@ -25,3 +25,9 @@ All eight originals use LF. At the historical P.2B checkpoint Git reported core.
 Phase 0 has no date or revision. The final-unit argument (176–179) gives no execution record. It does not establish claim safety or cover all contention. Sections 24–25 contain unchecked work and expected results only. DLT readiness and resilience activation require verification. No compensation implementation, approved decision, production incident or later closure follows from these statements. Compare S01-009, 012 and 070. #11 remains investigation context only.
 
 The original interrupted implementation inventory and original runtime and concurrency execution artifacts remain unavailable. Current implementation revalidation is outside scope. See [review limitations and publication screening](SUPERVISOR_REVIEW.md#s04-review-boundary). Local hashes do not establish future Git lifecycle fidelity for S04.
+
+## S05 limits
+
+The October audit records console output. Its N-01 Critical priority remains distinct from the 6 December Medium OPEN subscription mismatch (AI-001-05). Only this mismatch has the later source confirmation. Broker provisioning, traffic and mixed event handling remain unverified. Lines 169-171 and 770 propose checks without test results.
+
+Receipt alone cannot establish successful processing. Redelivery and duplicate user-visible effects are distinct. The proposed claim and persistence coordination establishes neither external delivery nor Kafka offset behaviour. Manual fallback publication shows no acknowledgement result. The proposed handler, backoff and DLT sequence supplies no proof of recovery or permanent business outcomes. The audit establishes no active external provider, approved scope decision or current remediation. Phase 0 completion concerns the audit only.

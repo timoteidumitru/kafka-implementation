@@ -7,8 +7,8 @@ A.1 establishes identities and A.2 qualifies their use. Paths resolve at the ext
 | S01 | Cross-service architecture · `audit/cross-service-architecture&deployment-integration.md` | Complete | 9 Oct saga and deployment audit. 6 Dec follow-up at bca7938bd57c488d16ad5b49e9978aeae0cee87f and S02 qualify earlier Order outbox claims. Local persistence alone cannot prove dispatch. |
 | S02 | Order Service · `audit/order-service.md` | Complete | 13 Oct audit with successive implementation and recovery checkpoints. Use each ledger section’s baseline. Compare December updates and #8–#10 for remaining publication evidence. |
 | S03 | Payment Service · `audit/payment-service.md` | Complete | Undated here. Business identity, DB/Kafka consistency and failure scenarios include proposals. Compare S01 December compatibility updates. |
-| S04 | Inventory Service · `audit/inventory-service.md` | Accepted, awaiting integration | Phase 0 reservation, locking and claims. S01 and #11 refine risks. Runtime hypotheses remain unproven. |
-| S05 | Notification Service · `audit/notification-service.md` | Outstanding | 3 Oct subscriptions and retries. December AI-001-05 revisits N-01 only. |
+| S04 | Inventory Service · `audit/inventory-service.md` | Accepted, locally committed | Phase 0 reservation, locking and claims. S01 and #11 refine risks. Runtime hypotheses remain unproven. |
+| S05 | Notification Service · `audit/notification-service.md` | Accepted, uncommitted | 3 Oct subscriptions and retries. December AI-001-05 revisits N-01 only. |
 | S06 | Infrastructure and Kafka · `audit/infrastructure&kafka-integration.md` | Outstanding | 8 Oct provisioning, profiles and topics. Runtime checks pending in audit. Compare S01 compatibility and S02 recovery scope. |
 | S07 | Shared Events · `audit/shared-events.md` | Complete | Contract versions and topology. Recompilation is historical. Compare S01 and S06 for wire compatibility. |
 | S08 | API Gateway · `audit/api-gateway.md` | Outstanding | 5 Oct routing and readiness. Authentication planned. S01 adds deployment context. |
@@ -21,7 +21,7 @@ A.1 establishes identities and A.2 qualifies their use. Paths resolve at the ext
 
 P.2B imported the five complete groups without extracting new sources. S01, S07 and S11 share Continuation 01. S02 uses Continuation 02 and S03 uses Continuation 03. See [batch hashes and counts](EXTRACTION_MANIFEST.md). [PR #13 integration](SUPERVISOR_REVIEW.md#continuation-04-integration-confirmation) closed persistence verification for those five groups.
 
-Five groups with 377 occurrences are integrated. S04 has 115 extracted, 115 persisted, 115 independently accepted, 115 supervisor-accepted and 0 integrated. The accepted candidate covers six groups and 492 occurrences (107 E / 301 O / 84 D, 377 approved non-null classifications and 115 conditional S02 nulls). Six outstanding groups are S05, S06, S08, S09, S10 and S12. Canonical findings 0.
+PR #13 integrated 377 occurrences in five groups. S04 has 115 accepted and locally committed occurrences. All 137 persisted S05 occurrences have independent and supervisor acceptance, with 0 committed. Together these seven extracted and accepted groups total 629 occurrences (136 E / 373 O / 120 D, 514 approved non-null classifications and 115 conditional S02 nulls). The combined PR will add 252 accepted occurrences. Neither S04 nor S05 has been published or integrated into master. No successful candidate CI result is recorded. Five groups await extraction (S06, S08, S09, S10 and S12). Canonical findings 0.
 
 ## S04 section coverage
 
@@ -90,3 +90,24 @@ Five groups with 377 occurrences are integrated. S04 has 115 extracted, 115 pers
 S13 `README.md` and S14 `setup/docs/architecture.md` orient readers. S15a–c are `payment-service/diagram.md`, `inventory-service/diagram.md` and `notification-service/diagram.md`. Check diagrams against implementation. S16 records documentation reconciliation in 6e8adc3 merged via 4f9d431.
 
 A.2 uses S17–S20 (#8 publication epic, #9 dispatch, #10 integrated proof, #11 Inventory investigation) and S21 (#12 governance acceptance, comment 7639188173). These historical mappings carry ME-04. S22a–g in A.1 index retired documents in Git history. They supply historical context only. Supporting references add no primary groups.
+
+## S05 section coverage
+
+audit/notification-service.md at 11269b8bbbbf59f18d7c226690d465df86be5090. Working CRLF 32111 bytes SHA-256 FF6A34EA79007D2B4008EBB61220A09F51D2A2A7FBB5827F58E85C941D37382A. Committed LF 30858 bytes SHA-256 B69997E1859BC22668F5B8AAF5E6DC72E5BA4A4154B1BC96CE6DAA000E1C9294. Only CRLF conversion differs.
+
+Phase 0, 03 October 2026 (1-8). Only AI-001-05 / N-01 has a 6 December 2026 checkpoint (165-171). No audit revision supplied. All 86 heading intervals appear in the [register](evidence/B1-continuation-05.txt) lines 7-92 with intersecting IDs. Count each register row once across headings. File inventory, headings, priorities, introductions and audit completion supply context. No separate test results or supplementary tables appear.
+
+| Audit lines | Scope | Raw suffixes |
+|---|---|---|
+| 1-41 | Scope | 001-003 |
+| 42-76 | Architecture | 004-014 |
+| 77-122 | Strengths | 015-019 |
+| 123-946 | Findings and December update | 020-089 |
+| 947-989 | Target | 090 |
+| 990-1030 | Domain proposal | 091 |
+| 1031-1067 | Later frontend | 092-095 |
+| 1068-1091 | Priorities | 096-105 |
+| 1092-1167 | System findings | 106-112 |
+| 1168-1187 | Scope limits | 113-123 |
+| 1188-1239 | Conclusion | 124-136 |
+| 1240-1253 | Next stage | 137 |
