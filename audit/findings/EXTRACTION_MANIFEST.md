@@ -98,7 +98,7 @@ One row per independent statement, checklist item or test scenario. Combined dia
 
 audit/notification-service.md at 11269b8bbbbf59f18d7c226690d465df86be5090. Working CRLF 32111 bytes SHA-256 FF6A34EA79007D2B4008EBB61220A09F51D2A2A7FBB5827F58E85C941D37382A. Committed LF 30858 bytes SHA-256 B69997E1859BC22668F5B8AAF5E6DC72E5BA4A4154B1BC96CE6DAA000E1C9294. Only CRLF conversion differs.
 
-PR #13 integrated 377 occurrences in five groups. S04 has 115 accepted and locally committed occurrences. All 137 persisted S05 occurrences have independent and supervisor acceptance, with 0 committed. Together these seven extracted and accepted groups total 629 occurrences (136 E / 373 O / 120 D, 514 approved non-null classifications and 115 conditional S02 nulls). The combined PR will add 252 accepted occurrences. Neither S04 nor S05 has been published or integrated into master. No successful candidate CI result is recorded. Five groups await extraction (S06, S08, S09, S10 and S12). Canonical findings 0.
+Seven groups (S01-S05, S07, S11) are accepted and integrated with 629 occurrences, E/O/D 136/373/120, 514 approved classifications and 115 conditional S02 nulls. See [integration closure](SUPERVISOR_REVIEW.md#pr-14-integration-closure). Canonical findings 0.
 
 137 rows, E/O/D 29/72/36. SOURCE_OBSERVATION 22, HISTORICAL_FINDING 27, RUNTIME_HYPOTHESIS 3, VERIFICATION_GAP 5, DOCUMENTED_REMEDIATION 0, PROPOSED_IMPROVEMENT 41, DOCUMENTED_DEFERRAL 13, ARCHITECTURE_DECISION_PROPOSAL 26, INSUFFICIENT_EVIDENCE 0.
 
@@ -106,3 +106,60 @@ PR #13 integrated 377 occurrences in five groups. S04 has 115 accepted and local
 * [S05-batch-001](raw/S05/batch-001.json) RAW-S05-001 through RAW-S05-137, canonical SHA-256 `BD418F340571F0D468D3630F38551FAFB15DACE1DC2A23549A21EDE94354C0F9`.
 
 Both use UTF-8 without BOM and final LF. The historical checksum list is unchanged. The S04 local commit is the extraction, persistence and continuation baseline. See [owner evidence](SUPERVISOR_REVIEW.md#continuation-05-checkpoint) and [coverage](SOURCE_INVENTORY.md#s05-section-coverage). The 29 E entries comprise N-01 through N-22, CS-01 through CS-06 and the December checkpoint. Repeated actions, scope limits and summary items retain separate rows. [Independent review and supervisor acceptance](SUPERVISOR_REVIEW.md#s05-review-and-acceptance) cover the unchanged register and batch. Their extraction-stage metadata remains historical.
+
+## Continuation 06 - S06
+
+S06 audit/infrastructure&kafka-integration.md at 6a63fd54c48e7f18c7ae8987a4bff21df0155552. Working 32312 bytes SHA-256 334a015e902ad04c3a5ee0aa39a84449ff36181da30075569e8f8f0eb6ebeae8. Committed LF 32003 bytes SHA-256 134537ac7435e0cf7b958c07ce7dd3d67f8a756d49539b376e4adfa845cbd547. Only line endings may differ.
+
+309 lines, 21 headings, 20 explicit context lines. Register lines 48-201. 154 occurrences, E/O/D 69/56/29. SOURCE_OBSERVATION 25, HISTORICAL_FINDING 36, RUNTIME_HYPOTHESIS 5, VERIFICATION_GAP 17, DOCUMENTED_REMEDIATION 0, PROPOSED_IMPROVEMENT 41, DOCUMENTED_DEFERRAL 1, ARCHITECTURE_DECISION_PROPOSAL 29, INSUFFICIENT_EVIDENCE 0.
+
+[Register](evidence/B1-continuation-06.txt) SHA-256 4fcf9de4a05674abbde5b4e03a991f5cbae1b4530069f138cd0c44539fd2d738. [Batch](raw/S06/batch-001.json) RAW-S06-001 through RAW-S06-154, canonical SHA-256 beaf371ab51df7d51e0848022bb6e199c4b3643cece827141f2923ba95770888.
+
+## Continuation 07 - S08
+
+S08 audit/api-gateway.md at 6a63fd54c48e7f18c7ae8987a4bff21df0155552. Working 15848 bytes SHA-256 83cb8b67bad634b4c657e8ef94f3711afb4a307b1136ff90fc50a97d13d024ee. Committed LF 15390 bytes SHA-256 a08667157efd31c70ccdf7535c9e81a6269760bbeb8b327cc936a66495e02196. Only line endings may differ.
+
+458 lines, 47 headings, 11 explicit context lines. Register lines 65-151. 87 occurrences, E/O/D 27/49/11. SOURCE_OBSERVATION 23, HISTORICAL_FINDING 16, RUNTIME_HYPOTHESIS 1, VERIFICATION_GAP 3, DOCUMENTED_REMEDIATION 0, PROPOSED_IMPROVEMENT 31, DOCUMENTED_DEFERRAL 1, ARCHITECTURE_DECISION_PROPOSAL 12, INSUFFICIENT_EVIDENCE 0.
+
+[Register](evidence/B1-continuation-07.txt) SHA-256 372890b2d0b9a2617e838ab1f870500dd3cd917cc197d814de018633c111b57d. [Batch](raw/S08/batch-001.json) RAW-S08-001 through RAW-S08-087, canonical SHA-256 62c3642923a0ed55a602870b33b3cc4c7272ed350674d0e115ae94e695e89667.
+
+## Continuation 08 - S09
+
+S09 audit/eureka-server.md at 6a63fd54c48e7f18c7ae8987a4bff21df0155552. Working 26509 bytes SHA-256 4526edb62a7f8a08274d20d8a36b86d455f5a732a5774e86dbf9697bd051ddaf. Committed LF 25464 bytes SHA-256 9d68309a5c11344f960431bdf69f6375487d9042b118f20bb11939819efe2618. Only line endings may differ.
+
+1045 lines, 76 headings, 23 explicit context lines. Register lines 106-214. 109 occurrences, E/O/D 39/45/25. SOURCE_OBSERVATION 21, HISTORICAL_FINDING 21, RUNTIME_HYPOTHESIS 0, VERIFICATION_GAP 7, DOCUMENTED_REMEDIATION 0, PROPOSED_IMPROVEMENT 30, DOCUMENTED_DEFERRAL 0, ARCHITECTURE_DECISION_PROPOSAL 30, INSUFFICIENT_EVIDENCE 0.
+
+[Register](evidence/B1-continuation-08.txt) SHA-256 9d897d09bbb2b9ffac6ec12a29e417dd85aea3b9d8ac00069b8ed658be2f061f. [Batch](raw/S09/batch-001.json) RAW-S09-001 through RAW-S09-109, canonical SHA-256 6b52ecec5705117bd3825dccf1070890d5a705f06d65513bf8d5b97ce3cad55a.
+
+## Continuation 09 - S10
+
+S10 audit/observability.md at 6a63fd54c48e7f18c7ae8987a4bff21df0155552. Working 25507 bytes SHA-256 e3ca5aa5fbeb7f8f5487d7480f5dc5c1ee4b598fb1ca8890cf0d883948aed3bc. Committed LF 24885 bytes SHA-256 4b5c68232c999644c555a4c65627b4677bfef1e29bdfa5aa5c0660c4832ac5a0. Only line endings may differ.
+
+622 lines, 81 headings, 6 explicit context lines. Register lines 94-207. 114 occurrences, E/O/D 52/47/15. SOURCE_OBSERVATION 26, HISTORICAL_FINDING 45, RUNTIME_HYPOTHESIS 0, VERIFICATION_GAP 4, DOCUMENTED_REMEDIATION 0, PROPOSED_IMPROVEMENT 23, DOCUMENTED_DEFERRAL 4, ARCHITECTURE_DECISION_PROPOSAL 12, INSUFFICIENT_EVIDENCE 0.
+
+[Register](evidence/B1-continuation-09.txt) SHA-256 9ce17641a36ad7a0efd67dcb064301e2336ec758f2b5d2075cc44773c7db8b06. [Batch](raw/S10/batch-001.json) RAW-S10-001 through RAW-S10-114, canonical SHA-256 3159a3c1d2c322529471371a57201a4dadebe548a337c44574c1c54247d17333.
+
+## Continuation 10 - S12
+
+S12 SYSTEM_IMPROVE_ROADMAP.md at 6a63fd54c48e7f18c7ae8987a4bff21df0155552. Working 36707 bytes SHA-256 fbf0cfccfc1d765e33f8f45d27248b3a9443872f67bc91b3e0f1cb53ecbef904. Committed LF 35284 bytes SHA-256 fdced65519c6b7a7410ad154e93f0f81d68bcf743d9f4caa3115eab0411fe5e7. Only line endings may differ.
+
+1423 lines, 74 headings, 56 explicit context lines. Register lines 137-712. 576 occurrences, E/O/D 14/535/27. SOURCE_OBSERVATION 26, HISTORICAL_FINDING 0, RUNTIME_HYPOTHESIS 0, VERIFICATION_GAP 1, DOCUMENTED_REMEDIATION 0, PROPOSED_IMPROVEMENT 522, DOCUMENTED_DEFERRAL 1, ARCHITECTURE_DECISION_PROPOSAL 26, INSUFFICIENT_EVIDENCE 0.
+
+[Register](evidence/B1-continuation-10.txt) SHA-256 71f76c00b74ca010c5d70ea08503a0cca62c7d265b56498a1b5df922c93885d0. [Batch](raw/S12/batch-001.json) RAW-S12-001 through RAW-S12-576, canonical SHA-256 c13e31f8697447c927581fa2b5622450ee11672b91542845ab8ad615ccd35782.
+
+## Combined candidate at final extraction
+
+At base 6a63fd54c48e7f18c7ae8987a4bff21df0155552, Continuations 06-10 add 1,040 independently accepted rows (201 E / 732 O / 107 D). Each new group has supervisor disposition `ACCEPTED_WITH_DOCUMENTED_NON_BLOCKING_LIMITATIONS`. All 12/12 groups are accepted with 1,669 occurrences (337 E / 1,105 O / 227 D), 1,554 non-null primary classifications and 115 conditional S02 nulls. Seven groups (629 occurrences) are integrated. Five groups (1,040 occurrences) await integration. Canonical findings remain zero. B.1 remains in progress.
+
+| Group | Compound rows | Excerpts | Related ID entries | Overlaps | Gap references |
+|---|---:|---:|---:|---:|---:|
+| S06 | 143 | 411 | 226 | 10 | 52 |
+| S08 | 26 | 127 | 160 | 5 | 17 |
+| S09 | 66 | 414 | 260 | 10 | 37 |
+| S10 | 83 | 299 | 232 | 8 | 20 |
+| S12 | 62 | 241 | 250 | 170 | 28 |
+| New groups | 380 | 1492 | 1128 | 203 | 154 |
+
+Continuations 06-10 use single-line JSON register entries. Read the source text with its heading chain, introductory context, table header and source status. Compound parts map in order to source ranges and register lines. Count each named finding with its embedded actions once. Count separate register, checklist and summary repeats again. S08 repeats six AG identifiers in the priority list. S09 repeats EU-01 through EU-15 in the summary table. S10 matrix rows retain service columns. S12 counts seven identified phase overview milestones, four named scenarios, two AI-001-01 / CSA-21 entries and Architecture Audit 0.1 as E. The dated expectations are separate proposed outcomes. Timing and structural labels alone confer no acceptance.
+
+The combined standard-library check reconciled identifiers, counts, classifications, report hashes and links across all twelve groups. It also checked new register rows against original source ranges, coverage, table context and compound mappings. See the [independent assessment and C1 corrections](SUPERVISOR_REVIEW.md#final-extraction-review-boundary). Extraction-time review labels remain historical. See [final supervisor acceptance](SUPERVISOR_REVIEW.md#final-supervisor-acceptance-of-continuations-06-10) for closure of all five findings, including owner approval to retain the historical S10 example. Controlled staging awaits owner instructions.

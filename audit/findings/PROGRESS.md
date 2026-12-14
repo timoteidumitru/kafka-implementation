@@ -2,8 +2,8 @@
 
 B.1 — Architectural Findings Extraction remains in progress. Previous accepted milestone AI-0.5.5. Step A discovery closure is complete with [documented limitations](EVIDENCE_GAPS.md).
 
-* PR #13 integrated S01 (88), S02 (115), S03 (132), S07 (24) and S11 (18). Continuation 05 — Notification is the latest accepted extraction.
-* PR #13 integrated 377 occurrences in five groups. S04 has 115 accepted and locally committed occurrences. All 137 persisted S05 occurrences have independent and supervisor acceptance, with 0 committed. Together these seven extracted and accepted groups total 629 occurrences (136 E / 373 O / 120 D, 514 approved non-null classifications and 115 conditional S02 nulls). The combined PR will add 252 accepted occurrences. Neither S04 nor S05 has been published or integrated into master. No successful candidate CI result is recorded. Five groups await extraction (S06, S08, S09, S10 and S12). Canonical findings 0.
+* PR #13 integrated S01 (88), S02 (115), S03 (132), S07 (24) and S11 (18).
+* Seven groups (S01-S05, S07, S11) are accepted and integrated with 629 occurrences, E/O/D 136/373/120, 514 approved classifications and 115 conditional S02 nulls. See [integration closure](SUPERVISOR_REVIEW.md#pr-14-integration-closure). Canonical findings 0.
 * Original extraction and persistence base 95cc44656bd96d896f29429e7eeb39b20527d63c. Accepted candidate 26c0b66d1269318a9538ba0f7cce4dd6467ae4bb integrated via PR #13 at 211dcf935534b82f27f4fda8f047df0cf82df0b4, the Continuation 04 base.
 * P.2A through P.2B-F accepted. AI-0.5.6-B.1-P COMPLETE. [Supervisor record](SUPERVISOR_REVIEW.md#continuation-04-integration-confirmation) confirms P2B-SF-001 CLOSED and eight migration findings CLOSED. Historical accounting remains 107 E / 197 O / 73 D with 262 approved labels and 115 S02 exceptions.
 
@@ -11,7 +11,7 @@ B.1 — Architectural Findings Extraction remains in progress. Previous accepted
 
 Read [review dispositions](SUPERVISOR_REVIEW.md) and [accounting](EXTRACTION_MANIFEST.md). B1-F05 remains open before B.2. Carry B1-F02 and B1-F03 into consolidation. ME-01–ME-05 and missing review transcripts limit historical claims. Preserve #8–#11, the recorded #10 dependency on #9 and #12 governance acceptance. Live Project state remains unverified.
 
-[Independent review and supervisor acceptance](SUPERVISOR_REVIEW.md#s04-review-boundary) are complete with documented non-blocking limitations. S04 is locally committed at 11269b8bbbbf59f18d7c226690d465df86be5090. See the [checkpoint](SUPERVISOR_REVIEW.md#continuation-05-checkpoint).
+Next, await repository-owner instructions for controlled staging of the five updated documents and ten accepted artifacts. Verify staged blobs against the expected canonical hashes before any separately authorised commit. Publication and integration remain owner-controlled.
 
 ## Import checkpoints
 
@@ -29,6 +29,24 @@ Read [review dispositions](SUPERVISOR_REVIEW.md) and [accounting](EXTRACTION_MAN
 
 * S05 persisted and [accepted with documented non-blocking limitations](SUPERVISOR_REVIEW.md#s05-review-and-acceptance). RAW-S05-001 through RAW-S05-137 cover lines 1-1253.
 
-## Next operation
+## Final extraction checkpoints
 
-Controlled S05 staging and local commit, followed by separately authorised combined S04/S05 publication and integration. Hold further extraction, including S06.
+AI-0.5.6-B.1-FINAL-EXTRACTION. Each checkpoint records cumulative pending rows. These counts precede independent review.
+
+* 06 S06 persisted and self-verified, 154 rows. Pending 154, combined 783 (205/429/149 E/O/D), 8/12 extracted, 4 outstanding.
+
+* 07 S08 persisted and self-verified, 87 rows. Pending 241, combined 870 (232/478/160 E/O/D), 9/12 extracted, 3 outstanding.
+
+* 08 S09 persisted and self-verified, 109 rows. Pending 350, combined 979 (271/523/185 E/O/D), 10/12 extracted, 2 outstanding.
+
+* 09 S10 persisted and self-verified, 114 rows. Pending 464, combined 1093 (323/570/200 E/O/D), 11/12 extracted, 1 outstanding.
+
+* 10 S12 persisted and self-verified, 576 rows. Pending 1040, combined 1669 (337/1105/227 E/O/D), 12/12 extracted, 0 outstanding.
+
+AI-0.5.6-B.1-FINAL-EXTRACTION-C1 corrected 36 rows across S06, S09 and S12. Independent regression verified all 36 and confirmed preservation of the other 1,004.
+
+## Final acceptance checkpoint
+
+AI-0.5.6-B.1-FINAL-EXTRACTION-F records [final supervisor acceptance](SUPERVISOR_REVIEW.md#final-supervisor-acceptance-of-continuations-06-10) for S06, S08, S09, S10 and S12 with documented non-blocking limitations. All 12/12 groups are accepted with 1,669 occurrences (337 E / 1,105 O / 227 D), 1,554 non-null primary classifications and 115 conditional S02 nulls. Seven groups (629 occurrences) are integrated. Five groups (1,040 occurrences) await integration. Canonical findings remain zero.
+
+B1-FINAL-RF-001 through B1-FINAL-RF-005 are CLOSED following independent verification and owner clarification of S10 retention. Outstanding technical corrections and identified publication concerns are both zero. B1-F05 and ME-01 through ME-05 remain OPEN. B.1 remains in progress.

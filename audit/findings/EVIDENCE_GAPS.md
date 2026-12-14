@@ -31,3 +31,23 @@ The original interrupted implementation inventory and original runtime and concu
 The October audit records console output. Its N-01 Critical priority remains distinct from the 6 December Medium OPEN subscription mismatch (AI-001-05). Only this mismatch has the later source confirmation. Broker provisioning, traffic and mixed event handling remain unverified. Lines 169-171 and 770 propose checks without test results.
 
 Receipt alone cannot establish successful processing. Redelivery and duplicate user-visible effects are distinct. The proposed claim and persistence coordination establishes neither external delivery nor Kafka offset behaviour. Manual fallback publication shows no acknowledgement result. The proposed handler, backoff and DLT sequence supplies no proof of recovery or permanent business outcomes. The audit establishes no active external provider, approved scope decision or current remediation. Phase 0 completion concerns the audit only.
+
+## S06 limits
+
+Declarations and RF=1 give no broker health or HA proof. Compose ordering cannot establish readiness. Retry, DLT publication, offsets and subtype routing lack execution evidence. At-least-once delivery gives no exactly-once business guarantee. Local choices and production targets differ.
+
+## S08 limits
+
+Configured routes and duplicate addresses do not demonstrate successful requests. Redis limits traffic without authenticating callers. JWT and authorisation are planned. Startup gating cannot establish outage tolerance or downstream resilience. No current defect reproduced.
+
+## S09 limits
+
+Reported local operation and registration do not prove instance availability or client recovery. Heartbeat, eviction and cache settings lack failover tests. Peer replication is a possible future design. Audit completion supplies no implementation approval.
+
+## S10 limits
+
+Instrumentation, rule configuration and log examples establish neither telemetry delivery nor actionable alerting, incident evidence or end-to-end trace propagation. Dashboards and exercises are proposals. Deferred tooling lacks approval evidence. B1-FINAL-RF-005 is CLOSED under `OWNER_CONFIRMED_ILLUSTRATIVE_VALUES`. The owner approved retention of the historical example without redaction. This establishes no SMTP delivery, production suitability, exhaustive security or privacy assurance, or whole-candidate publication authority. See [final supervisor acceptance](SUPERVISOR_REVIEW.md#final-supervisor-acceptance-of-continuations-06-10).
+
+## S12 limits
+
+Dates and priorities are historical guides. Unchecked tasks, scenarios, target flows, ADRs, scope rules and expected checkpoints establish no execution or approval. The NOT STARTED footer coexists with December Order claims. Atomic persistence and relay components leave automatic dispatch open. No current backlog status inferred.
