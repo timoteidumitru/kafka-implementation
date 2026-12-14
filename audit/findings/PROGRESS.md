@@ -2,27 +2,16 @@
 
 B.1 — Architectural Findings Extraction remains in progress. Previous accepted milestone AI-0.5.5. Step A discovery closure is complete with [documented limitations](EVIDENCE_GAPS.md).
 
-* Last accepted extraction was Continuation 03 — Payment. S01, S02, S03, S07 and S11 account for 377 accepted occurrences and 377 externally enumerated rows.
-* Outstanding groups are S04, S05, S06, S08, S09, S10 and S12.
-* AI-0.5.6-B.1-P.2A foundation and independent P.2A-R review accepted by the supervisor.
-* AI-0.5.6-B.1-P.2B-R accepted with CHANGES_REQUIRED. Before correction, 373 of 377 passed semantic review without findings. P.2B-C implemented four corrections and the evidence byte policy. P.2B-C-R verified those four corrections. The supervisor closed P2B-RF-001 through P2B-RF-003. Accounting remains 107 E / 197 O / 73 D.
-* Historical extraction on master and authorised P.2A and P.2B starting HEAD both use 95cc44656bd96d896f29429e7eeb39b20527d63c. See the inventory for earlier audit baselines.
-* Branch `docs/ai-0.5.6-b1-evidence-persistence` in `C:\Development\kafka-implementation-worktrees\ai-0.5.6-b1-evidence-persistence`. Recheck the actual continuation baseline under the next assignment.
-
-* Five of twelve architectural groups complete. Canonical findings 0. B1-F05 OPEN for all 115 S02 rows. The other 262 retain approved labels.
-* Eight artifacts and five self-verified JSON batches remain untracked with the seven foundation documents and root .gitattributes. Repository integration NOT_STARTED. No persistence commit or remote byte verification.
+* PR #13 integrated S01 (88), S02 (115), S03 (132), S07 (24) and S11 (18). Continuation 05 — Notification is the latest accepted extraction.
+* PR #13 integrated 377 occurrences in five groups. S04 has 115 accepted and locally committed occurrences. All 137 persisted S05 occurrences have independent and supervisor acceptance, with 0 committed. Together these seven extracted and accepted groups total 629 occurrences (136 E / 373 O / 120 D, 514 approved non-null classifications and 115 conditional S02 nulls). The combined PR will add 252 accepted occurrences. Neither S04 nor S05 has been published or integrated into master. No successful candidate CI result is recorded. Five groups await extraction (S06, S08, S09, S10 and S12). Canonical findings 0.
+* Original extraction and persistence base 95cc44656bd96d896f29429e7eeb39b20527d63c. Accepted candidate 26c0b66d1269318a9538ba0f7cce4dd6467ae4bb integrated via PR #13 at 211dcf935534b82f27f4fda8f047df0cf82df0b4, the Continuation 04 base.
+* P.2A through P.2B-F accepted. AI-0.5.6-B.1-P COMPLETE. [Supervisor record](SUPERVISOR_REVIEW.md#continuation-04-integration-confirmation) confirms P2B-SF-001 CLOSED and eight migration findings CLOSED. Historical accounting remains 107 E / 197 O / 73 D with 262 approved labels and 115 S02 exceptions.
 
 ## Resume boundary
 
-* P.2B-C2-R — ACCEPTED. Historical evidence migration — SUPERVISOR_ACCEPTED (377/377).
-* P.2B-F — Final acceptance checkpoint prepared. Repository integration — NOT_STARTED.
-* Candidate commit and pull request have not yet been created. Candidate-specific remote CI has not yet run.
-
 Read [review dispositions](SUPERVISOR_REVIEW.md) and [accounting](EXTRACTION_MANIFEST.md). B1-F05 remains open before B.2. Carry B1-F02 and B1-F03 into consolidation. ME-01–ME-05 and missing review transcripts limit historical claims. Preserve #8–#11, the recorded #10 dependency on #9 and #12 governance acceptance. Live Project state remains unverified.
 
-The supervisor accepted the P.2B-C2 investigation. P.2B-C2-I appended 76 identities across 65 records (5 S01, 16 S02, 44 S03). The other 312 records are unchanged. [P2BC-RF-001 and P2BC-RF-002](SUPERVISOR_REVIEW.md#component-review) are CLOSED following independent review. P2B-SF-001 remains OPEN for Git lifecycle verification. ME-01 through ME-05 remain OPEN.
-
-Stop after P.2B-F. Semantic acceptance grants no authority to stage, commit, publish, create worktrees or merge. S04 — Inventory Service remains the next extraction source. Extraction, classification normalisation, consolidation and backlog changes remain unauthorised.
+[Independent review and supervisor acceptance](SUPERVISOR_REVIEW.md#s04-review-boundary) are complete with documented non-blocking limitations. S04 is locally committed at 11269b8bbbbf59f18d7c226690d465df86be5090. See the [checkpoint](SUPERVISOR_REVIEW.md#continuation-05-checkpoint).
 
 ## Import checkpoints
 
@@ -36,10 +25,10 @@ Stop after P.2B-F. Semantic acceptance grants no authority to stage, commit, pub
 
 * S03 complete. 132 rows reconciled against B1-continuation-03.txt. Cumulative candidate count 377.
 
-## Proposed next assignment
+* S04 accepted locally. RAW-S04-001–115 cover the entire Inventory audit. See [coverage](SOURCE_INVENTORY.md#s04-section-coverage).
 
-Controlled staging and [Git lifecycle verification](EXTRACTION_MANIFEST.md#p2b-sf-001-byte-checks) require explicit repository-owner authority. Publication and integration require separate authorisation.
+* S05 persisted and [accepted with documented non-blocking limitations](SUPERVISOR_REVIEW.md#s05-review-and-acceptance). RAW-S05-001 through RAW-S05-137 cover lines 1-1253.
 
-Proposed commit message
+## Next operation
 
-`docs(audit): persist architectural evidence and engineering checkpoints`
+Controlled S05 staging and local commit, followed by separately authorised combined S04/S05 publication and integration. Hold further extraction, including S06.
