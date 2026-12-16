@@ -21,9 +21,9 @@ A.1 establishes identities and A.2 qualifies their use. Paths resolve at the ext
 
 P.2B imported the five complete groups without extracting new sources. S01, S07 and S11 share Continuation 01. S02 uses Continuation 02 and S03 uses Continuation 03. See [batch hashes and counts](EXTRACTION_MANIFEST.md). [PR #13 integration](SUPERVISOR_REVIEW.md#continuation-04-integration-confirmation) closed persistence verification for those five groups.
 
-Seven groups (S01-S05, S07, S11) are accepted and integrated with 629 occurrences, E/O/D 136/373/120, 514 approved classifications and 115 conditional S02 nulls. See [integration closure](SUPERVISOR_REVIEW.md#pr-14-integration-closure). Canonical findings 0.
+At PR #14, seven groups (S01-S05, S07, S11) are accepted and integrated with 629 occurrences, E/O/D 136/373/120, 514 approved classifications and 115 conditional S02 nulls. See [integration closure](SUPERVISOR_REVIEW.md#pr-14-integration-closure). Canonical findings 0.
 
-S06 (154), S08 (87), S09 (109), S10 (114) and S12 (576) are each `ACCEPTED_WITH_DOCUMENTED_NON_BLOCKING_LIMITATIONS`. These 1,040 occurrences await integration. Acceptance covers 12/12 groups and 1,669 occurrences. Integration covers 7/12 groups. B.1 remains in progress.
+S06 (154), S08 (87), S09 (109), S10 (114) and S12 (576) are each `ACCEPTED_WITH_DOCUMENTED_NON_BLOCKING_LIMITATIONS`. At final extraction these 1,040 occurrences awaited integration. [PR #15](SUPERVISOR_REVIEW.md#pr-15-integration) brought integration to 12/12 historically accepted groups and 1,669 occurrences. The [locally accepted S02 amendments](SUPERVISOR_REVIEW.md#s02-acceptance) leave source coverage unchanged and await integration.
 
 ## S04 section coverage
 

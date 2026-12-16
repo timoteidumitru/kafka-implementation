@@ -48,7 +48,7 @@
         "Closed within tested technical scope. Detailed evidence 041–044, 055–063."
       ],
       "originalClassification": "I",
-      "primaryClassification": null,
+      "primaryClassification": "DOCUMENTED_REMEDIATION",
       "documentedStatus": "Closed within tested technical scope. Detailed evidence 041–044, 055–063.",
       "potentialSupersession": [],
       "overlapAndIssues": [
@@ -135,7 +135,7 @@
         "Open. Expanded in 067–069."
       ],
       "originalClassification": "G",
-      "primaryClassification": null,
+      "primaryClassification": "VERIFICATION_GAP",
       "documentedStatus": "Open. Expanded in 067–069.",
       "potentialSupersession": [
         "| Causal replay | 002, 051, 067–069 | 045, 102 | Outcome persistence alone insufficient |"
@@ -211,7 +211,7 @@
         "31 October checkpoint only. See 052 and 115."
       ],
       "originalClassification": "T",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "31 October checkpoint only. See 052 and 115.",
       "potentialSupersession": [],
       "overlapAndIssues": [
@@ -283,7 +283,7 @@
         "Positive compound baseline. Each capability has separate verification boundaries."
       ],
       "originalClassification": "P",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Positive compound baseline. Each capability has separate verification boundaries.",
       "potentialSupersession": [],
       "overlapAndIssues": [
@@ -358,7 +358,7 @@
         "Compound limitation retained. No inference of universal failure."
       ],
       "originalClassification": "G",
-      "primaryClassification": null,
+      "primaryClassification": "VERIFICATION_GAP",
       "documentedStatus": "Compound limitation retained. No inference of universal failure.",
       "potentialSupersession": [],
       "overlapAndIssues": [
@@ -431,7 +431,7 @@
         "December documented flow. Persistence and dispatch distinguished. See 064–066."
       ],
       "originalClassification": "S",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "December documented flow. Persistence and dispatch distinguished. See 064–066.",
       "potentialSupersession": [
         "| Automatic dispatch | 006, 038, 064 | 065–066 | Production invocation and integrated verification outstanding |"
@@ -511,7 +511,7 @@
         "Documented reviewed flow. Current transaction wiring was not independently inspected."
       ],
       "originalClassification": "S",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Documented reviewed flow. Current transaction wiring was not independently inspected.",
       "potentialSupersession": [],
       "overlapAndIssues": [
@@ -582,7 +582,7 @@
         "Architectural safety boundary. See 044, 051, 067, 102–103."
       ],
       "originalClassification": "A",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Architectural safety boundary. See 044, 051, 067, 102–103.",
       "potentialSupersession": [],
       "overlapAndIssues": [
@@ -661,7 +661,7 @@
         "Verified tested paths. See 034, 080."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Verified tested paths. See 034, 080.",
       "potentialSupersession": [
         "| Consumer transaction boundary | 009, 080 | 034, 046–049 | Tested transactional behaviour |"
@@ -739,7 +739,7 @@
         "Verified documented scope. See 035, 080."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Verified documented scope. See 035, 080.",
       "potentialSupersession": [
         "| Atomic event-ID claims | 010, 080 | 035, 046, 097 | Duplicate and concurrent claim handling |"
@@ -817,7 +817,7 @@
         "DB atomicity verified. Retry reference to .9 is superseded by later technical closure. See 041, 055–063."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "DB atomicity verified. Retry reference to .9 is superseded by later technical closure. See 041, 055–063.",
       "potentialSupersession": [
         "| Aggregate concurrency | 011, 081 | 040–041, 055, 108, 111 | Entity concurrency and processor concurrency distinct |",
@@ -905,7 +905,7 @@
         "Verified local scope. At-least-once publication exposure remains."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Verified local scope. At-least-once publication exposure remains.",
       "potentialSupersession": [
         "| Lifecycle dual write | 012, 082 | 037, 101, 106 | Local persistence addressed |"
@@ -983,7 +983,7 @@
         "Verified database scope. Automatic publication remains separate."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Verified database scope. Automatic publication remains separate.",
       "potentialSupersession": [
         "| Creation dual write | 013, 082 | 036, 101, 106 | Automatic dispatch separate |"
@@ -1063,7 +1063,7 @@
         "Partial. Wider profiles and wrappers require inspection."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Partial. Wider profiles and wrappers require inspection.",
       "potentialSupersession": [
         "| Retry overlap | 014, 083 | 060, 070 | Wider profile verification remains |"
@@ -1138,7 +1138,7 @@
         "Partial. Wider configuration remains unverified."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Partial. Wider configuration remains unverified.",
       "potentialSupersession": [
         "| Swallowed exceptions | 015, 083 | 060–061, 070–071 | Reviewed listener and complete configuration distinct |"
@@ -1213,7 +1213,7 @@
         "Verified listed domain paths. Encapsulation remains separate."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Verified listed domain paths. Encapsulation remains separate.",
       "potentialSupersession": [
         "| Illegal transitions | 016, 084 | 039, 049, 058–059, 099 | Entity accessors remain separate |"
@@ -1288,7 +1288,7 @@
         "Verify source. No captured closure evidence."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Verify source. No captured closure evidence.",
       "potentialSupersession": [
         "| Entity encapsulation | 017, 085 | 076 | Current-source verification outstanding |"
@@ -1363,7 +1363,7 @@
         "Open/verify. @Valid and error contract require evidence."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Open/verify. @Valid and error contract require evidence.",
       "potentialSupersession": [
         "| API validation | 018, 085 | 074 | Closure unestablished |"
@@ -1438,7 +1438,7 @@
         "Open, source-labelled high risk. No current exploitation or charging behaviour asserted."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Open, source-labelled high risk. No current exploitation or charging behaviour asserted.",
       "potentialSupersession": [
         "| Price authority | 019, 085 | 075 | No trusted owner decision demonstrated |"
@@ -1513,7 +1513,7 @@
         "Partial. Complete producer/consumer configuration audit outstanding."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Partial. Complete producer/consumer configuration audit outstanding.",
       "potentialSupersession": [
         "| Serialization and routing | 020–021, 086 | 073 | Production configuration outstanding |"
@@ -1590,7 +1590,7 @@
         "Partial. Production grouping and routing assumptions remain unconfirmed."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Partial. Production grouping and routing assumptions remain unconfirmed.",
       "potentialSupersession": [
         "| Serialization and routing | 020–021, 086 | 073 | Production configuration outstanding |"
@@ -1667,7 +1667,7 @@
         "Partial overall. CSA-04A.9 technical path verified. Operational recovery and profiles open."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Partial overall. CSA-04A.9 technical path verified. Operational recovery and profiles open.",
       "potentialSupersession": [
         "| Failure classification | 022, 086 | 044, 058–063, 072 | Technical closure within selected failures |"
@@ -1743,7 +1743,7 @@
         "Keep/monitor. Explicitly described as an operational concern."
       ],
       "originalClassification": "P",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Keep/monitor. Explicitly described as an operational concern.",
       "potentialSupersession": [
         "| Observability | 023, 030, 087 | 078–079 | Existing foundation and remaining signals retained |"
@@ -1820,7 +1820,7 @@
         "Open/verify configuration precedence."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Open/verify configuration precedence.",
       "potentialSupersession": [
         "| Configuration and contracts | 024–029, 087 | 077 | Compound audit remains outstanding |"
@@ -1896,7 +1896,7 @@
         "Open/verify. Rename only where presence is confirmed."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Open/verify. Rename only where presence is confirmed.",
       "potentialSupersession": [
         "| Configuration and contracts | 024–029, 087 | 077 | Compound audit remains outstanding |"
@@ -1971,7 +1971,7 @@
         "Open/verify. shared-events dependency."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Open/verify. shared-events dependency.",
       "potentialSupersession": [
         "| Configuration and contracts | 024–029, 087 | 077 | Compound audit remains outstanding |"
@@ -2048,7 +2048,7 @@
         "Open. Contract-owned constants proposed."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Open. Contract-owned constants proposed.",
       "potentialSupersession": [
         "| Configuration and contracts | 024–029, 087 | 077 | Compound audit remains outstanding |"
@@ -2123,7 +2123,7 @@
         "Open/verify repository-wide usage before removal."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Open/verify repository-wide usage before removal.",
       "potentialSupersession": [
         "| Configuration and contracts | 024–029, 087 | 077 | Compound audit remains outstanding |"
@@ -2200,7 +2200,7 @@
         "Open/verify a single naming authority."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Open/verify a single naming authority.",
       "potentialSupersession": [
         "| Configuration and contracts | 024–029, 087 | 077 | Compound audit remains outstanding |"
@@ -2275,7 +2275,7 @@
         "Partial. Positive foundation preserved alongside monitoring gap."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Partial. Positive foundation preserved alongside monitoring gap.",
       "potentialSupersession": [
         "| Observability | 023, 030, 087 | 078–079 | Existing foundation and remaining signals retained |"
@@ -2353,7 +2353,7 @@
         "Tracking/superseded planning record. No priorities reassigned here."
       ],
       "originalClassification": "M",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Tracking/superseded planning record. No priorities reassigned here.",
       "potentialSupersession": [
         "Tracking/superseded planning record. No priorities reassigned here."
@@ -2427,7 +2427,7 @@
         "Keep. Architectural constraint, formal approval provenance unavailable."
       ],
       "originalClassification": "A",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Keep. Architectural constraint, formal approval provenance unavailable.",
       "potentialSupersession": [],
       "overlapAndIssues": [
@@ -2499,7 +2499,7 @@
         "Positive historical baseline retained as a compound occurrence."
       ],
       "originalClassification": "P",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Positive historical baseline retained as a compound occurrence.",
       "potentialSupersession": [],
       "overlapAndIssues": [
@@ -2571,7 +2571,7 @@
         "Verified tested paths. Processing-outcome chronology must remain distinct from October regression. Supersedes 009."
       ],
       "originalClassification": "I",
-      "primaryClassification": null,
+      "primaryClassification": "DOCUMENTED_REMEDIATION",
       "documentedStatus": "Verified tested paths. Processing-outcome chronology must remain distinct from October regression. Supersedes 009.",
       "potentialSupersession": [
         "| Consumer transaction boundary | 009, 080 | 034, 046–049 | Tested transactional behaviour |",
@@ -2651,7 +2651,7 @@
         "OrderServiceIT.shouldEnforceUniqueProcessedEventIdAcrossTransactions"
       ],
       "originalClassification": "I",
-      "primaryClassification": null,
+      "primaryClassification": "DOCUMENTED_REMEDIATION",
       "documentedStatus": "Verified documented cases. Supersedes 010.",
       "potentialSupersession": [
         "| Atomic event-ID claims | 010, 080 | 035, 046, 097 | Duplicate and concurrent claim handling |",
@@ -2726,7 +2726,7 @@
         "DB atomicity verified. Automatic relay invocation open."
       ],
       "originalClassification": "I",
-      "primaryClassification": null,
+      "primaryClassification": "DOCUMENTED_REMEDIATION",
       "documentedStatus": "DB atomicity verified. Automatic relay invocation open.",
       "potentialSupersession": [
         "| Creation dual write | 013, 082 | 036, 101, 106 | Automatic dispatch separate |"
@@ -2802,7 +2802,7 @@
         "Verified listed paths. Supersedes local dual-write concern 012."
       ],
       "originalClassification": "I",
-      "primaryClassification": null,
+      "primaryClassification": "DOCUMENTED_REMEDIATION",
       "documentedStatus": "Verified listed paths. Supersedes local dual-write concern 012.",
       "potentialSupersession": [
         "| Lifecycle dual write | 012, 082 | 037, 101, 106 | Local persistence addressed |",
@@ -2880,7 +2880,7 @@
         "Tested components. Scheduler recovers expired claims. Automatic dispatch and operational review remain open."
       ],
       "originalClassification": "I",
-      "primaryClassification": null,
+      "primaryClassification": "DOCUMENTED_REMEDIATION",
       "documentedStatus": "Tested components. Scheduler recovers expired claims. Automatic dispatch and operational review remain open.",
       "potentialSupersession": [
         "| Automatic dispatch | 006, 038, 064 | 065–066 | Production invocation and integrated verification outstanding |"
@@ -2956,7 +2956,7 @@
         "Verified listed domain behaviour. Supersedes 016."
       ],
       "originalClassification": "I",
-      "primaryClassification": null,
+      "primaryClassification": "DOCUMENTED_REMEDIATION",
       "documentedStatus": "Verified listed domain behaviour. Supersedes 016.",
       "potentialSupersession": [
         "| Illegal transitions | 016, 084 | 039, 049, 058–059, 099 | Entity accessors remain separate |",
@@ -3031,7 +3031,7 @@
         "Verified entity/JPA race. Processor and Kafka behaviour require separate evidence."
       ],
       "originalClassification": "I",
-      "primaryClassification": null,
+      "primaryClassification": "DOCUMENTED_REMEDIATION",
       "documentedStatus": "Verified entity/JPA race. Processor and Kafka behaviour require separate evidence.",
       "potentialSupersession": [
         "| Aggregate concurrency | 011, 081 | 040–041, 055, 108, 111 | Entity concurrency and processor concurrency distinct |"
@@ -3105,7 +3105,7 @@
         "Focused MySQL Testcontainers GREEN, 30 October. See 055–057."
       ],
       "originalClassification": "T",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Focused MySQL Testcontainers GREEN, 30 October. See 055–057.",
       "potentialSupersession": [
         "| Aggregate concurrency | 011, 081 | 040–041, 055, 108, 111 | Entity concurrency and processor concurrency distinct |"
@@ -3184,7 +3184,7 @@
         "shouldNotCreateAnotherFailureEventWhenPaymentFailsAfterInventoryFailure"
       ],
       "originalClassification": "I",
-      "primaryClassification": null,
+      "primaryClassification": "DOCUMENTED_REMEDIATION",
       "documentedStatus": "Characterisation GREEN, desired RED, correction GREEN. Sequential scope. Resolves 088 within those cases.",
       "potentialSupersession": [
         "| Business-effect duplication | 088 | 042, 046–050, 107 | Tested sequential outcomes |",
@@ -3259,7 +3259,7 @@
         "Existing test evidence. Retry policy review remains. No universal offset guarantee."
       ],
       "originalClassification": "T",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Existing test evidence. Retry policy review remains. No universal offset guarantee.",
       "potentialSupersession": [],
       "overlapAndIssues": [
@@ -3330,7 +3330,7 @@
         "Technical recovery verified in named domain, DB, handler and broker tests. Reconciliation open."
       ],
       "originalClassification": "I",
-      "primaryClassification": null,
+      "primaryClassification": "DOCUMENTED_REMEDIATION",
       "documentedStatus": "Technical recovery verified in named domain, DB, handler and broker tests. Reconciliation open.",
       "potentialSupersession": [
         "| Failure classification | 022, 086 | 044, 058–063, 072 | Technical closure within selected failures |",
@@ -3405,7 +3405,7 @@
         "V3 documented as source-confirmed. Earlier migration tests remain historical; V3 upgrade/runtime coverage unestablished here."
       ],
       "originalClassification": "I",
-      "primaryClassification": null,
+      "primaryClassification": "DOCUMENTED_REMEDIATION",
       "documentedStatus": "V3 documented as source-confirmed. Earlier migration tests remain historical; V3 upgrade/runtime coverage unestablished here.",
       "potentialSupersession": [
         "| Causal replay | 002, 051, 067–069 | 045, 102 | Outcome persistence alone insufficient |",
@@ -3478,7 +3478,7 @@
         "Tested contract as documented. Message-level deduplication."
       ],
       "originalClassification": "A",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Tested contract as documented. Message-level deduplication.",
       "potentialSupersession": [
         "| Consumer transaction boundary | 009, 080 | 034, 046–049 | Tested transactional behaviour |",
@@ -3554,7 +3554,7 @@
         "Documented normal business path."
       ],
       "originalClassification": "A",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Documented normal business path.",
       "potentialSupersession": [
         "| Consumer transaction boundary | 009, 080 | 034, 046–049 | Tested transactional behaviour |",
@@ -3628,7 +3628,7 @@
         "Documented same-business-effect idempotency. See 042."
       ],
       "originalClassification": "A",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Documented same-business-effect idempotency. See 042.",
       "potentialSupersession": [
         "| Consumer transaction boundary | 009, 080 | 034, 046–049 | Tested transactional behaviour |",
@@ -3704,7 +3704,7 @@
         "Documented conflict boundary. See 044 and 059."
       ],
       "originalClassification": "A",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Documented conflict boundary. See 044 and 059.",
       "potentialSupersession": [
         "| Consumer transaction boundary | 009, 080 | 034, 046–049 | Tested transactional behaviour |",
@@ -3783,7 +3783,7 @@
         "Preserve semantic distinction during future refactoring."
       ],
       "originalClassification": "A",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Preserve semantic distinction during future refactoring.",
       "potentialSupersession": [
         "| Business-effect duplication | 088 | 042, 046–050, 107 | Tested sequential outcomes |"
@@ -3855,7 +3855,7 @@
         "Technical path addressed. Operational resolution open."
       ],
       "originalClassification": "O",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Technical path addressed. Operational resolution open.",
       "potentialSupersession": [
         "| Causal replay | 002, 051, 067–069 | 045, 102 | Outcome persistence alone insufficient |"
@@ -3927,7 +3927,7 @@
         "Historical GREEN. Original Maven output unavailable."
       ],
       "originalClassification": "T",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Historical GREEN. Original Maven output unavailable.",
       "potentialSupersession": [],
       "overlapAndIssues": [
@@ -3996,7 +3996,7 @@
         "Diagnostic interpretation limited to recorded run."
       ],
       "originalClassification": "T",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Diagnostic interpretation limited to recorded run.",
       "potentialSupersession": [],
       "overlapAndIssues": [
@@ -4065,7 +4065,7 @@
         "Explicit compound verification boundary."
       ],
       "originalClassification": "G",
-      "primaryClassification": null,
+      "primaryClassification": "VERIFICATION_GAP",
       "documentedStatus": "Explicit compound verification boundary.",
       "potentialSupersession": [],
       "overlapAndIssues": [
@@ -4140,7 +4140,7 @@
         "Closed tested DB correctness. Supports 041."
       ],
       "originalClassification": "T",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Closed tested DB correctness. Supports 041.",
       "potentialSupersession": [
         "| Aggregate concurrency | 011, 081 | 040–041, 055, 108, 111 | Entity concurrency and processor concurrency distinct |"
@@ -4214,7 +4214,7 @@
         "123 historical passes, 30 October."
       ],
       "originalClassification": "T",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "123 historical passes, 30 October.",
       "potentialSupersession": [],
       "overlapAndIssues": [
@@ -4283,7 +4283,7 @@
         "Separate concern transferred to CSA-04A.9, later technically addressed."
       ],
       "originalClassification": "G",
-      "primaryClassification": null,
+      "primaryClassification": "VERIFICATION_GAP",
       "documentedStatus": "Separate concern transferred to CSA-04A.9, later technically addressed.",
       "potentialSupersession": [
         "Separate concern transferred to CSA-04A.9, later technically addressed."
@@ -4356,7 +4356,7 @@
         "Technical closure documented. Operational reconciliation remains independent."
       ],
       "originalClassification": "I",
-      "primaryClassification": null,
+      "primaryClassification": "DOCUMENTED_REMEDIATION",
       "documentedStatus": "Technical closure documented. Operational reconciliation remains independent.",
       "potentialSupersession": [
         "| Illegal transitions | 016, 084 | 039, 049, 058–059, 099 | Entity accessors remain separate |",
@@ -4432,7 +4432,7 @@
         "DB-backed late-conflict case verified historically."
       ],
       "originalClassification": "T",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "DB-backed late-conflict case verified historically.",
       "potentialSupersession": [
         "| Illegal transitions | 016, 084 | 039, 049, 058–059, 099 | Entity accessors remain separate |",
@@ -4509,7 +4509,7 @@
         "Reviewed configuration scope only. Wider profiles open."
       ],
       "originalClassification": "S",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Reviewed configuration scope only. Wider profiles open.",
       "potentialSupersession": [
         "| Retry overlap | 014, 083 | 060, 070 | Wider profile verification remains |",
@@ -4587,7 +4587,7 @@
         "Handler-level verification."
       ],
       "originalClassification": "T",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Handler-level verification.",
       "potentialSupersession": [
         "| Swallowed exceptions | 015, 083 | 060–061, 070–071 | Reviewed listener and complete configuration distinct |",
@@ -4663,7 +4663,7 @@
         "Real broker and listener, simulated processor failure."
       ],
       "originalClassification": "T",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Real broker and listener, simulated processor failure.",
       "potentialSupersession": [
         "| Failure classification | 022, 086 | 044, 058–063, 072 | Technical closure within selected failures |",
@@ -4737,7 +4737,7 @@
         "Explicit operational and integration limitation."
       ],
       "originalClassification": "G",
-      "primaryClassification": null,
+      "primaryClassification": "VERIFICATION_GAP",
       "documentedStatus": "Explicit operational and integration limitation.",
       "potentialSupersession": [
         "| Failure classification | 022, 086 | 044, 058–063, 072 | Technical closure within selected failures |",
@@ -4814,7 +4814,7 @@
         "Open, source-labelled critical. AI-002 referenced. Runtime reproduction and integrated proof outstanding."
       ],
       "originalClassification": "S",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Open, source-labelled critical. AI-002 referenced. Runtime reproduction and integrated proof outstanding.",
       "potentialSupersession": [
         "| Automatic dispatch | 006, 038, 064 | 065–066 | Production invocation and integrated verification outstanding |"
@@ -4899,7 +4899,7 @@
         "Database publication-state persistence proven within the reported test. Real Kafka acknowledgement unexercised."
       ],
       "originalClassification": "G",
-      "primaryClassification": null,
+      "primaryClassification": "VERIFICATION_GAP",
       "documentedStatus": "Database publication-state persistence proven within the reported test. Real Kafka acknowledgement unexercised.",
       "potentialSupersession": [
         "| Automatic dispatch | 006, 038, 064 | 065–066 | Production invocation and integrated verification outstanding |"
@@ -4976,7 +4976,7 @@
         "Outstanding acceptance record. Compound requirements preserved together."
       ],
       "originalClassification": "A",
-      "primaryClassification": null,
+      "primaryClassification": "VERIFICATION_GAP",
       "documentedStatus": "Outstanding acceptance record. Compound requirements preserved together.",
       "potentialSupersession": [
         "| Automatic dispatch | 006, 038, 064 | 065–066 | Production invocation and integrated verification outstanding |"
@@ -5058,7 +5058,7 @@
         "Open, source-labelled high. Preserve conservative policy. Causal linkage, replay authorisation and compensation unresolved. CSA-05/CSA-23 referenced."
       ],
       "originalClassification": "S",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Open, source-labelled high. Preserve conservative policy. Causal linkage, replay authorisation and compensation unresolved. CSA-05/CSA-23 referenced.",
       "potentialSupersession": [
         "| Causal replay | 002, 051, 067–069 | 045, 102 | Outcome persistence alone insufficient |",
@@ -5135,7 +5135,7 @@
         "Investigation scenario. No specific upstream failure established."
       ],
       "originalClassification": "G",
-      "primaryClassification": null,
+      "primaryClassification": "RUNTIME_HYPOTHESIS",
       "documentedStatus": "Investigation scenario. No specific upstream failure established.",
       "potentialSupersession": [
         "| Causal replay | 002, 051, 067–069 | 045, 102 | Outcome persistence alone insufficient |"
@@ -5209,7 +5209,7 @@
         "Open. No validated runbook or complete reconciliation implementation documented."
       ],
       "originalClassification": "O",
-      "primaryClassification": null,
+      "primaryClassification": "PROPOSED_IMPROVEMENT",
       "documentedStatus": "Open. No validated runbook or complete reconciliation implementation documented.",
       "potentialSupersession": [
         "| Causal replay | 002, 051, 067–069 | 045, 102 | Outcome persistence alone insufficient |"
@@ -5284,7 +5284,7 @@
         "Remaining audit. Extends 014–015."
       ],
       "originalClassification": "G",
-      "primaryClassification": null,
+      "primaryClassification": "VERIFICATION_GAP",
       "documentedStatus": "Remaining audit. Extends 014–015.",
       "potentialSupersession": [
         "| Retry overlap | 014, 083 | 060, 070 | Wider profile verification remains |",
@@ -5363,7 +5363,7 @@
         "Retained safety requirement. Full configuration coverage outstanding."
       ],
       "originalClassification": "A",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Retained safety requirement. Full configuration coverage outstanding.",
       "potentialSupersession": [
         "| Swallowed exceptions | 015, 083 | 060–061, 070–071 | Reviewed listener and complete configuration distinct |"
@@ -5437,7 +5437,7 @@
         "Partial. Supported conflict/version/type/generic cases already cited."
       ],
       "originalClassification": "G",
-      "primaryClassification": null,
+      "primaryClassification": "VERIFICATION_GAP",
       "documentedStatus": "Partial. Supported conflict/version/type/generic cases already cited.",
       "potentialSupersession": [
         "| Failure classification | 022, 086 | 044, 058–063, 072 | Technical closure within selected failures |"
@@ -5511,7 +5511,7 @@
         "Existing ITs limited to covered configurations."
       ],
       "originalClassification": "G",
-      "primaryClassification": null,
+      "primaryClassification": "VERIFICATION_GAP",
       "documentedStatus": "Existing ITs limited to covered configurations.",
       "potentialSupersession": [
         "| Serialization and routing | 020–021, 086 | 073 | Production configuration outstanding |"
@@ -5586,7 +5586,7 @@
         "Outstanding documented requirement. Related to 018."
       ],
       "originalClassification": "G",
-      "primaryClassification": null,
+      "primaryClassification": "PROPOSED_IMPROVEMENT",
       "documentedStatus": "Outstanding documented requirement. Related to 018.",
       "potentialSupersession": [
         "| API validation | 018, 085 | 074 | Closure unestablished |"
@@ -5661,7 +5661,7 @@
         "Open historical price-authority concern. Related to 019."
       ],
       "originalClassification": "G",
-      "primaryClassification": null,
+      "primaryClassification": "PROPOSED_IMPROVEMENT",
       "documentedStatus": "Open historical price-authority concern. Related to 019.",
       "potentialSupersession": [
         "| Price authority | 019, 085 | 075 | No trusted owner decision demonstrated |"
@@ -5736,7 +5736,7 @@
         "Verification outstanding. Related to 017."
       ],
       "originalClassification": "G",
-      "primaryClassification": null,
+      "primaryClassification": "VERIFICATION_GAP",
       "documentedStatus": "Verification outstanding. Related to 017.",
       "potentialSupersession": [
         "| Entity encapsulation | 017, 085 | 076 | Current-source verification outstanding |"
@@ -5811,7 +5811,7 @@
         "Compound cleanup/contract investigation. Related to 024–029."
       ],
       "originalClassification": "G",
-      "primaryClassification": null,
+      "primaryClassification": "VERIFICATION_GAP",
       "documentedStatus": "Compound cleanup/contract investigation. Related to 024–029.",
       "potentialSupersession": [
         "| Configuration and contracts | 024–029, 087 | 077 | Compound audit remains outstanding |"
@@ -5895,7 +5895,7 @@
         "Operational visibility incomplete in source account. Related to 030."
       ],
       "originalClassification": "G",
-      "primaryClassification": null,
+      "primaryClassification": "PROPOSED_IMPROVEMENT",
       "documentedStatus": "Operational visibility incomplete in source account. Related to 030.",
       "potentialSupersession": [
         "| Observability | 023, 030, 087 | 078–079 | Existing foundation and remaining signals retained |"
@@ -5974,7 +5974,7 @@
         "Operational verification outstanding."
       ],
       "originalClassification": "O",
-      "primaryClassification": null,
+      "primaryClassification": "VERIFICATION_GAP",
       "documentedStatus": "Operational verification outstanding.",
       "potentialSupersession": [
         "| Observability | 023, 030, 087 | 078–079 | Existing foundation and remaining signals retained |"
@@ -6052,7 +6052,7 @@
         "Superseded by transactional atomic claims. See 009–010, 034–035."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Superseded by transactional atomic claims. See 009–010, 034–035.",
       "potentialSupersession": [
         "| Consumer transaction boundary | 009, 080 | 034, 046–049 | Tested transactional behaviour |",
@@ -6137,7 +6137,7 @@
         "Verified tested paths. See 011, 040–041, 055."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Verified tested paths. See 011, 040–041, 055.",
       "potentialSupersession": [
         "| Aggregate concurrency | 011, 081 | 040–041, 055, 108, 111 | Entity concurrency and processor concurrency distinct |"
@@ -6218,7 +6218,7 @@
         "Local issue superseded. Duplicate-publication boundary retained."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Local issue superseded. Duplicate-publication boundary retained.",
       "potentialSupersession": [
         "| Lifecycle dual write | 012, 082 | 037, 101, 106 | Local persistence addressed |",
@@ -6302,7 +6302,7 @@
         "Partial. Wider profiles outstanding. See 014–015, 070."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Partial. Wider profiles outstanding. See 014–015, 070.",
       "potentialSupersession": [
         "| Retry overlap | 014, 083 | 060, 070 | Wider profile verification remains |",
@@ -6385,7 +6385,7 @@
         "Recorded fixed within domain scope. See 016 and 039."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Recorded fixed within domain scope. See 016 and 039.",
       "potentialSupersession": [
         "| Illegal transitions | 016, 084 | 039, 049, 058–059, 099 | Entity accessors remain separate |"
@@ -6463,7 +6463,7 @@
         "Compound historical concern retained. See 017–019, 074–076."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Compound historical concern retained. See 017–019, 074–076.",
       "potentialSupersession": [
         "| Entity encapsulation | 017, 085 | 076 | Current-source verification outstanding |",
@@ -6551,7 +6551,7 @@
         "Partial. Producer/consumer profile and operational policy gaps remain."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Partial. Producer/consumer profile and operational policy gaps remain.",
       "potentialSupersession": [
         "| Serialization and routing | 020–021, 086 | 073 | Production configuration outstanding |",
@@ -6632,7 +6632,7 @@
         "Mixed remaining status. Current-source verification necessary."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Mixed remaining status. Current-source verification necessary.",
       "potentialSupersession": [
         "| Configuration and contracts | 024–029, 087 | 077 | Compound audit remains outstanding |",
@@ -6715,7 +6715,7 @@
         "Sequential completion and cancellation cases recorded resolved. See 042, 046–050, 107."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Sequential completion and cancellation cases recorded resolved. See 042, 046–050, 107.",
       "potentialSupersession": [
         "| Business-effect duplication | 088 | 042, 046–050, 107 | Tested sequential outcomes |",
@@ -6800,7 +6800,7 @@
         "Technical recovery addressed. CSA-04A.10 operational policy remains open."
       ],
       "originalClassification": "H",
-      "primaryClassification": null,
+      "primaryClassification": "HISTORICAL_FINDING",
       "documentedStatus": "Technical recovery addressed. CSA-04A.10 operational policy remains open.",
       "potentialSupersession": [
         "| Incompatible retry | 089 | 044, 058–063, 114–115 | Reconciliation remains open |"
@@ -6889,7 +6889,7 @@
         "Their absence from the older ownership list does not demonstrate their absence from production source."
       ],
       "originalClassification": "M",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Reference inventory only. Exact current contents unestablished. Later additions require separate chronology.",
       "potentialSupersession": [
         "Reference inventory only. Exact current contents unestablished. Later additions require separate chronology."
@@ -6961,7 +6961,7 @@
         "Investigation protocol. Related to 080–082."
       ],
       "originalClassification": "O",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Investigation protocol. Related to 080–082.",
       "potentialSupersession": [],
       "overlapAndIssues": [
@@ -7035,7 +7035,7 @@
         "Investigation direction. No follow-on investigation authorised here."
       ],
       "originalClassification": "O",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Investigation direction. No follow-on investigation authorised here.",
       "potentialSupersession": [],
       "overlapAndIssues": [
@@ -7105,7 +7105,7 @@
         "Historical engineering procedure. No execution performed."
       ],
       "originalClassification": "O",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Historical engineering procedure. No execution performed.",
       "potentialSupersession": [],
       "overlapAndIssues": [
@@ -7175,7 +7175,7 @@
         "Evidence-separation rule. Applied to register."
       ],
       "originalClassification": "O",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Evidence-separation rule. Applied to register.",
       "potentialSupersession": [],
       "overlapAndIssues": [
@@ -7245,7 +7245,7 @@
         "Documentation provenance requirement. No commit action authorised."
       ],
       "originalClassification": "O",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Documentation provenance requirement. No commit action authorised.",
       "potentialSupersession": [],
       "overlapAndIssues": [
@@ -7315,7 +7315,7 @@
         "Historical-result preservation rule."
       ],
       "originalClassification": "O",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Historical-result preservation rule.",
       "potentialSupersession": [],
       "overlapAndIssues": [
@@ -7385,7 +7385,7 @@
         "Preserve. Distinct from business outcome equivalence."
       ],
       "originalClassification": "A",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Preserve. Distinct from business outcome equivalence.",
       "potentialSupersession": [
         "| Atomic event-ID claims | 010, 080 | 035, 046, 097 | Duplicate and concurrent claim handling |"
@@ -7457,7 +7457,7 @@
         "Preserve. Related to P1-ORDER-01."
       ],
       "originalClassification": "A",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Preserve. Related to P1-ORDER-01.",
       "potentialSupersession": [],
       "overlapAndIssues": [
@@ -7526,7 +7526,7 @@
         "Preserve. Encapsulation verification separate."
       ],
       "originalClassification": "A",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Preserve. Encapsulation verification separate.",
       "potentialSupersession": [
         "| Illegal transitions | 016, 084 | 039, 049, 058–059, 099 | Entity accessors remain separate |"
@@ -7598,7 +7598,7 @@
         "Preserve. Tested entity and processor paths documented separately."
       ],
       "originalClassification": "A",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Preserve. Tested entity and processor paths documented separately.",
       "potentialSupersession": [],
       "overlapAndIssues": [
@@ -7667,7 +7667,7 @@
         "Preserve. Central publication evidence boundary."
       ],
       "originalClassification": "A",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Preserve. Central publication evidence boundary.",
       "potentialSupersession": [
         "| Lifecycle dual write | 012, 082 | 037, 101, 106 | Local persistence addressed |",
@@ -7745,7 +7745,7 @@
         "Preserve. Related to CSA-04A.9/.10."
       ],
       "originalClassification": "A",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Preserve. Related to CSA-04A.9/.10.",
       "potentialSupersession": [
         "| Causal replay | 002, 051, 067–069 | 045, 102 | Outcome persistence alone insufficient |"
@@ -7818,7 +7818,7 @@
         "Preserve. Relevant to conflicting Payment and Inventory outcomes."
       ],
       "originalClassification": "A",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Preserve. Relevant to conflicting Payment and Inventory outcomes.",
       "potentialSupersession": [],
       "overlapAndIssues": [
@@ -7889,7 +7889,7 @@
         "Preserve decision guidance. Formal ADR/deferral approval remains unavailable."
       ],
       "originalClassification": "A",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Preserve decision guidance. Formal ADR/deferral approval remains unavailable.",
       "potentialSupersession": [],
       "overlapAndIssues": [
@@ -7958,7 +7958,7 @@
         "Original file referenced as previously supplied. Independent original unavailable here."
       ],
       "originalClassification": "M",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Original file referenced as previously supplied. Independent original unavailable here.",
       "potentialSupersession": [],
       "overlapAndIssues": [
@@ -8028,7 +8028,7 @@
         "Historical compound implementation record. Specific later coverage must remain distinct."
       ],
       "originalClassification": "I",
-      "primaryClassification": null,
+      "primaryClassification": "DOCUMENTED_REMEDIATION",
       "documentedStatus": "Historical compound implementation record. Specific later coverage must remain distinct.",
       "potentialSupersession": [
         "| Lifecycle dual write | 012, 082 | 037, 101, 106 | Local persistence addressed |",
@@ -8110,7 +8110,7 @@
         "GREEN/RED/GREEN documented. See 042 and 088."
       ],
       "originalClassification": "I",
-      "primaryClassification": null,
+      "primaryClassification": "DOCUMENTED_REMEDIATION",
       "documentedStatus": "GREEN/RED/GREEN documented. See 042 and 088.",
       "potentialSupersession": [
         "| Business-effect duplication | 088 | 042, 046–050, 107 | Tested sequential outcomes |"
@@ -8186,7 +8186,7 @@
         "Two-transaction entity verification. See 040."
       ],
       "originalClassification": "T",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Two-transaction entity verification. See 040.",
       "potentialSupersession": [
         "| Aggregate concurrency | 011, 081 | 040–041, 055, 108, 111 | Entity concurrency and processor concurrency distinct |"
@@ -8261,7 +8261,7 @@
         "Historical 122-test BUILD SUCCESS."
       ],
       "originalClassification": "T",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Historical 122-test BUILD SUCCESS.",
       "potentialSupersession": [],
       "overlapAndIssues": [
@@ -8331,7 +8331,7 @@
         "Explains repeated findings and mixed evidence dates."
       ],
       "originalClassification": "M",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Explains repeated findings and mixed evidence dates.",
       "potentialSupersession": [],
       "overlapAndIssues": [
@@ -8403,7 +8403,7 @@
         "Focused GREEN. See 041 and 055."
       ],
       "originalClassification": "T",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Focused GREEN. See 041 and 055.",
       "potentialSupersession": [
         "| Aggregate concurrency | 011, 081 | 040–041, 055, 108, 111 | Entity concurrency and processor concurrency distinct |"
@@ -8479,7 +8479,7 @@
         "Historical 123-test BUILD SUCCESS."
       ],
       "originalClassification": "T",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Historical 123-test BUILD SUCCESS.",
       "potentialSupersession": [],
       "overlapAndIssues": [
@@ -8552,7 +8552,7 @@
         "Historical workflow transition. Subsequent technical closure supersedes the pending technical item."
       ],
       "originalClassification": "M",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Historical workflow transition. Subsequent technical closure supersedes the pending technical item.",
       "potentialSupersession": [
         "Historical workflow transition. Subsequent technical closure supersedes the pending technical item."
@@ -8628,7 +8628,7 @@
         "Named tests recorded passing. See 044 and 058–062."
       ],
       "originalClassification": "I",
-      "primaryClassification": null,
+      "primaryClassification": "DOCUMENTED_REMEDIATION",
       "documentedStatus": "Named tests recorded passing. See 044 and 058–062.",
       "potentialSupersession": [
         "| Incompatible retry | 089 | 044, 058–063, 114–115 | Reconciliation remains open |"
@@ -8711,7 +8711,7 @@
         "Historical verified checkpoint. Reconciliation remains open."
       ],
       "originalClassification": "T",
-      "primaryClassification": null,
+      "primaryClassification": "SOURCE_OBSERVATION",
       "documentedStatus": "Historical verified checkpoint. Reconciliation remains open.",
       "potentialSupersession": [
         "| Incompatible retry | 089 | 044, 058–063, 114–115 | Reconciliation remains open |"

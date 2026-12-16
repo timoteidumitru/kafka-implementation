@@ -1,6 +1,8 @@
 # AI-0.5.6 continuation checkpoint
 
-B.1 — Architectural Findings Extraction remains in progress. Previous accepted milestone AI-0.5.5. Step A discovery closure is complete with [documented limitations](EVIDENCE_GAPS.md).
+B.1 — Architectural Findings Extraction is technically accepted locally and awaits integration. Previous accepted milestone AI-0.5.5. Step A discovery closure is complete with [documented limitations](EVIDENCE_GAPS.md).
+
+### Earlier integration checkpoints
 
 * PR #13 integrated S01 (88), S02 (115), S03 (132), S07 (24) and S11 (18).
 * Seven groups (S01-S05, S07, S11) are accepted and integrated with 629 occurrences, E/O/D 136/373/120, 514 approved classifications and 115 conditional S02 nulls. See [integration closure](SUPERVISOR_REVIEW.md#pr-14-integration-closure). Canonical findings 0.
@@ -9,9 +11,9 @@ B.1 — Architectural Findings Extraction remains in progress. Previous accepted
 
 ## Resume boundary
 
-Read [review dispositions](SUPERVISOR_REVIEW.md) and [accounting](EXTRACTION_MANIFEST.md). B1-F05 remains open before B.2. Carry B1-F02 and B1-F03 into consolidation. ME-01–ME-05 and missing review transcripts limit historical claims. Preserve #8–#11, the recorded #10 dependency on #9 and #12 governance acceptance. Live Project state remains unverified.
+Read [review dispositions](SUPERVISOR_REVIEW.md) and [accounting](EXTRACTION_MANIFEST.md). ME-01 through ME-05 remain OPEN. Preserve #8 through #11, including the recorded dependency of #10 on #9. Treat #12 as governance only. Live Project state remains unverified.
 
-Next, await repository-owner instructions for controlled staging of the five updated documents and ten accepted artifacts. Verify staged blobs against the expected canonical hashes before any separately authorised commit. Publication and integration remain owner-controlled.
+Next step is controlled staging under separate authority. The candidate remains unstaged, uncommitted and unpublished. B.1 completion requires mandatory Maven verify CI, explicit repository-owner acceptance, authorised integration and post-integration verification. Publication and integration remain owner-controlled.
 
 ## Import checkpoints
 
@@ -50,3 +52,11 @@ AI-0.5.6-B.1-FINAL-EXTRACTION-C1 corrected 36 rows across S06, S09 and S12. Inde
 AI-0.5.6-B.1-FINAL-EXTRACTION-F records [final supervisor acceptance](SUPERVISOR_REVIEW.md#final-supervisor-acceptance-of-continuations-06-10) for S06, S08, S09, S10 and S12 with documented non-blocking limitations. All 12/12 groups are accepted with 1,669 occurrences (337 E / 1,105 O / 227 D), 1,554 non-null primary classifications and 115 conditional S02 nulls. Seven groups (629 occurrences) are integrated. Five groups (1,040 occurrences) await integration. Canonical findings remain zero.
 
 B1-FINAL-RF-001 through B1-FINAL-RF-005 are CLOSED following independent verification and owner clarification of S10 retention. Outstanding technical corrections and identified publication concerns are both zero. B1-F05 and ME-01 through ME-05 remain OPEN. B.1 remains in progress.
+
+## After PR #15
+
+[Merge 212cceca](SUPERVISOR_REVIEW.md#pr-15-integration) supersedes the final extraction staging plan. All 12 source groups were extracted, persisted, historically accepted and integrated (1,669 occurrences). Outstanding extraction groups and canonical findings both stand at zero.
+
+At C1, independent review and supervisor acceptance were pending. The [subsequent decision](SUPERVISOR_REVIEW.md#s02-acceptance) accepts B1-F05 closure locally. Master retains 115 conditional nulls and 1,554 classifications until integration. The accepted local candidate has 1,669 classifications and zero nulls. Master closure requires post-integration verification.
+
+B.2 has not started. Canonical findings remain zero. B1-F02 requires preserving and explicitly considering positive observations. B1-F03 requires preserving compound boundaries and supporting many-to-many evidence relationships.
