@@ -163,3 +163,27 @@ At base 6a63fd54c48e7f18c7ae8987a4bff21df0155552, Continuations 06-10 add 1,040 
 Continuations 06-10 use single-line JSON register entries. Read the source text with its heading chain, introductory context, table header and source status. Compound parts map in order to source ranges and register lines. Count each named finding with its embedded actions once. Count separate register, checklist and summary repeats again. S08 repeats six AG identifiers in the priority list. S09 repeats EU-01 through EU-15 in the summary table. S10 matrix rows retain service columns. S12 counts seven identified phase overview milestones, four named scenarios, two AI-001-01 / CSA-21 entries and Architecture Audit 0.1 as E. The dated expectations are separate proposed outcomes. Timing and structural labels alone confer no acceptance.
 
 The combined standard-library check reconciled identifiers, counts, classifications, report hashes and links across all twelve groups. It also checked new register rows against original source ranges, coverage, table context and compound mappings. See the [independent assessment and C1 corrections](SUPERVISOR_REVIEW.md#final-extraction-review-boundary). Extraction-time review labels remain historical. See [final supervisor acceptance](SUPERVISOR_REVIEW.md#final-supervisor-acceptance-of-continuations-06-10) for closure of all five findings, including owner approval to retain the historical S10 example. Controlled staging awaits owner instructions.
+
+## PR #15 and S02 normalisation
+
+[PR #15](SUPERVISOR_REVIEW.md#pr-15-integration) integrated the five remaining groups. All 12 groups are extracted, persisted, historically accepted and integrated. Zero groups await extraction. The integrated predecessor contains 1,554 classified occurrences and 115 conditional S02 nulls. The uncommitted C1 [amendments](SUPERVISOR_REVIEW.md#s02-classification-amendments) fill only those nulls. The [supervisor accepted all 115](SUPERVISOR_REVIEW.md#s02-acceptance) after independent review. Integration remains pending.
+
+| Primary classification | Integrated | Added in S02 | Candidate |
+|---|---:|---:|---:|
+| SOURCE_OBSERVATION | 223 | 50 | 273 |
+| HISTORICAL_FINDING | 237 | 32 | 269 |
+| RUNTIME_HYPOTHESIS | 32 | 1 | 33 |
+| VERIFICATION_GAP | 68 | 13 | 81 |
+| DOCUMENTED_REMEDIATION | 2 | 15 | 17 |
+| PROPOSED_IMPROVEMENT | 795 | 4 | 799 |
+| DOCUMENTED_DEFERRAL | 31 | 0 | 31 |
+| ARCHITECTURE_DECISION_PROPOSAL | 165 | 0 | 165 |
+| INSUFFICIENT_EVIDENCE | 1 | 0 | 1 |
+| Non-null | 1554 | 115 | 1669 |
+
+Candidate nulls 0. Both populations retain 1,669 occurrences, global E/O/D 337/1105/227, S02 E/O/D 48/23/44 and zero canonical findings. The accepted local candidate has 1,669 globally unique raw IDs and zero outstanding classification corrections. The original B1-F05 notes record extraction-time limitations.
+
+| S02 revision | Canonical Git content SHA-256 (LF) |
+|---|---|
+| PR #15 merge | `F8EC36E334253FFCBFEBF31CB825EE767FE94F2E9B2B0427E9EBAED3C8115D61` |
+| Accepted local candidate | `34B57B542351F42D6722ABFFFB35739D7009EB6F66128D7E1FBEAE5F34FCFAD7` |
