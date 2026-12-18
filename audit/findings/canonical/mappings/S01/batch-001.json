@@ -1,0 +1,610 @@
+{
+  "schemaVersion": "1.0.0",
+  "review": "P4-CANDIDATE-1",
+  "coverage": [
+    {
+      "rawId": "RAW-S01-001",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 0,
+            "end": 52,
+            "quote": "Order persists state and outgoing intent atomically."
+          },
+          "role": "SUPPORTS",
+          "rationale": "Follow-up repeats the ledger foundation at the December checkpoint.",
+          "scope": "Local Order writes only. Kafka delivery follows separately.",
+          "accountIndex": 1,
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S01 December follow-up L8",
+          "basis": "REMEDIATION",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/cross-service-architecture&deployment-integration.md#L8-L10",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L48-L48"
+          ],
+          "strength": "DIRECT",
+          "dependence": "DERIVED",
+          "origins": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L53-L53"
+          ],
+          "issues": [
+            {
+              "number": 8,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L45-L51",
+              "rationale": "Order publication epic, including its foundations."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0001"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 0,
+            "end": 52,
+            "quote": "Order persists state and outgoing intent atomically."
+          },
+          "role": "DOCUMENTS_REMEDIATION",
+          "rationale": "Same clause also documents the narrower change against CSA-21.",
+          "scope": "Local Order writes only. Kafka delivery follows separately.",
+          "accountIndex": 1,
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S01 December follow-up L8",
+          "basis": "REMEDIATION",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/cross-service-architecture&deployment-integration.md#L8-L10",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L48-L48",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/cross-service-architecture&deployment-integration.md#L107-L107"
+          ],
+          "strength": "DIRECT",
+          "dependence": "DERIVED",
+          "origins": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L53-L53"
+          ],
+          "scopeOfChange": "Against 9 October CSA-21, only Order local persistence changed. Dispatch and other publishers remain outside.",
+          "issues": [
+            {
+              "number": 8,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L45-L51",
+              "rationale": "Order publication epic, including its foundations."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0001"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 53,
+            "end": 109,
+            "quote": "Automatic dispatch still lacks a normal production path."
+          },
+          "role": "SUPPORTS",
+          "rationale": "The adverse second clause survives the remediation label. The follow-up refers to the Order inspection.",
+          "scope": "Production dispatch after local commit, excluding individual relay methods.",
+          "accountIndex": 0,
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S01 December follow-up L8",
+          "basis": "FINDING",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/cross-service-architecture&deployment-integration.md#L8-L10",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L48-L48"
+          ],
+          "strength": "DIRECT",
+          "dependence": "DERIVED",
+          "origins": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L164-L166"
+          ],
+          "issues": [
+            {
+              "number": 8,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L45-L51",
+              "rationale": "Order publication epic, including its foundations."
+            },
+            {
+              "number": 9,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L46-L51",
+              "rationale": "Automatic claim-to-relay implementation only."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0002"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/documentedStatus",
+            "start": 84,
+            "end": 116,
+            "quote": "Integrated proof covered by #10."
+          },
+          "role": "CONTEXT",
+          "rationale": "Issue pointer identifies the scope of the missing proof without supplying test results.",
+          "scope": "Normal HTTP creation through production wiring with real MySQL and Kafka.",
+          "accountIndex": 0,
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L164",
+          "basis": "GAP",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/cross-service-architecture&deployment-integration.md#L8-L10",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L48-L48",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L28-L28",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L57-L57"
+          ],
+          "strength": "INDIRECT",
+          "dependence": "DERIVED",
+          "origins": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51"
+          ],
+          "issues": [
+            {
+              "number": 10,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "Historical integrated Order proof only. A.2 lines 28 and 57 limit compatibility to immediate downstream decoding. Wider routes and live status remain outside scope."
+            },
+            {
+              "number": 9,
+              "role": "DEPENDENCY",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "The historical #10 proof assignment depends on #9 dispatch."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0018"
+        }
+      ],
+      "rationale": "Split singleton part 0 at the sentence boundary. Local remediation coexists with missing invocation. The status also locates the separate proof obligation."
+    },
+    {
+      "rawId": "RAW-S01-025",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 0,
+            "end": 105,
+            "quote": "The October audit recorded absent outboxes and possible DB/Kafka divergence across publishing boundaries."
+          },
+          "role": "SUPPORTS",
+          "rationale": "CSA-21 covers every publisher, including Order as confirmed by the explicit Order exception. Only the historical observation is selected here.",
+          "scope": "Order slice of the October cross-service finding.",
+          "accountIndex": 0,
+          "baseline": "9 October 2026 / S01 Stage 3 L107",
+          "basis": "FINDING",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/cross-service-architecture&deployment-integration.md#L107-L107",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L72-L72"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "issues": [
+            {
+              "number": 8,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L45-L51",
+              "rationale": "Order publication epic, including its foundations."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0003"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 0,
+            "end": 105,
+            "quote": "The October audit recorded absent outboxes and possible DB/Kafka divergence across publishing boundaries."
+          },
+          "role": "SUPPORTS",
+          "rationale": "Same broad statement, excluding the displaced Order portion. It does not enumerate proven per-service incidents. Only the historical observation is selected here.",
+          "scope": "Remaining publishing boundaries collectively. No assumption of a durable Payment aggregate.",
+          "accountIndex": 0,
+          "baseline": "9 October 2026 / S01 Stage 3 L107",
+          "basis": "FINDING",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/cross-service-architecture&deployment-integration.md#L107-L107",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L72-L72"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0004"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/documentedStatus",
+            "start": 0,
+            "end": 30,
+            "quote": "Outbox or equivalent proposed."
+          },
+          "role": "SUPPORTS",
+          "rationale": "CSA-21 proposes this response alongside the finding.",
+          "scope": "Cross-service remedy, allowing equivalent guarantees.",
+          "accountIndex": 0,
+          "baseline": "9 October 2026 / S01 Stage 3 L107",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/cross-service-architecture&deployment-integration.md#L107-L107",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L72-L72"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0005"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/documentedStatus",
+            "start": 31,
+            "end": 88,
+            "quote": "December S01/S02 supersede the Order persistence portion."
+          },
+          "role": "CONTEXT",
+          "rationale": "The extraction annotates the December limit. It contributes no new inspection.",
+          "scope": "Local Order writes only. Kafka delivery follows separately.",
+          "accountIndex": 1,
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S01 December follow-up L8",
+          "basis": "REMEDIATION",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/cross-service-architecture&deployment-integration.md#L107-L107",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L72-L72"
+          ],
+          "strength": "DIRECT",
+          "dependence": "DERIVED",
+          "origins": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L53-L53",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L164-L166"
+          ],
+          "issues": [
+            {
+              "number": 8,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L45-L51",
+              "rationale": "Order publication epic, including its foundations."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0001"
+        }
+      ],
+      "rationale": "Partition the broad October exposure by the precise boundary later displaced. Retain the proposed remedy separately and use the status only to locate the correction. The same statement supports two disjoint publisher scopes. The correction context points only to Order."
+    },
+    {
+      "rawId": "RAW-S01-028",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "SUPPORTS",
+          "rationale": "CSA-24 describes possible handler bypass. Later Order handling cannot certify all services. The later Order propagation correction limits this interpretation to the earlier concern. Effective profiles remain open.",
+          "scope": "Spring Kafka listener processing across services, excluding producer-only callbacks.",
+          "accountIndex": 0,
+          "baseline": "9 October 2026 / S01 Stage 3 L110",
+          "basis": "HYPOTHESIS",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/cross-service-architecture&deployment-integration.md#L110-L110",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L75-L75",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L55-L56",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L157-L157",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L182-L186"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0006"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/documentedStatus",
+            "start": 0,
+            "end": 51,
+            "quote": "Exception propagation and retry ownership proposed."
+          },
+          "role": "SUPPORTS",
+          "rationale": "The accompanying action describes a remedy beyond the risk. The later Order propagation correction limits this interpretation to the earlier concern. Effective profiles remain open. CSA-24 explicitly includes targeted dependency circuit breakers alongside retry ownership.",
+          "scope": "Listener retry ownership and targeted protection of individual dependencies.",
+          "accountIndex": 0,
+          "baseline": "9 October 2026 / S01 Stage 3 L110",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/cross-service-architecture&deployment-integration.md#L110-L110",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L75-L75",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L55-L56",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L157-L157",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L182-L186"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0007"
+        }
+      ],
+      "rationale": "Separate exposure from proposed retry policy. Later Order handling limits extrapolation to other listeners or profiles."
+    },
+    {
+      "rawId": "RAW-S01-034",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 51,
+            "end": 114,
+            "quote": "Request user identity remains untrusted before public exposure."
+          },
+          "role": "SUPPORTS",
+          "rationale": "The second clause states the historical trust shortfall despite deliberate postponement.",
+          "scope": "Request user ID at the public boundary only.",
+          "accountIndex": 0,
+          "baseline": "9 October 2026 / S01 Stage 4 L123",
+          "basis": "FINDING",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/cross-service-architecture&deployment-integration.md#L123-L123",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L81-L81"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0008"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/documentedStatus",
+            "start": 0,
+            "end": 19,
+            "quote": "Planned workstream."
+          },
+          "role": "SUPPORTS",
+          "rationale": "The timing direction proposes a scope boundary. Its historical postponement is recorded separately.",
+          "scope": "Public access workstream without prescribing a service.",
+          "accountIndex": 0,
+          "baseline": "9 October 2026 / S01 Stage 4 L123",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/cross-service-architecture&deployment-integration.md#L123-L123",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L81-L81"
+          ],
+          "strength": "INDIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0009"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 0,
+            "end": 50,
+            "quote": "Identity/JWT/authorisation intentionally deferred."
+          },
+          "role": "DOCUMENTS_DEFERRAL",
+          "rationale": "Preserve the reported sequencing without adopting it.",
+          "scope": "Public access workstream without prescribing a service.",
+          "accountIndex": 1,
+          "baseline": "9 October 2026 / S01 Stage 4 L123",
+          "basis": "DEFERRAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/cross-service-architecture&deployment-integration.md#L123-L123",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L81-L81"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "scopeOfChange": "At October CSA-30, delivery moved to future work. Request trust remained open. No earlier commitment evidenced.",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0009"
+        }
+      ],
+      "rationale": "Separate caller trust from the proposed security workstream and its deferral. No identity service mandate."
+    },
+    {
+      "rawId": "RAW-S01-077",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 7,
+            "end": 61,
+            "quote": "real serializer/deserializer routes and event identity"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The selected T4 dimension is proposed. Its completion condition supplies detail, without results.",
+          "scope": "Cross-service T4 acceptance work for routes.",
+          "accountIndex": 0,
+          "baseline": "9 October 2026 / S01 Phase 1 test strategy, T4 L215",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/cross-service-architecture&deployment-integration.md#L215-L219",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L124-L124",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L28-L28",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L57-L57"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "issues": [
+            {
+              "number": 8,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L45-L51",
+              "rationale": "Order publication epic, including its foundations."
+            },
+            {
+              "number": 10,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "Historical integrated Order proof only. A.2 lines 28 and 57 limit compatibility to immediate downstream decoding. Wider routes and live status remain outside scope."
+            },
+            {
+              "number": 9,
+              "role": "DEPENDENCY",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "The historical #10 proof assignment depends on #9 dispatch."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0010"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 63,
+            "end": 75,
+            "quote": "retries, DLT"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The selected T4 dimension is proposed. Its completion condition supplies detail, without results.",
+          "scope": "Cross-service T4 acceptance work for recover.",
+          "accountIndex": 0,
+          "baseline": "9 October 2026 / S01 Phase 1 test strategy, T4 L215",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/cross-service-architecture&deployment-integration.md#L215-L219",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L124-L124"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0011"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 80,
+            "end": 104,
+            "quote": "outbox failure behaviour"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The selected T4 dimension is proposed. Its completion condition supplies detail, without results.",
+          "scope": "Cross-service T4 acceptance work for send.",
+          "accountIndex": 0,
+          "baseline": "9 October 2026 / S01 Phase 1 test strategy, T4 L215",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/cross-service-architecture&deployment-integration.md#L215-L219",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L124-L124"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0012"
+        }
+      ],
+      "rationale": "T4 proposes distinct route, recovery and publisher exercises. The issue overlap concerns immediate downstream contracts only."
+    }
+  ]
+}

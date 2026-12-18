@@ -1,0 +1,1049 @@
+{
+  "schemaVersion": "1.0.0",
+  "review": "P4-CANDIDATE-1",
+  "coverage": [
+    {
+      "rawId": "RAW-S02-012",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 95,
+            "end": 165,
+            "quote": "Transactional outbox and rollback/relay tests address local atomicity."
+          },
+          "role": "SUPPORTS",
+          "rationale": "The second sentence records the correction within a finding. Relay tests cannot prove HTTP dispatch.",
+          "scope": "Local Order writes only. Kafka delivery follows separately.",
+          "accountIndex": 0,
+          "baseline": "31 October 2026 reconciliation, matrix row 06 (individual change date unspecified) / S02 §1 Phase 0 status matrix L53",
+          "basis": "REMEDIATION",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L53-L53",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-02.txt#L326-L326",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L4-L9",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L203-L209",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L28-L28",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L57-L57"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "issues": [
+            {
+              "number": 8,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L45-L51",
+              "rationale": "Order publication epic, including its foundations."
+            },
+            {
+              "number": 10,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "Historical integrated Order proof only. A.2 lines 28 and 57 limit compatibility to immediate downstream decoding. Wider routes and live status remain outside scope."
+            },
+            {
+              "number": 9,
+              "role": "DEPENDENCY",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "The historical #10 proof assignment depends on #9 dispatch."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0001"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 0,
+            "end": 94,
+            "quote": "Lifecycle persistence and Kafka sending formed a dual write with inconsistent-failure windows."
+          },
+          "role": "SUPPORTS",
+          "rationale": "The register expands the historical issue label. Same responsibility and failure window as the Order portion of CSA-21.",
+          "scope": "Order slice of the October cross-service finding.",
+          "accountIndex": 1,
+          "baseline": "13 October 2026 Phase 0 issue, retrospective matrix / S02 §1 Phase 0 status matrix L53",
+          "basis": "FINDING",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L53-L53",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-02.txt#L326-L326",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L4-L9",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L203-L209"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "issues": [
+            {
+              "number": 8,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L45-L51",
+              "rationale": "Order publication epic, including its foundations."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0003"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 95,
+            "end": 165,
+            "quote": "Transactional outbox and rollback/relay tests address local atomicity."
+          },
+          "role": "DOCUMENTS_REMEDIATION",
+          "rationale": "Matrix verification records a scoped remedy alongside the original finding.",
+          "scope": "Local Order writes only. Kafka delivery follows separately.",
+          "accountIndex": 0,
+          "baseline": "31 October 2026 reconciliation, matrix row 06 (individual change date unspecified) / S02 §1 Phase 0 status matrix L53",
+          "basis": "REMEDIATION",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L53-L53",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-02.txt#L326-L326",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L4-L9",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L203-L209"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "scopeOfChange": "From Phase 0 dual write to reconciled local outbox. No broker atomicity or dispatch proof.",
+          "issues": [
+            {
+              "number": 8,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L45-L51",
+              "rationale": "Order publication epic, including its foundations."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0001"
+        }
+      ],
+      "rationale": "Keep original failure window and later matrix status apart. Relay exposure qualifies the local correction. The test names establish no integrated acknowledgement."
+    },
+    {
+      "rawId": "RAW-S02-064",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "PART",
+            "index": 0
+          },
+          "role": "SUPPORTS",
+          "rationale": "The inspected component is a positive control embedded in a negative wiring finding. Component tests bound the claim.",
+          "scope": "Order outbox claim service only.",
+          "accountIndex": 0,
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L164",
+          "basis": "OBSERVATION",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L164-L166",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-02.txt#L461-L461"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "issues": [
+            {
+              "number": 8,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L45-L51",
+              "rationale": "Order publication epic, including its foundations."
+            },
+            {
+              "number": 9,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L46-L51",
+              "rationale": "Automatic claim-to-relay implementation only."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0013"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 1
+          },
+          "role": "SUPPORTS",
+          "rationale": "The inspected component is a positive control embedded in a negative wiring finding. Component tests bound the claim.",
+          "scope": "Order outbox relay for supplied claims only.",
+          "accountIndex": 0,
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L164",
+          "basis": "OBSERVATION",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L164-L166",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-02.txt#L461-L461"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "issues": [
+            {
+              "number": 8,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L45-L51",
+              "rationale": "Order publication epic, including its foundations."
+            },
+            {
+              "number": 9,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L46-L51",
+              "rationale": "Automatic claim-to-relay implementation only."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0014"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 2
+          },
+          "role": "SUPPORTS",
+          "rationale": "The inspected component is a positive control embedded in a negative wiring finding. Component tests bound the claim.",
+          "scope": "Order outbox publication state updates only.",
+          "accountIndex": 0,
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L164",
+          "basis": "OBSERVATION",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L164-L166",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-02.txt#L461-L461"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "issues": [
+            {
+              "number": 8,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L45-L51",
+              "rationale": "Order publication epic, including its foundations."
+            },
+            {
+              "number": 9,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L46-L51",
+              "rationale": "Automatic claim-to-relay implementation only."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0015"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 3
+          },
+          "role": "SUPPORTS",
+          "rationale": "The inspected component is a positive control embedded in a negative wiring finding. Component tests bound the claim.",
+          "scope": "Order outbox expired lease scheduler only.",
+          "accountIndex": 0,
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L164",
+          "basis": "OBSERVATION",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L164-L166",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-02.txt#L461-L461"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "issues": [
+            {
+              "number": 8,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L45-L51",
+              "rationale": "Order publication epic, including its foundations."
+            },
+            {
+              "number": 9,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L46-L51",
+              "rationale": "Automatic claim-to-relay implementation only."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0016"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 4
+          },
+          "role": "SUPPORTS",
+          "rationale": "The detailed inspection grounds the December summary. AI-002 itself is missing.",
+          "scope": "Production dispatch after local commit, excluding individual relay methods.",
+          "accountIndex": 1,
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L164",
+          "basis": "FINDING",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L164-L166",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-02.txt#L461-L461"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "issues": [
+            {
+              "number": 8,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L45-L51",
+              "rationale": "Order publication epic, including its foundations."
+            },
+            {
+              "number": 9,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L46-L51",
+              "rationale": "Automatic claim-to-relay implementation only."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0002"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 5
+          },
+          "role": "SUPPORTS",
+          "rationale": "The finding explicitly leaves reproduction open.",
+          "scope": "Stall observation under normal operation.",
+          "accountIndex": 0,
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L164",
+          "basis": "GAP",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L164-L166",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-02.txt#L461-L461"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "issues": [
+            {
+              "number": 8,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L45-L51",
+              "rationale": "Order publication epic, including its foundations."
+            },
+            {
+              "number": 9,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L46-L51",
+              "rationale": "Automatic claim-to-relay implementation only."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0017"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 6
+          },
+          "role": "SUPPORTS",
+          "rationale": "Inspection found no such test. The named persistence test calls markPublished directly.",
+          "scope": "Normal HTTP creation through production wiring with real MySQL and Kafka.",
+          "accountIndex": 0,
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L164",
+          "basis": "GAP",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L164-L166",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-02.txt#L461-L461",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L168-L168",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L28-L28",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L57-L57"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "issues": [
+            {
+              "number": 8,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L45-L51",
+              "rationale": "Order publication epic, including its foundations."
+            },
+            {
+              "number": 10,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "Historical integrated Order proof only. A.2 lines 28 and 57 limit compatibility to immediate downstream decoding. Wider routes and live status remain outside scope."
+            },
+            {
+              "number": 9,
+              "role": "DEPENDENCY",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "The historical #10 proof assignment depends on #9 dispatch."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0018"
+        }
+      ],
+      "rationale": "Parts 0–3 describe components within a critical finding. Part 4 concerns invocation, part 5 reproduction and part 6 integrated coverage. The latter two need different evidence."
+    },
+    {
+      "rawId": "RAW-S02-066",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 57,
+            "end": 98,
+            "quote": "HTTP, real MySQL/Kafka, production wiring"
+          },
+          "role": "SUPPORTS",
+          "rationale": "Same proof as the coverage search, now specified as acceptance criteria.",
+          "scope": "Normal HTTP creation through production wiring with real MySQL and Kafka.",
+          "accountIndex": 1,
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L170",
+          "basis": "GAP",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L170-L170",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-02.txt#L463-L463",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L28-L28",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L57-L57"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "issues": [
+            {
+              "number": 8,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L45-L51",
+              "rationale": "Order publication epic, including its foundations."
+            },
+            {
+              "number": 10,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "Historical integrated Order proof only. A.2 lines 28 and 57 limit compatibility to immediate downstream decoding. Wider routes and live status remain outside scope."
+            },
+            {
+              "number": 9,
+              "role": "DEPENDENCY",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "The historical #10 proof assignment depends on #9 dispatch."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0018"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 100,
+            "end": 135,
+            "quote": "event identity, Order partition key"
+          },
+          "role": "SUPPORTS",
+          "rationale": "Distinct condition of the same normal publication trace. No execution result supplied.",
+          "scope": "Order HTTP creation acceptance item, identity and routing with real MySQL and Kafka.",
+          "accountIndex": 3,
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L170",
+          "basis": "GAP",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L170-L170",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-02.txt#L463-L463",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L28-L28",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L57-L57"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "issues": [
+            {
+              "number": 8,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L45-L51",
+              "rationale": "Order publication epic, including its foundations."
+            },
+            {
+              "number": 10,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "Historical integrated Order proof only. A.2 lines 28 and 57 limit compatibility to immediate downstream decoding. Wider routes and live status remain outside scope."
+            },
+            {
+              "number": 9,
+              "role": "DEPENDENCY",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "The historical #10 proof assignment depends on #9 dispatch."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0018"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 137,
+            "end": 155,
+            "quote": "commit-before-send"
+          },
+          "role": "SUPPORTS",
+          "rationale": "Distinct condition of the same normal publication trace. No execution result supplied.",
+          "scope": "Order HTTP creation acceptance item, commit ordering with real MySQL and Kafka.",
+          "accountIndex": 4,
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L170",
+          "basis": "GAP",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L170-L170",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-02.txt#L463-L463",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L28-L28",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L57-L57"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "issues": [
+            {
+              "number": 8,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L45-L51",
+              "rationale": "Order publication epic, including its foundations."
+            },
+            {
+              "number": 10,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "Historical integrated Order proof only. A.2 lines 28 and 57 limit compatibility to immediate downstream decoding. Wider routes and live status remain outside scope."
+            },
+            {
+              "number": 9,
+              "role": "DEPENDENCY",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "The historical #10 proof assignment depends on #9 dispatch."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0018"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 157,
+            "end": 180,
+            "quote": "acknowledgement updates"
+          },
+          "role": "SUPPORTS",
+          "rationale": "Distinct condition of the same normal publication trace. No execution result supplied.",
+          "scope": "Order HTTP creation acceptance item, acknowledgement handling with real MySQL and Kafka.",
+          "accountIndex": 5,
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L170",
+          "basis": "GAP",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L170-L170",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-02.txt#L463-L463",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L28-L28",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L57-L57"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "issues": [
+            {
+              "number": 8,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L45-L51",
+              "rationale": "Order publication epic, including its foundations."
+            },
+            {
+              "number": 10,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "Historical integrated Order proof only. A.2 lines 28 and 57 limit compatibility to immediate downstream decoding. Wider routes and live status remain outside scope."
+            },
+            {
+              "number": 9,
+              "role": "DEPENDENCY",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "The historical #10 proof assignment depends on #9 dispatch."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0018"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 182,
+            "end": 194,
+            "quote": "bounded work"
+          },
+          "role": "SUPPORTS",
+          "rationale": "One separately checkable acceptance condition, without a reported result.",
+          "scope": "Order HTTP creation acceptance item, publication limits with real MySQL and Kafka.",
+          "accountIndex": 0,
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L170",
+          "basis": "GAP",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L170-L170",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-02.txt#L463-L463",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L28-L28",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L57-L57"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "issues": [
+            {
+              "number": 8,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L45-L51",
+              "rationale": "Order publication epic, including its foundations."
+            },
+            {
+              "number": 10,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "Historical integrated Order proof only. A.2 lines 28 and 57 limit compatibility to immediate downstream decoding. Wider routes and live status remain outside scope."
+            },
+            {
+              "number": 9,
+              "role": "DEPENDENCY",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "The historical #10 proof assignment depends on #9 dispatch."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0019"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 196,
+            "end": 204,
+            "quote": "failures"
+          },
+          "role": "SUPPORTS",
+          "rationale": "Distinct condition of the same durable recovery check. No execution result supplied.",
+          "scope": "Order HTTP creation acceptance item, send failure with real MySQL and Kafka.",
+          "accountIndex": 0,
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L170",
+          "basis": "GAP",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L170-L170",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-02.txt#L463-L463",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L28-L28",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L57-L57"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "issues": [
+            {
+              "number": 8,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L45-L51",
+              "rationale": "Order publication epic, including its foundations."
+            },
+            {
+              "number": 10,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "Historical integrated Order proof only. A.2 lines 28 and 57 limit compatibility to immediate downstream decoding. Wider routes and live status remain outside scope."
+            },
+            {
+              "number": 9,
+              "role": "DEPENDENCY",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "The historical #10 proof assignment depends on #9 dispatch."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0020"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 206,
+            "end": 213,
+            "quote": "restart"
+          },
+          "role": "SUPPORTS",
+          "rationale": "Distinct condition of the same durable recovery check. No execution result supplied.",
+          "scope": "Order HTTP creation acceptance item, restart recovery with real MySQL and Kafka.",
+          "accountIndex": 1,
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L170",
+          "basis": "GAP",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L170-L170",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-02.txt#L463-L463",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L28-L28",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L57-L57"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "issues": [
+            {
+              "number": 8,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L45-L51",
+              "rationale": "Order publication epic, including its foundations."
+            },
+            {
+              "number": 10,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "Historical integrated Order proof only. A.2 lines 28 and 57 limit compatibility to immediate downstream decoding. Wider routes and live status remain outside scope."
+            },
+            {
+              "number": 9,
+              "role": "DEPENDENCY",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "The historical #10 proof assignment depends on #9 dispatch."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0020"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 215,
+            "end": 221,
+            "quote": "expiry"
+          },
+          "role": "SUPPORTS",
+          "rationale": "Distinct condition of the same durable recovery check. No execution result supplied.",
+          "scope": "Order HTTP creation acceptance item, expired claims with real MySQL and Kafka.",
+          "accountIndex": 2,
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L170",
+          "basis": "GAP",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L170-L170",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-02.txt#L463-L463",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L28-L28",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L57-L57"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "issues": [
+            {
+              "number": 8,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L45-L51",
+              "rationale": "Order publication epic, including its foundations."
+            },
+            {
+              "number": 10,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "Historical integrated Order proof only. A.2 lines 28 and 57 limit compatibility to immediate downstream decoding. Wider routes and live status remain outside scope."
+            },
+            {
+              "number": 9,
+              "role": "DEPENDENCY",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "The historical #10 proof assignment depends on #9 dispatch."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0020"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 223,
+            "end": 240,
+            "quote": "competing workers"
+          },
+          "role": "SUPPORTS",
+          "rationale": "One separately checkable acceptance condition, without a reported result.",
+          "scope": "Order HTTP creation acceptance item, worker contention with real MySQL and Kafka.",
+          "accountIndex": 0,
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L170",
+          "basis": "GAP",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L170-L170",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-02.txt#L463-L463",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L28-L28",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L57-L57"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "issues": [
+            {
+              "number": 8,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L45-L51",
+              "rationale": "Order publication epic, including its foundations."
+            },
+            {
+              "number": 10,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "Historical integrated Order proof only. A.2 lines 28 and 57 limit compatibility to immediate downstream decoding. Wider routes and live status remain outside scope."
+            },
+            {
+              "number": 9,
+              "role": "DEPENDENCY",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "The historical #10 proof assignment depends on #9 dispatch."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0021"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 242,
+            "end": 257,
+            "quote": "stale callbacks"
+          },
+          "role": "SUPPORTS",
+          "rationale": "One separately checkable acceptance condition, without a reported result.",
+          "scope": "Order HTTP creation acceptance item, late completion with real MySQL and Kafka.",
+          "accountIndex": 0,
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L170",
+          "basis": "GAP",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L170-L170",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-02.txt#L463-L463",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L28-L28",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L57-L57"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "issues": [
+            {
+              "number": 8,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L45-L51",
+              "rationale": "Order publication epic, including its foundations."
+            },
+            {
+              "number": 10,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "Historical integrated Order proof only. A.2 lines 28 and 57 limit compatibility to immediate downstream decoding. Wider routes and live status remain outside scope."
+            },
+            {
+              "number": 9,
+              "role": "DEPENDENCY",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "The historical #10 proof assignment depends on #9 dispatch."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0022"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 262,
+            "end": 309,
+            "quote": "ambiguous duplicate publication with stable IDs"
+          },
+          "role": "SUPPORTS",
+          "rationale": "One separately checkable acceptance condition, without a reported result.",
+          "scope": "Order HTTP creation acceptance item, ambiguous acknowledgements with real MySQL and Kafka.",
+          "accountIndex": 0,
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L170",
+          "basis": "GAP",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L170-L170",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-02.txt#L463-L463",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L28-L28",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L57-L57"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "issues": [
+            {
+              "number": 8,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L45-L51",
+              "rationale": "Order publication epic, including its foundations."
+            },
+            {
+              "number": 10,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "Historical integrated Order proof only. A.2 lines 28 and 57 limit compatibility to immediate downstream decoding. Wider routes and live status remain outside scope."
+            },
+            {
+              "number": 9,
+              "role": "DEPENDENCY",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "The historical #10 proof assignment depends on #9 dispatch."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0023"
+        }
+      ],
+      "rationale": "Part 0 summarises one HTTP acceptance item. Keep the normal trace together and group interruptions by durable retry eligibility. Resource limits, competing claims, stale callbacks and ambiguous duplicate sends each require a distinct assessment. The named test applies throughout."
+    },
+    {
+      "rawId": "RAW-S02-068",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The scenario supplies no diagnosed upstream fault.",
+          "scope": "Order DLT conflicts. Obsolete event, incorrect status, duplicate action and real Payment or Inventory inconsistency remain alternatives.",
+          "accountIndex": 0,
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Reconciliation and replay L176",
+          "basis": "HYPOTHESIS",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L176-L176",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-02.txt#L496-L496"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "issues": [
+            {
+              "number": 11,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L48-L51",
+              "rationale": "Inventory idempotency investigation only. No duplicate outcome or replay authority follows."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0024"
+        }
+      ],
+      "rationale": "One conditional replay path with competing explanations. Inventory is an indirect investigation reference only."
+    }
+  ]
+}

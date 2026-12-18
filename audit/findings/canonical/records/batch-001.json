@@ -1,0 +1,1304 @@
+{
+  "schemaVersion": "1.0.0",
+  "review": "P4-CANDIDATE-1",
+  "records": [
+    {
+      "id": "CAF-0001",
+      "kind": "SAFEGUARD",
+      "assertion": "Order committed lifecycle state and publication intent together.",
+      "components": [
+        "ORDER",
+        "MYSQL"
+      ],
+      "concern": "TRANSACTIONS",
+      "scope": "Local Order writes only. Kafka delivery follows separately.",
+      "significance": "Local commit is the last point where Order can atomically protect both state and intent.",
+      "historical": [
+        {
+          "baseline": "31 October 2026 reconciliation, matrix row 06 (individual change date unspecified) / S02 §1 Phase 0 status matrix L53",
+          "basis": "REMEDIATION",
+          "account": "Ledger reports local atomicity with rollback and relay tests. Publication remains at least once."
+        },
+        {
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S01 December follow-up L8",
+          "basis": "REMEDIATION",
+          "account": "December follow-up carries forward atomic MySQL persistence with component coverage."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "One transaction saves Order and outbox rows.",
+      "consequence": "Rollback protects intent consistency within MySQL. At-least-once relay still permits duplicates.",
+      "links": [
+        {
+          "type": "SUPERSEDES",
+          "scope": "Order local lifecycle intent only. Other publishers, relay delivery and automatic dispatch remain open.",
+          "rationale": "Matrix row 06 at the 31 October reconciliation and the 6 December follow-up each displace both the 9 October Order slice and 13 October original lifecycle issue. Both later accounts assert the same local coupling. No date of first implementation inferred.",
+          "evidence": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/cross-service-architecture&deployment-integration.md#L107-L107",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L4-L9",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L53-L53",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/cross-service-architecture&deployment-integration.md#L8-L10",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L203-L209"
+          ],
+          "accounts": [
+            {
+              "later": 0,
+              "earlier": 0
+            },
+            {
+              "later": 0,
+              "earlier": 1
+            },
+            {
+              "later": 1,
+              "earlier": 0
+            },
+            {
+              "later": 1,
+              "earlier": 1
+            }
+          ],
+          "target": "CAF-0003"
+        }
+      ]
+    },
+    {
+      "id": "CAF-0002",
+      "kind": "DEFICIENCY",
+      "assertion": "Order lacked automatic invocation of the claim-to-relay path.",
+      "components": [
+        "ORDER",
+        "KAFKA"
+      ],
+      "concern": "PUBLICATION",
+      "scope": "Production dispatch after local commit, excluding individual relay methods.",
+      "significance": "Liveness requires someone to initiate work even when every component is functional.",
+      "historical": [
+        {
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S01 December follow-up L8",
+          "basis": "FINDING",
+          "account": "Order lacked automatic invocation of the claim-to-relay path. No production caller bridges pending claims to publication."
+        },
+        {
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L164",
+          "basis": "FINDING",
+          "account": "No production caller connected pending claims to the relay. Committed events might remain undispatched."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "No production caller bridges pending claims to publication.",
+      "consequence": "Committed intent can remain pending."
+    },
+    {
+      "id": "CAF-0003",
+      "kind": "DEFICIENCY",
+      "assertion": "Order lifecycle changes lacked atomic publication intent.",
+      "components": [
+        "ORDER",
+        "KAFKA"
+      ],
+      "concern": "TRANSACTIONS",
+      "scope": "Order slice of the October cross-service finding.",
+      "significance": "The original Order boundary allowed only one side of a lifecycle change to succeed.",
+      "historical": [
+        {
+          "baseline": "9 October 2026 / S01 Stage 3 L107",
+          "basis": "FINDING",
+          "account": "Order lifecycle changes lacked atomic publication intent. Separate DB commit and Kafka send lacked durable coupling."
+        },
+        {
+          "baseline": "13 October 2026 Phase 0 issue, retrospective matrix / S02 §1 Phase 0 status matrix L53",
+          "basis": "FINDING",
+          "account": "The Order ledger identifies lifecycle dual writes before correction."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Separate DB commit and Kafka send lacked durable coupling.",
+      "consequence": "A partial failure could leave downstream consumers unaware."
+    },
+    {
+      "id": "CAF-0004",
+      "kind": "DEFICIENCY",
+      "assertion": "The October audit also reported missing outboxes beyond Order.",
+      "components": [
+        "PLATFORM",
+        "KAFKA"
+      ],
+      "concern": "TRANSACTIONS",
+      "scope": "Remaining publishing boundaries collectively. No assumption of a durable Payment aggregate.",
+      "significance": "A service-specific correction cannot settle durability for other publishers.",
+      "historical": [
+        {
+          "baseline": "9 October 2026 / S01 Stage 3 L107",
+          "basis": "FINDING",
+          "account": "The October audit also reported missing outboxes beyond Order. The audit lacked an equivalent atomicity guarantee for independent database and broker operations."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "The audit lacked an equivalent atomicity guarantee for independent database and broker operations.",
+      "consequence": "Where both writes exist they can diverge.",
+      "uncertainty": "Exact participating writes and later changes unknown."
+    },
+    {
+      "id": "CAF-0005",
+      "kind": "IMPROVEMENT",
+      "assertion": "Introduce durable coupling for publishing services.",
+      "components": [
+        "PLATFORM",
+        "KAFKA"
+      ],
+      "concern": "PUBLICATION",
+      "scope": "Cross-service remedy, allowing equivalent guarantees.",
+      "significance": "Local atomicity and downstream idempotency address different failure windows.",
+      "historical": [
+        {
+          "baseline": "9 October 2026 / S01 Stage 3 L107",
+          "basis": "PROPOSAL",
+          "account": "Introduce durable coupling for publishing services. Store intent with the business change and deduplicate downstream."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Store intent with the business change and deduplicate downstream.",
+      "consequence": "Reduces missed sends at the cost of relay and duplicate handling.",
+      "links": [
+        {
+          "type": "OVERLAPS",
+          "scope": "Outbox remedy",
+          "rationale": "The general improvement allows equivalents. The roadmap depicts one concrete option.",
+          "evidence": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/cross-service-architecture&deployment-integration.md#L107-L107",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:SYSTEM_IMPROVE_ROADMAP.md#L568-L584"
+          ],
+          "target": "CAF-0113"
+        }
+      ]
+    },
+    {
+      "id": "CAF-0006",
+      "kind": "RISK_HYPOTHESIS",
+      "assertion": "A normal fallback return may hide a listener failure.",
+      "components": [
+        "PLATFORM",
+        "KAFKA"
+      ],
+      "concern": "RECOVERY",
+      "scope": "Spring Kafka listener processing across services, excluding producer-only callbacks.",
+      "significance": "Container recovery depends on seeing the listener exception.",
+      "historical": [
+        {
+          "baseline": "9 October 2026 / S01 Stage 3 L110",
+          "basis": "HYPOTHESIS",
+          "account": "A normal fallback return may hide a listener failure. If fallback absorbs the exception the container may see success."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "If fallback absorbs the exception the container may see success.",
+      "consequence": "Container retry and recovery could be bypassed.",
+      "uncertainty": "Trace forced failures through each active profile. Propagation to the error handler would defeat this path. The later Order audit reported processor exceptions propagated without listener fallback to DefaultErrorHandler. Effective profiles and wrappers remained unverified. No platform-wide closure follows.",
+      "links": [
+        {
+          "type": "OVERLAPS",
+          "scope": "Listener failure visibility",
+          "rationale": "The source-level propagation shortfall is the premise for conditional container behaviour.",
+          "evidence": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/cross-service-architecture&deployment-integration.md#L110-L110",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L12-L12",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L76-L76"
+          ],
+          "target": "CAF-0064"
+        }
+      ]
+    },
+    {
+      "id": "CAF-0007",
+      "kind": "IMPROVEMENT",
+      "assertion": "Assign one owner for listener retries.",
+      "components": [
+        "PLATFORM",
+        "KAFKA"
+      ],
+      "concern": "RECOVERY",
+      "scope": "Listener retry ownership and targeted protection of individual dependencies.",
+      "significance": "Multiple retry layers can multiply attempts against the same event.",
+      "historical": [
+        {
+          "baseline": "9 October 2026 / S01 Stage 3 L110",
+          "basis": "PROPOSAL",
+          "account": "Propagate retryable listener errors to one handler and target circuit breakers at individual dependencies."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Propagate retryable listener errors to one handler and target circuit breakers at individual dependencies.",
+      "consequence": "Avoids hidden failures and retry multiplication but requires coordinated policy changes.",
+      "uncertainty": "The later Order audit reported processor exceptions propagated without listener fallback to DefaultErrorHandler. Effective profiles and wrappers remained unverified. No platform-wide closure follows."
+    },
+    {
+      "id": "CAF-0008",
+      "kind": "DEFICIENCY",
+      "assertion": "Request identity lacked a trust basis for public use.",
+      "components": [
+        "PLATFORM"
+      ],
+      "concern": "SECURITY",
+      "scope": "Request user ID at the public boundary only.",
+      "significance": "A request field alone cannot establish the principal for access decisions.",
+      "historical": [
+        {
+          "baseline": "9 October 2026 / S01 Stage 4 L123",
+          "basis": "FINDING",
+          "account": "Request identity lacked a trust basis for public use. Caller input supplies identity without authentication."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Caller input supplies identity without authentication.",
+      "consequence": "A caller could claim another identity."
+    },
+    {
+      "id": "CAF-0009",
+      "kind": "DECISION_QUESTION",
+      "assertion": "When should identity, JWT and authorisation enter scope?",
+      "components": [
+        "PLATFORM"
+      ],
+      "concern": "SECURITY",
+      "scope": "Public access workstream without prescribing a service.",
+      "significance": "Public exposure changes the minimum trust requirements.",
+      "historical": [
+        {
+          "baseline": "9 October 2026 / S01 Stage 4 L123",
+          "basis": "PROPOSAL",
+          "account": "Plan identity and access control before public exposure."
+        },
+        {
+          "baseline": "9 October 2026 / S01 Stage 4 L123",
+          "basis": "DEFERRAL",
+          "account": "Identity work intentionally postponed."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Early enforcement protects principal trust but adds integration cost. Delay limits safe exposure.",
+      "uncertainty": "Public exposure is the trigger. Exact ownership and approval are unknown.",
+      "approval": "PENDING",
+      "links": [
+        {
+          "type": "OVERLAPS",
+          "scope": "JWT and access control",
+          "rationale": "The platform timing question intersects a narrower Gateway responsibility choice.",
+          "evidence": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/cross-service-architecture&deployment-integration.md#L123-L123",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/api-gateway.md#L179-L188"
+          ],
+          "target": "CAF-0083"
+        }
+      ]
+    },
+    {
+      "id": "CAF-0010",
+      "kind": "IMPROVEMENT",
+      "assertion": "Test each concrete event route.",
+      "components": [
+        "PLATFORM",
+        "KAFKA"
+      ],
+      "concern": "TESTING",
+      "scope": "Cross-service T4 acceptance work for routes.",
+      "significance": "A type-safe producer can still conflict with a consumer on the wire.",
+      "historical": [
+        {
+          "baseline": "9 October 2026 / S01 Phase 1 test strategy, T4 L215",
+          "basis": "PROPOSAL",
+          "account": "Test each concrete event route. Use production codecs and check types, topic, aggregate key, correlation and event IDs and version."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Use production codecs and check types, topic, aggregate key, correlation and event IDs and version.",
+      "consequence": "Detects wire drift but needs representative configurations.",
+      "links": [
+        {
+          "type": "OVERLAPS",
+          "scope": "Order event ID and key",
+          "rationale": "Cross-service T4 intersects Order creation at the wire boundary but covers more routes.",
+          "evidence": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/cross-service-architecture&deployment-integration.md#L215-L219",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L170-L170"
+          ],
+          "target": "CAF-0018"
+        },
+        {
+          "type": "OVERLAPS",
+          "scope": "Concrete type round trips",
+          "rationale": "T4 offers a test strategy for the narrower dispatch question.",
+          "evidence": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/cross-service-architecture&deployment-integration.md#L215-L219",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L12-L12"
+          ],
+          "target": "CAF-0069"
+        }
+      ]
+    },
+    {
+      "id": "CAF-0011",
+      "kind": "IMPROVEMENT",
+      "assertion": "Test consumer recovery.",
+      "components": [
+        "PLATFORM",
+        "KAFKA"
+      ],
+      "concern": "TESTING",
+      "scope": "Cross-service T4 acceptance work for recover.",
+      "significance": "Recovery needs a destination and a way back to processing.",
+      "historical": [
+        {
+          "baseline": "9 October 2026 / S01 Phase 1 test strategy, T4 L215",
+          "basis": "PROPOSAL",
+          "account": "Test consumer recovery. Exercise retries, DLT destination and replay."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Exercise retries, DLT destination and replay.",
+      "consequence": "Exposes broken recovery at the cost of failure injection."
+    },
+    {
+      "id": "CAF-0012",
+      "kind": "IMPROVEMENT",
+      "assertion": "Test publisher failure paths.",
+      "components": [
+        "PLATFORM",
+        "KAFKA"
+      ],
+      "concern": "TESTING",
+      "scope": "Cross-service T4 acceptance work for send.",
+      "significance": "A send can succeed despite a lost response.",
+      "historical": [
+        {
+          "baseline": "9 October 2026 / S01 Phase 1 test strategy, T4 L215",
+          "basis": "PROPOSAL",
+          "account": "Test publisher failure paths. After outbox introduction simulate send failure and duplicate publication."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "After outbox introduction simulate send failure and duplicate publication.",
+      "consequence": "Exposes duplicate handling limits but requires controlled broker faults.",
+      "links": [
+        {
+          "type": "OVERLAPS",
+          "scope": "Duplicate sends",
+          "rationale": "T4 proposes broad simulation. Order specifies ambiguous acknowledgement identity proof.",
+          "evidence": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/cross-service-architecture&deployment-integration.md#L215-L219",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L170-L170"
+          ],
+          "target": "CAF-0023"
+        }
+      ]
+    },
+    {
+      "id": "CAF-0013",
+      "kind": "SAFEGUARD",
+      "assertion": "Order bounded claim acquisition.",
+      "components": [
+        "ORDER",
+        "KAFKA"
+      ],
+      "concern": "CONCURRENCY",
+      "scope": "Order outbox claim service only.",
+      "significance": "Batch limits determine the work acquired per transaction.",
+      "historical": [
+        {
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L164",
+          "basis": "OBSERVATION",
+          "account": "Order bounded claim acquisition. The claim service limits the batch."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "The claim service limits the batch.",
+      "consequence": "Restricts one acquisition, without limiting all concurrent sends."
+    },
+    {
+      "id": "CAF-0014",
+      "kind": "SAFEGUARD",
+      "assertion": "Order could publish an already claimed event.",
+      "components": [
+        "ORDER",
+        "KAFKA"
+      ],
+      "concern": "PUBLICATION",
+      "scope": "Order outbox relay for supplied claims only.",
+      "significance": "Relay capability is a prerequisite for forwarding claimed work.",
+      "historical": [
+        {
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L164",
+          "basis": "OBSERVATION",
+          "account": "Order could publish an already claimed event. The relay sends a supplied claim."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "The relay sends a supplied claim.",
+      "consequence": "Enables forwarding but initiates no polling."
+    },
+    {
+      "id": "CAF-0015",
+      "kind": "SAFEGUARD",
+      "assertion": "Order fenced publication callbacks.",
+      "components": [
+        "ORDER",
+        "KAFKA"
+      ],
+      "concern": "CONCURRENCY",
+      "scope": "Order outbox publication state updates only.",
+      "significance": "Lease turnover changes which worker can safely update publication state.",
+      "historical": [
+        {
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L164",
+          "basis": "OBSERVATION",
+          "account": "Order fenced publication callbacks. Claim tokens gate both acknowledgement and failure updates."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Claim tokens gate both acknowledgement and failure updates.",
+      "consequence": "Restricts stale writes without preventing duplicate sends.",
+      "links": [
+        {
+          "type": "QUALIFIES",
+          "scope": "Order callback handling",
+          "rationale": "December relay fencing limits generalisation of the earlier claim. No equivalence of all send paths demonstrated.",
+          "evidence": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L164-L166",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L75-L75"
+          ],
+          "target": "CAF-0060"
+        }
+      ]
+    },
+    {
+      "id": "CAF-0016",
+      "kind": "SAFEGUARD",
+      "assertion": "Order scheduled expired lease recovery.",
+      "components": [
+        "ORDER",
+        "KAFKA"
+      ],
+      "concern": "RECOVERY",
+      "scope": "Order outbox expired lease scheduler only.",
+      "significance": "A crashed worker may leave claimed rows inaccessible until expiry.",
+      "historical": [
+        {
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L164",
+          "basis": "OBSERVATION",
+          "account": "Order scheduled expired lease recovery. A scheduler invokes recovery for expired claims."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "A scheduler invokes recovery for expired claims.",
+      "consequence": "Abandoned work can return to eligibility. Dispatch still needs a caller."
+    },
+    {
+      "id": "CAF-0017",
+      "kind": "VERIFICATION_GAP",
+      "assertion": "The reported dispatch stall lacked runtime reproduction.",
+      "components": [
+        "ORDER",
+        "KAFKA"
+      ],
+      "concern": "PUBLICATION",
+      "scope": "Stall observation under normal operation.",
+      "significance": "A possible backlog and an observed backlog require different evidence.",
+      "historical": [
+        {
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L164",
+          "basis": "GAP",
+          "account": "The reported dispatch stall lacked runtime reproduction."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Cannot conclude that a deployed backlog accumulated.",
+      "uncertainty": "Observe pending rows and broker records over a bounded window after HTTP creation with revision and environment recorded."
+    },
+    {
+      "id": "CAF-0018",
+      "kind": "VERIFICATION_GAP",
+      "assertion": "Integrated automatic Order publication with correct identity, routing and transaction sequencing remained unproved.",
+      "components": [
+        "ORDER",
+        "MYSQL",
+        "KAFKA"
+      ],
+      "concern": "TESTING",
+      "scope": "Normal HTTP creation through production wiring with real MySQL and Kafka.",
+      "significance": "One trace must connect the committed claim to the same event on the correct partition and its acknowledged publication state.",
+      "historical": [
+        {
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L164",
+          "basis": "GAP",
+          "account": "Integrated automatic Order publication remained unproved."
+        },
+        {
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L170",
+          "basis": "GAP",
+          "account": "The named creation test still requires the real integrated path."
+        },
+        {
+          "baseline": "6 December 2026, 6e8adc332dc6b2ec396f3f3d362e8d4b78878998 / S12 Transactional Outbox L563",
+          "basis": "GAP",
+          "account": "The December roadmap still tracks automatic publication through the existing creation test."
+        },
+        {
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L170",
+          "basis": "GAP",
+          "account": "Integrated evidence for identity and routing remained outstanding."
+        },
+        {
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L170",
+          "basis": "GAP",
+          "account": "Integrated evidence for commit ordering remained outstanding."
+        },
+        {
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L170",
+          "basis": "GAP",
+          "account": "Integrated evidence for acknowledgement handling remained outstanding."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Separate component results cannot show per-order routing, identity preservation, release of the claim transaction before broker I/O or acknowledgement-driven persistence.",
+      "uncertainty": "Run createOrder_shouldPublishOrderCreatedEvent through normal HTTP creation with real MySQL and Kafka. Trace claim commit before automatic send, compare the original event ID and order ID partition key, and correlate broker acknowledgement with the durable state update.",
+      "links": [
+        {
+          "type": "DEPENDS_ON",
+          "scope": "Positive demonstration of automatic dispatch",
+          "rationale": "The missing invocation has to be supplied for the positive path to pass. The proof assignment depends on implementation.",
+          "evidence": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L164-L166",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L170-L170",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L46-L47"
+          ],
+          "target": "CAF-0002"
+        }
+      ]
+    },
+    {
+      "id": "CAF-0019",
+      "kind": "VERIFICATION_GAP",
+      "assertion": "Integrated evidence for publication limits remained outstanding.",
+      "components": [
+        "ORDER",
+        "MYSQL",
+        "KAFKA"
+      ],
+      "concern": "TESTING",
+      "scope": "Order HTTP creation acceptance item, publication limits with real MySQL and Kafka.",
+      "significance": "Unbounded outstanding work can exhaust publisher resources.",
+      "historical": [
+        {
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L170",
+          "basis": "GAP",
+          "account": "Integrated evidence for publication limits remained outstanding."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "No integrated assurance of bounded resource use.",
+      "uncertainty": "Measure claimed batch and in-flight maxima under load through production wiring."
+    },
+    {
+      "id": "CAF-0020",
+      "kind": "VERIFICATION_GAP",
+      "assertion": "Durable recovery and retry eligibility for unpublished Order intent remained unproved.",
+      "components": [
+        "ORDER",
+        "MYSQL",
+        "KAFKA"
+      ],
+      "concern": "TESTING",
+      "scope": "HTTP creation through production wiring with real MySQL and Kafka across failed sends, restart and lease expiry.",
+      "significance": "Committed work can be stranded if recovery depends on a live worker or a successful first attempt.",
+      "historical": [
+        {
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L170",
+          "basis": "GAP",
+          "account": "Integrated evidence for send failure remained outstanding."
+        },
+        {
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L170",
+          "basis": "GAP",
+          "account": "Integrated evidence for restart recovery remained outstanding."
+        },
+        {
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L170",
+          "basis": "GAP",
+          "account": "Integrated evidence for expired claims remained outstanding."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Progress of pending work after interruption cannot be inferred from normal publication.",
+      "uncertainty": "Fail a send and check unpublished state and retry eligibility. Restart with pending work and verify resumption. Expire an abandoned lease and verify reclamation and retry."
+    },
+    {
+      "id": "CAF-0021",
+      "kind": "VERIFICATION_GAP",
+      "assertion": "Integrated evidence for worker contention remained outstanding.",
+      "components": [
+        "ORDER",
+        "MYSQL",
+        "KAFKA"
+      ],
+      "concern": "TESTING",
+      "scope": "Order HTTP creation acceptance item, worker contention with real MySQL and Kafka.",
+      "significance": "Parallel claimers can attempt to own the same row.",
+      "historical": [
+        {
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L170",
+          "basis": "GAP",
+          "account": "Integrated evidence for worker contention remained outstanding."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "No integrated assurance of exclusive claim ownership.",
+      "uncertainty": "Coordinate competing claim attempts and compare ownership through production wiring."
+    },
+    {
+      "id": "CAF-0022",
+      "kind": "VERIFICATION_GAP",
+      "assertion": "Integrated evidence for late completion remained outstanding.",
+      "components": [
+        "ORDER",
+        "MYSQL",
+        "KAFKA"
+      ],
+      "concern": "TESTING",
+      "scope": "Order HTTP creation acceptance item, late completion with real MySQL and Kafka.",
+      "significance": "A late completion can race with a replacement worker.",
+      "historical": [
+        {
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L170",
+          "basis": "GAP",
+          "account": "Integrated evidence for late completion remained outstanding."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "No integrated assurance of rejection of stale updates.",
+      "uncertainty": "Deliver stale callbacks after reclamation and check token fencing through production wiring."
+    },
+    {
+      "id": "CAF-0023",
+      "kind": "VERIFICATION_GAP",
+      "assertion": "Integrated evidence for ambiguous acknowledgements remained outstanding.",
+      "components": [
+        "ORDER",
+        "MYSQL",
+        "KAFKA"
+      ],
+      "concern": "TESTING",
+      "scope": "Order HTTP creation acceptance item, ambiguous acknowledgements with real MySQL and Kafka.",
+      "significance": "Consumers need stable identity when the send outcome is uncertain.",
+      "historical": [
+        {
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L170",
+          "basis": "GAP",
+          "account": "Integrated evidence for ambiguous acknowledgements remained outstanding."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "No integrated assurance of identity preservation under ambiguity.",
+      "uncertainty": "Lose an acknowledgement and compare event IDs across duplicate sends through production wiring."
+    },
+    {
+      "id": "CAF-0024",
+      "kind": "RISK_HYPOTHESIS",
+      "assertion": "Unchanged replay could reproduce a terminal contradiction.",
+      "components": [
+        "ORDER"
+      ],
+      "concern": "RECOVERY",
+      "scope": "Order DLT conflicts. Obsolete event, incorrect status, duplicate action and real Payment or Inventory inconsistency remain alternatives.",
+      "significance": "A terminal state alone cannot explain a conflicting event.",
+      "historical": [
+        {
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Reconciliation and replay L176",
+          "basis": "HYPOTHESIS",
+          "account": "Unchanged replay could reproduce a terminal contradiction. If the conflicting input and terminal state persist, the same transition guard may reject again."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "If the conflicting input and terminal state persist, the same transition guard may reject again.",
+      "consequence": "Blind replay may cycle without repairing the underlying discrepancy.",
+      "uncertainty": "Compare causal history and replay under identical conditions. A valid transition under unchanged premises would rebut recurrence."
+    },
+    {
+      "id": "CAF-0025",
+      "kind": "RISK_HYPOTHESIS",
+      "assertion": "Future Payment completion could be invisible to Order.",
+      "components": [
+        "PAYMENT",
+        "KAFKA",
+        "ORDER"
+      ],
+      "concern": "PUBLICATION",
+      "scope": "Only after durable Payment state exists.",
+      "significance": "Payment owns its outcome while Order depends on notification of that outcome.",
+      "historical": [
+        {
+          "baseline": "Phase 0 audit (undated) / S03 §16 — Database / Event Consistency L969",
+          "basis": "HYPOTHESIS",
+          "account": "Future Payment completion could be invisible to Order. If the Payment commit succeeds and PaymentCompletedEvent publication fails without recovery, Order misses completion."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "If the Payment commit succeeds and PaymentCompletedEvent publication fails without recovery, Order misses completion.",
+      "consequence": "Order may remain unaware of a completed payment.",
+      "uncertainty": "Demonstrate durable retry and eventual receipt after an injected failed send to refute loss. No occurrence established."
+    },
+    {
+      "id": "CAF-0026",
+      "kind": "IMPROVEMENT",
+      "assertion": "Test duplicate event ID.",
+      "components": [
+        "PAYMENT"
+      ],
+      "concern": "IDEMPOTENCY",
+      "scope": "Payment Priority 11, duplicate event ID.",
+      "significance": "A repeated event should not repeat the same payment effect.",
+      "historical": [
+        {
+          "baseline": "Phase 0 audit (undated) / S03 §33 — Phase 1 Priority Order L1783",
+          "basis": "PROPOSAL",
+          "account": "Test duplicate event ID. Redeliver the same ID."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Redeliver the same ID.",
+      "consequence": "Could expose claim errors but requires repeatable delivery."
+    },
+    {
+      "id": "CAF-0027",
+      "kind": "IMPROVEMENT",
+      "assertion": "Test Payment business uniqueness for distinct event IDs on one order.",
+      "components": [
+        "PAYMENT"
+      ],
+      "concern": "IDEMPOTENCY",
+      "scope": "Priority 11 logical payment effects across distinct claims for the same order.",
+      "significance": "Delivery identity and order identity have different cardinality.",
+      "historical": [
+        {
+          "baseline": "Phase 0 audit (undated) / S03 §33 — Phase 1 Priority Order L1783",
+          "basis": "PROPOSAL",
+          "account": "Test different IDs for one order. Process distinct IDs for one order."
+        },
+        {
+          "baseline": "Phase 0 audit (undated) / S03 §33 — Phase 1 Priority Order L1783",
+          "basis": "PROPOSAL",
+          "account": "Test Payment business invariant. Check the business uniqueness rule."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Process different event IDs for one order and check the agreed invariant of at most one logical successful payment.",
+      "consequence": "This could expose duplicate charges despite event deduplication. It needs multiple fixtures and an agreed business rule."
+    },
+    {
+      "id": "CAF-0028",
+      "kind": "IMPROVEMENT",
+      "assertion": "Test Payment transitions.",
+      "components": [
+        "PAYMENT"
+      ],
+      "concern": "STATE",
+      "scope": "Payment Priority 11, Payment transitions.",
+      "significance": "State guards determine which outcomes are legal.",
+      "historical": [
+        {
+          "baseline": "Phase 0 audit (undated) / S03 §33 — Phase 1 Priority Order L1783",
+          "basis": "PROPOSAL",
+          "account": "Test Payment transitions. Exercise valid and invalid transitions."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Exercise valid and invalid transitions.",
+      "consequence": "Could expose state errors but requires a transition matrix."
+    },
+    {
+      "id": "CAF-0029",
+      "kind": "IMPROVEMENT",
+      "assertion": "Test pre-commit failure.",
+      "components": [
+        "PAYMENT"
+      ],
+      "concern": "TRANSACTIONS",
+      "scope": "Payment Priority 11, pre-commit failure.",
+      "significance": "Rollback determines whether failed work can be retried.",
+      "historical": [
+        {
+          "baseline": "Phase 0 audit (undated) / S03 §33 — Phase 1 Priority Order L1783",
+          "basis": "PROPOSAL",
+          "account": "Test pre-commit failure. Inject failure before commit."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Inject failure before commit.",
+      "consequence": "Could expose partial writes but requires transaction instrumentation."
+    },
+    {
+      "id": "CAF-0030",
+      "kind": "IMPROVEMENT",
+      "assertion": "Test post-provider failure.",
+      "components": [
+        "PAYMENT"
+      ],
+      "concern": "RECOVERY",
+      "scope": "Payment Priority 11, post-provider failure.",
+      "significance": "Database rollback cannot undo an external effect.",
+      "historical": [
+        {
+          "baseline": "Phase 0 audit (undated) / S03 §33 — Phase 1 Priority Order L1783",
+          "basis": "PROPOSAL",
+          "account": "Test post-provider failure. Fail after the external operation."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Fail after the external operation.",
+      "consequence": "Could expose unsafe external retries but requires a controlled provider double."
+    },
+    {
+      "id": "CAF-0031",
+      "kind": "IMPROVEMENT",
+      "assertion": "Test Kafka retry.",
+      "components": [
+        "PAYMENT",
+        "KAFKA"
+      ],
+      "concern": "DELIVERY",
+      "scope": "Payment Priority 11, Kafka retry.",
+      "significance": "Delivery attempts depend on how the listener surfaces failures.",
+      "historical": [
+        {
+          "baseline": "Phase 0 audit (undated) / S03 §33 — Phase 1 Priority Order L1783",
+          "basis": "PROPOSAL",
+          "account": "Test Kafka retry. Exercise transient retry."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Exercise transient retry.",
+      "consequence": "Could expose lost retry eligibility but requires broker coordination."
+    },
+    {
+      "id": "CAF-0032",
+      "kind": "IMPROVEMENT",
+      "assertion": "Test DLT recovery.",
+      "components": [
+        "PAYMENT",
+        "KAFKA"
+      ],
+      "concern": "RECOVERY",
+      "scope": "Payment Priority 11, DLT recovery.",
+      "significance": "Recovery must preserve failed input for investigation.",
+      "historical": [
+        {
+          "baseline": "Phase 0 audit (undated) / S03 §33 — Phase 1 Priority Order L1783",
+          "basis": "PROPOSAL",
+          "account": "Test DLT recovery. Exercise dead-letter routing and recovery."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Exercise dead-letter routing and recovery.",
+      "consequence": "Could expose recovery gaps but requires failure topics."
+    },
+    {
+      "id": "CAF-0033",
+      "kind": "IMPROVEMENT",
+      "assertion": "Test outbox publication.",
+      "components": [
+        "PAYMENT",
+        "KAFKA"
+      ],
+      "concern": "PUBLICATION",
+      "scope": "Payment Priority 11, outbox publication.",
+      "significance": "A committed result still needs a reliable publication path.",
+      "historical": [
+        {
+          "baseline": "Phase 0 audit (undated) / S03 §33 — Phase 1 Priority Order L1783",
+          "basis": "PROPOSAL",
+          "account": "Test outbox publication. Observe publication from persisted intent."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Observe publication from persisted intent.",
+      "consequence": "Could expose missed sends but requires persistent fixtures."
+    },
+    {
+      "id": "CAF-0034",
+      "kind": "IMPROVEMENT",
+      "assertion": "Test concurrent duplicates.",
+      "components": [
+        "PAYMENT",
+        "KAFKA"
+      ],
+      "concern": "CONCURRENCY",
+      "scope": "Payment Priority 11, concurrent duplicates.",
+      "significance": "Sequential deduplication does not establish concurrent safety.",
+      "historical": [
+        {
+          "baseline": "Phase 0 audit (undated) / S03 §33 — Phase 1 Priority Order L1783",
+          "basis": "PROPOSAL",
+          "account": "Test concurrent duplicates. Coordinate simultaneous duplicate deliveries."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Coordinate simultaneous duplicate deliveries.",
+      "consequence": "Could expose claim races but requires deterministic worker control."
+    },
+    {
+      "id": "CAF-0035",
+      "kind": "DECISION_QUESTION",
+      "assertion": "Include a real provider in initial Phase 1 or defer it?",
+      "components": [
+        "PAYMENT"
+      ],
+      "concern": "GOVERNANCE",
+      "scope": "Payment refactoring only.",
+      "significance": "External side effects introduce independent recovery requirements.",
+      "historical": [
+        {
+          "baseline": "Phase 0 audit (undated) / S03 §7 — External Payment Side Effects Require Stronger Idempotency L564",
+          "basis": "PROPOSAL",
+          "account": "Limit initial refactoring to work independent of a real provider."
+        },
+        {
+          "baseline": "Phase 0 audit (undated) / S03 §7 — External Payment Side Effects Require Stronger Idempotency L564",
+          "basis": "DEFERRAL",
+          "account": "No provider required during the initial refactor."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Early integration exposes real constraints but increases initial complexity. Deferral postpones provider evidence.",
+      "uncertainty": "Initial refactoring scope governs. Future provider requirements remain unknown.",
+      "approval": "PENDING"
+    },
+    {
+      "id": "CAF-0036",
+      "kind": "SAFEGUARD",
+      "assertion": "Inventory had an InventoryItem aggregate.",
+      "components": [
+        "INVENTORY"
+      ],
+      "concern": "STATE",
+      "scope": "Inventory Phase 0 summary, a real `InventoryItem` aggregate.",
+      "significance": "Stock rules need a domain owner.",
+      "historical": [
+        {
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 1. Executive Summary L9",
+          "basis": "OBSERVATION",
+          "account": "Inventory had an InventoryItem aggregate. The domain groups stock state in an aggregate."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "The domain groups stock state in an aggregate.",
+      "consequence": "Gives stock invariants an owner without proving enforcement."
+    },
+    {
+      "id": "CAF-0037",
+      "kind": "SAFEGUARD",
+      "assertion": "Inventory encapsulated reservation behaviour.",
+      "components": [
+        "INVENTORY"
+      ],
+      "concern": "STATE",
+      "scope": "Inventory Phase 0 summary, encapsulated stock reservation behaviour.",
+      "significance": "Encapsulation determines where reservation invariants can be enforced.",
+      "historical": [
+        {
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 1. Executive Summary L9",
+          "basis": "OBSERVATION",
+          "account": "Inventory encapsulated reservation behaviour. Reservation changes pass through domain behaviour."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Reservation changes pass through domain behaviour.",
+      "consequence": "Localises mutation rules without establishing uniqueness across events."
+    },
+    {
+      "id": "CAF-0038",
+      "kind": "SAFEGUARD",
+      "assertion": "Inventory used transactional stock mutation.",
+      "components": [
+        "INVENTORY"
+      ],
+      "concern": "TRANSACTIONS",
+      "scope": "Inventory Phase 0 summary, transactional mutation.",
+      "significance": "A failed reservation needs a local rollback boundary.",
+      "historical": [
+        {
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 1. Executive Summary L9",
+          "basis": "OBSERVATION",
+          "account": "Inventory used transactional stock mutation. A transaction bounds stock changes."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "A transaction bounds stock changes.",
+      "consequence": "Supports local rollback without proving marker participation."
+    }
+  ]
+}

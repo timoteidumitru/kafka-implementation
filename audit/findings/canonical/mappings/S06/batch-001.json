@@ -1,0 +1,730 @@
+{
+  "schemaVersion": "1.0.0",
+  "review": "P4-CANDIDATE-1",
+  "coverage": [
+    {
+      "rawId": "RAW-S06-002",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "PART",
+            "index": 0
+          },
+          "role": "SUPPORTS",
+          "rationale": "Local database lifecycle only.",
+          "scope": "8 October local deployment. Local database lifecycle only.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "FINDING",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L12-L12",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-06.txt#L49-L49"
+          ],
+          "strength": "DIRECT",
+          "dependence": "DERIVED",
+          "gaps": [
+            "ME-05"
+          ],
+          "origins": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L50-L50"
+          ],
+          "target": "CAF-0055"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 74,
+            "end": 121,
+            "quote": "Notification subscribes to obsolete topic names"
+          },
+          "role": "SUPPORTS",
+          "rationale": "INF-19 concerns subscription configuration.",
+          "scope": "8 October local deployment. INF-19 concerns subscription configuration.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "FINDING",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L12-L12",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-06.txt#L49-L49"
+          ],
+          "strength": "DIRECT",
+          "dependence": "DERIVED",
+          "gaps": [
+            "ME-05"
+          ],
+          "origins": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L73-L73"
+          ],
+          "target": "CAF-0056"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 126,
+            "end": 164,
+            "quote": "sends failures to an unprovisioned DLQ"
+          },
+          "role": "SUPPORTS",
+          "rationale": "INF-20 concerns the manual fallback destination.",
+          "scope": "8 October local deployment. INF-20 concerns the manual fallback destination.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "FINDING",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L12-L12",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-06.txt#L49-L49"
+          ],
+          "strength": "DIRECT",
+          "dependence": "DERIVED",
+          "gaps": [
+            "ME-05"
+          ],
+          "origins": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L74-L74"
+          ],
+          "target": "CAF-0057"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 2
+          },
+          "role": "SUPPORTS",
+          "rationale": "Order consumer only. The payment DLT is shared.",
+          "scope": "8 October local deployment. Order consumer only. The payment DLT is shared.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "FINDING",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L12-L12",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-06.txt#L49-L49"
+          ],
+          "strength": "DIRECT",
+          "dependence": "DERIVED",
+          "gaps": [
+            "ME-05"
+          ],
+          "origins": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L95-L95"
+          ],
+          "target": "CAF-0058"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 2
+          },
+          "role": "SUPPORTS",
+          "rationale": "Inventory consumer only. The payment DLT is shared.",
+          "scope": "8 October local deployment. Inventory consumer only. The payment DLT is shared.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "FINDING",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L12-L12",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-06.txt#L49-L49"
+          ],
+          "strength": "DIRECT",
+          "dependence": "DERIVED",
+          "gaps": [
+            "ME-05"
+          ],
+          "origins": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L170-L170"
+          ],
+          "target": "CAF-0059"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 3
+          },
+          "role": "SUPPORTS",
+          "rationale": "Order producer in INF-21.",
+          "scope": "8 October local deployment. Order producer in INF-21.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "FINDING",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L12-L12",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-06.txt#L49-L49"
+          ],
+          "strength": "DIRECT",
+          "dependence": "DERIVED",
+          "gaps": [
+            "ME-05"
+          ],
+          "origins": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L75-L75"
+          ],
+          "target": "CAF-0060"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 3
+          },
+          "role": "SUPPORTS",
+          "rationale": "Payment producer in INF-21.",
+          "scope": "8 October local deployment. Payment producer in INF-21.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "FINDING",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L12-L12",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-06.txt#L49-L49"
+          ],
+          "strength": "DIRECT",
+          "dependence": "DERIVED",
+          "gaps": [
+            "ME-05"
+          ],
+          "origins": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L75-L75"
+          ],
+          "target": "CAF-0061"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 3
+          },
+          "role": "SUPPORTS",
+          "rationale": "Inventory producer in INF-21.",
+          "scope": "8 October local deployment. Inventory producer in INF-21.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "FINDING",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L12-L12",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-06.txt#L49-L49"
+          ],
+          "strength": "DIRECT",
+          "dependence": "DERIVED",
+          "gaps": [
+            "ME-05"
+          ],
+          "origins": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L75-L75"
+          ],
+          "target": "CAF-0062"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 3
+          },
+          "role": "SUPPORTS",
+          "rationale": "Notification fallback only.",
+          "scope": "8 October local deployment. Notification fallback only.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "FINDING",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L12-L12",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-06.txt#L49-L49"
+          ],
+          "strength": "DIRECT",
+          "dependence": "DERIVED",
+          "gaps": [
+            "ME-05"
+          ],
+          "origins": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L75-L75"
+          ],
+          "target": "CAF-0063"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 4
+          },
+          "role": "SUPPORTS",
+          "rationale": "Listener side of the mixed summary. INF-22 gives an Order example. The audit rates the consequence R. Only the described return behaviour grounds a propagation shortfall.",
+          "scope": "Processing failures only. The Order example is one listener path.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "FINDING",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L12-L12",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-06.txt#L49-L49",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L15-L22"
+          ],
+          "strength": "DIRECT",
+          "dependence": "DERIVED",
+          "gaps": [
+            "ME-05"
+          ],
+          "origins": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L76-L76"
+          ],
+          "target": "CAF-0064"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 4
+          },
+          "role": "SUPPORTS",
+          "rationale": "Publication clause only, grounded in INF-31. The audit rates the consequence R. Only the described return behaviour grounds a propagation shortfall.",
+          "scope": "Publication failures only. The Inventory example is one producer path.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "FINDING",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L12-L12",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-06.txt#L49-L49",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L15-L22"
+          ],
+          "strength": "DIRECT",
+          "dependence": "DERIVED",
+          "gaps": [
+            "ME-05"
+          ],
+          "origins": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L85-L85"
+          ],
+          "target": "CAF-0065"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 5
+          },
+          "role": "SUPPORTS",
+          "rationale": "The modal clause and final caveat limit the summary finding.",
+          "scope": "Custom map construction only.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "HYPOTHESIS",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L12-L12",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-06.txt#L49-L49"
+          ],
+          "strength": "DIRECT",
+          "dependence": "DERIVED",
+          "gaps": [
+            "ME-05"
+          ],
+          "origins": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L94-L94"
+          ],
+          "target": "CAF-0066"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 6
+          },
+          "role": "SUPPORTS",
+          "rationale": "Database permissions, without any claim of observed cross-service reads.",
+          "scope": "8 October local deployment. Database permissions, without any claim of observed cross-service reads.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "FINDING",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L12-L12",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-06.txt#L49-L49"
+          ],
+          "strength": "DIRECT",
+          "dependence": "DERIVED",
+          "gaps": [
+            "ME-05"
+          ],
+          "origins": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L51-L51"
+          ],
+          "target": "CAF-0067"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 497,
+            "end": 540,
+            "quote": "serialization/type dispatch is inconsistent"
+          },
+          "role": "SUPPORTS",
+          "rationale": "INF-38 describes wire settings across services.",
+          "scope": "8 October local deployment. INF-38 describes wire settings across services.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "FINDING",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L12-L12",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-06.txt#L49-L49"
+          ],
+          "strength": "DIRECT",
+          "dependence": "DERIVED",
+          "gaps": [
+            "ME-05"
+          ],
+          "origins": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L97-L99"
+          ],
+          "target": "CAF-0068"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 545,
+            "end": 577,
+            "quote": "needs an actual integration test"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The concluding test requirement qualifies the finding. INF-40 specifies the missing proof.",
+          "scope": "Serializer to consumer subtype selection.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "GAP",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L12-L12",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-06.txt#L49-L49"
+          ],
+          "strength": "DIRECT",
+          "dependence": "DERIVED",
+          "gaps": [
+            "ME-05"
+          ],
+          "origins": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L97-L99"
+          ],
+          "target": "CAF-0069"
+        }
+      ],
+      "rationale": "Part 0 covers storage, 1 splits subscription from failure destination, 2 separates consumers, 3 shares an omission across producers, 4 separates listener and publisher, 5 is conditional, 6 covers access and 7 separates contract from proof. Part 8 limits every inference to audit evidence."
+    },
+    {
+      "rawId": "RAW-S06-003",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The source frames this choice. Approval remains unknown.",
+          "scope": "Single broker and database server, Docker-internal plaintext and static discovery.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L14",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L14-L14",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-06.txt#L50-L50"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-03"
+          ],
+          "target": "CAF-0070"
+        }
+      ],
+      "rationale": "Both parts define one environment classification rule. Single broker, one MySQL server, internal plaintext and static discovery are examples with shared conditions."
+    },
+    {
+      "rawId": "RAW-S06-038",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "PART",
+            "index": 0
+          },
+          "role": "SUPPORTS",
+          "rationale": "INF-22 supplies the Order instance behind the summary, without an offset trace. The later Order propagation correction limits this interpretation to the earlier concern. Effective profiles remain open. The audit rates the consequence R. Only the described return behaviour grounds a propagation shortfall.",
+          "scope": "Order listener under the audited fallback configuration only.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 B. Kafka topic topology, publishing and error paths L76",
+          "basis": "HYPOTHESIS",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L76-L76",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-06.txt#L85-L85",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L55-L56",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L157-L157",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L182-L186",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L15-L22"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-05"
+          ],
+          "target": "CAF-0071"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 1
+          },
+          "role": "SUPPORTS",
+          "rationale": "The FIX clause proposes an action alongside a conditional risk. The later Order propagation correction limits this interpretation to the earlier concern. Effective profiles remain open.",
+          "scope": "Order fallback and offsets.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 B. Kafka topic topology, publishing and error paths L76",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L76-L76",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-06.txt#L85-L85",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L55-L56",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L157-L157",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L182-L186"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-05"
+          ],
+          "target": "CAF-0072"
+        }
+      ],
+      "rationale": "Separate the Order-specific return path and proposed Spring Kafka recovery from the general listener hypothesis. The offset check is an explicit condition of the remedy."
+    },
+    {
+      "rawId": "RAW-S06-122",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 22,
+            "end": 27,
+            "quote": "KRaft"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The timing direction proposes a scope boundary. Its historical postponement is recorded separately.",
+          "scope": "KRaft in P1-17.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Ordered Phase 1 plan L261",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L261-L261",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-06.txt#L169-L169"
+          ],
+          "strength": "INDIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-03"
+          ],
+          "target": "CAF-0073"
+        },
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "DOCUMENTS_DEFERRAL",
+          "rationale": "P1-17 marks the entire list LATER. The option slice in the proposal identifies the member to which the common condition applies.",
+          "scope": "KRaft in P1-17.",
+          "accountIndex": 1,
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Ordered Phase 1 plan L261",
+          "basis": "DEFERRAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L261-L261",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-06.txt#L169-L169"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "scopeOfChange": "October P1-17 delays this option without changing other options or establishing an earlier deadline.",
+          "gaps": [
+            "ME-03"
+          ],
+          "target": "CAF-0073"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 29,
+            "end": 31,
+            "quote": "HA"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The timing direction proposes a scope boundary. Its historical postponement is recorded separately.",
+          "scope": "HA in P1-17.",
+          "accountIndex": 2,
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Ordered Phase 1 plan L261",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L261-L261",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-06.txt#L169-L169"
+          ],
+          "strength": "INDIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-03"
+          ],
+          "target": "CAF-0073"
+        },
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "DOCUMENTS_DEFERRAL",
+          "rationale": "P1-17 marks the entire list LATER. The option slice in the proposal identifies the member to which the common condition applies.",
+          "scope": "HA in P1-17.",
+          "accountIndex": 3,
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Ordered Phase 1 plan L261",
+          "basis": "DEFERRAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L261-L261",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-06.txt#L169-L169"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "scopeOfChange": "October P1-17 delays this option without changing other options or establishing an earlier deadline.",
+          "gaps": [
+            "ME-03"
+          ],
+          "target": "CAF-0073"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 33,
+            "end": 36,
+            "quote": "TLS"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The timing direction proposes a scope boundary. Its historical postponement is recorded separately.",
+          "scope": "TLS in P1-17.",
+          "accountIndex": 4,
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Ordered Phase 1 plan L261",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L261-L261",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-06.txt#L169-L169"
+          ],
+          "strength": "INDIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-03"
+          ],
+          "target": "CAF-0073"
+        },
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "DOCUMENTS_DEFERRAL",
+          "rationale": "P1-17 marks the entire list LATER. The option slice in the proposal identifies the member to which the common condition applies.",
+          "scope": "TLS in P1-17.",
+          "accountIndex": 5,
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Ordered Phase 1 plan L261",
+          "basis": "DEFERRAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L261-L261",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-06.txt#L169-L169"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "scopeOfChange": "October P1-17 delays this option without changing other options or establishing an earlier deadline.",
+          "gaps": [
+            "ME-03"
+          ],
+          "target": "CAF-0073"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 38,
+            "end": 55,
+            "quote": "managed databases"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The timing direction proposes a scope boundary. Its historical postponement is recorded separately.",
+          "scope": "managed databases in P1-17.",
+          "accountIndex": 6,
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Ordered Phase 1 plan L261",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L261-L261",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-06.txt#L169-L169"
+          ],
+          "strength": "INDIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-03"
+          ],
+          "target": "CAF-0073"
+        },
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "DOCUMENTS_DEFERRAL",
+          "rationale": "P1-17 marks the entire list LATER. The option slice in the proposal identifies the member to which the common condition applies.",
+          "scope": "managed databases in P1-17.",
+          "accountIndex": 7,
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Ordered Phase 1 plan L261",
+          "basis": "DEFERRAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L261-L261",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-06.txt#L169-L169"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "scopeOfChange": "October P1-17 delays this option without changing other options or establishing an earlier deadline.",
+          "gaps": [
+            "ME-03"
+          ],
+          "target": "CAF-0073"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 57,
+            "end": 81,
+            "quote": "production orchestration"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The timing direction proposes a scope boundary. Its historical postponement is recorded separately.",
+          "scope": "production orchestration in P1-17.",
+          "accountIndex": 8,
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Ordered Phase 1 plan L261",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L261-L261",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-06.txt#L169-L169"
+          ],
+          "strength": "INDIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-03"
+          ],
+          "target": "CAF-0073"
+        },
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "DOCUMENTS_DEFERRAL",
+          "rationale": "P1-17 marks the entire list LATER. The option slice in the proposal identifies the member to which the common condition applies.",
+          "scope": "production orchestration in P1-17.",
+          "accountIndex": 9,
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Ordered Phase 1 plan L261",
+          "basis": "DEFERRAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L261-L261",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-06.txt#L169-L169"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "scopeOfChange": "October P1-17 delays this option without changing other options or establishing an earlier deadline.",
+          "gaps": [
+            "ME-03"
+          ],
+          "target": "CAF-0073"
+        }
+      ],
+      "rationale": "Part 0 lists five options under one implementation timing rule in part 1. Each option retains a proposal slice and its own scope on the shared deferral. The roadmap separately gates evaluation after initial deployment."
+    }
+  ]
+}

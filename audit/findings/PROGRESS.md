@@ -1,6 +1,6 @@
 # AI-0.5.6 continuation checkpoint
 
-B.1 — Architectural Findings Extraction is technically accepted locally and awaits integration. Previous accepted milestone AI-0.5.5. Step A discovery closure is complete with [documented limitations](EVIDENCE_GAPS.md).
+B.1 — Architectural Findings Extraction is COMPLETE_AND_INTEGRATED through [PR #16](SUPERVISOR_REVIEW.md#pr-16-integration). Previous accepted milestone AI-0.5.5. Step A discovery closure is complete with [documented limitations](EVIDENCE_GAPS.md).
 
 ### Earlier integration checkpoints
 
@@ -13,7 +13,7 @@ B.1 — Architectural Findings Extraction is technically accepted locally and aw
 
 Read [review dispositions](SUPERVISOR_REVIEW.md) and [accounting](EXTRACTION_MANIFEST.md). ME-01 through ME-05 remain OPEN. Preserve #8 through #11, including the recorded dependency of #10 on #9. Treat #12 as governance only. Live Project state remains unverified.
 
-Next step is controlled staging under separate authority. The candidate remains unstaged, uncommitted and unpublished. B.1 completion requires mandatory Maven verify CI, explicit repository-owner acceptance, authorised integration and post-integration verification. Publication and integration remain owner-controlled.
+B1-F05 CLOSED. S02-NORM-OBS-001 CLOSED (REPORTING_ONLY). [Contract 1.0.0 accepted](SUPERVISOR_REVIEW.md#b2-contract-acceptance). P.3 authority covers only the frozen [pilot](canonical/CONSOLIDATION_MANIFEST.md). At that checkpoint the official completed prefix was empty. See the [current authoritative acceptance](#b2-authoritative-pilot-acceptance) for the superseding continuation state.
 
 ## Import checkpoints
 
@@ -57,6 +57,80 @@ B1-FINAL-RF-001 through B1-FINAL-RF-005 are CLOSED following independent verific
 
 [Merge 212cceca](SUPERVISOR_REVIEW.md#pr-15-integration) supersedes the final extraction staging plan. All 12 source groups were extracted, persisted, historically accepted and integrated (1,669 occurrences). Outstanding extraction groups and canonical findings both stand at zero.
 
-At C1, independent review and supervisor acceptance were pending. The [subsequent decision](SUPERVISOR_REVIEW.md#s02-acceptance) accepts B1-F05 closure locally. Master retains 115 conditional nulls and 1,554 classifications until integration. The accepted local candidate has 1,669 classifications and zero nulls. Master closure requires post-integration verification.
+At C1, independent review and supervisor acceptance were pending. The [subsequent decision](SUPERVISOR_REVIEW.md#s02-acceptance) accepts B1-F05 closure locally. PR #16 replaced the predecessor count of 1,554 classifications and 115 conditional nulls with 1,669 classifications and zero nulls.
 
-B.2 has not started. Canonical findings remain zero. B1-F02 requires preserving and explicitly considering positive observations. B1-F03 requires preserving compound boundaries and supporting many-to-many evidence relationships.
+B.2 obligations continue. Canonical findings remain zero. B1-F02 requires preserving and explicitly considering positive observations. B1-F03 requires preserving compound boundaries and supporting many-to-many evidence relationships.
+
+## B.2 representative draft
+
+AI-0.5.6-B.2-P.3 stopped at CLARIFICATION_REQUIRED before processing.
+The supervisor authorised B2-P3-CL-001 for P.3-C. [Draft checkpoint](canonical/CONSOLIDATION_MANIFEST.md#p3c-draft-1)
+accounts for the frozen 50 only, including one unresolved occurrence.
+Independent review and supervisor pilot acceptance remain pending.
+Accepted consolidation stays at 0/1,669 with no accepted canonical records
+or permanent identifiers. No wider continuation authorised.
+
+## B.2 pilot correction
+
+17 December 2026, AI-0.5.6-B.2-P.3-C1. [Independent review](SUPERVISOR_REVIEW.md#p3-independent-review)
+required corrections to draft 1. [P3C-DRAFT-2](canonical/CONSOLIDATION_MANIFEST.md#p3c-draft-2)
+awaits independent regression of all nine corrections and supervisor acceptance.
+B1-F02 and B1-F03 continue beyond the pilot. ME-01 through ME-05 remain OPEN.
+Accepted consolidation 0/1,669. Permanent allocation remains withheld.
+
+## B.2 provisional pilot acceptance
+
+17 December 2026, AI-0.5.6-B.2-P.4-I. [Supervisor acceptance](SUPERVISOR_REVIEW.md#p4-pilot-acceptance)
+follows independent regression of P3C-DRAFT-2. Accepted provisional scope
+is 50 occurrences and 114 identities. B.1 remains COMPLETE_AND_INTEGRATED.
+B1-F02 and B1-F03 preservation is accepted within this pilot only. Both
+obligations continue across the full population. ME-01 through ME-05 remain OPEN.
+
+Authoritative accepted consolidation remains **0/1,669**. No permanent
+identities, reservations, records, mappings or amendments. The other 1,619
+occurrences remain outside pilot coverage. The [next operation](canonical/CONSOLIDATION_MANIFEST.md#controlled-materialisation)
+requires separate supervisor authority for allocation and materialisation.
+Wider consolidation and integration remain unauthorised.
+
+## B.2 permanent pilot allocation
+
+2026-12-17, AI-0.5.6-B.2-P.4. Codex issued and reserved CAF-0001 through
+CAF-0114 from the 114 accepted provisional identities. [P4-CANDIDATE-1](canonical/REVIEW.md#p4-candidate-1)
+contains 114 records and 50 dispositions across three record and twelve
+mapping batches, zero amendments. Author validation passed. Independent
+authoritative review and supervisor acceptance are pending. Zero authoritative
+records accepted, official consolidation **0/1,669**. No integration.
+B.1 remains COMPLETE_AND_INTEGRATED. B1-F02 and B1-F03 continue beyond
+the pilot. ME-01 through ME-05 remain OPEN. See the [restart point](canonical/CONSOLIDATION_MANIFEST.md#p4-materialised-pilot).
+
+## B.2 authoritative pilot acceptance
+
+17 December 2026, AI-0.5.6-B.2-P.4-F. This is the current continuation
+checkpoint and supersedes the historical pending and zero-acceptance states
+above. [Supervisor authoritative acceptance](SUPERVISOR_REVIEW.md#p4-authoritative-acceptance)
+of P4-CANDIDATE-1 follows AI-0.5.6-B.2-P.4-R, with documented non-blocking
+limitations. Contract 1.0.0, the accepted Draft 2 artifacts and all 15
+authoritative JSON files are preserved.
+
+114 permanent identifiers issued and reserved (CAF-0001?CAF-0114), zero
+withdrawn and zero amendments. Locally accepted authoritative identities 114,
+locally accepted historical coverage **50/1,669**, including 47 MAPPED,
+one UNRESOLVED and two NO_STANDALONE_CONCERN. Integrated authoritative
+identities 0 and integrated authoritative historical coverage 0.
+Remaining historical occurrences outside accepted pilot coverage 1,619.
+All 114 identities retain ACTIVE and UNDECIDED. Implementation and runtime
+remain NOT_ASSESSED. All 17 decision questions remain PENDING.
+
+B.2 remains IN_PROGRESS, repository integration NOT_STARTED. B.1 remains
+COMPLETE_AND_INTEGRATED. B2-P3-RF-001 through RF-009 and B2-P3-OBS-001 remain
+CLOSED. B2-P3-CL-001 remains accepted for historical provisional persistence.
+B1-F02 and B1-F03 preservation is accepted within the pilot only, and their
+full-population obligations continue. ME-01 through ME-05 remain OPEN.
+RAW-S03-081 remains UNRESOLVED.
+
+The [current manifest](canonical/CONSOLIDATION_MANIFEST.md#p4-authoritative-acceptance)
+records the accepted population and restart point. Next operation is
+controlled staging under separate authority, followed by repository-owner
+publication approval, mandatory remote CI and controlled integration.
+Wider consolidation, current implementation assessment and application
+remediation remain outside this acceptance authority.

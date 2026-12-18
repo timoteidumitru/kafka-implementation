@@ -1,0 +1,249 @@
+{
+  "schemaVersion": "1.0.0",
+  "review": "P4-CANDIDATE-1",
+  "coverage": [
+    {
+      "rawId": "RAW-S10-003",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The audit explicitly rejects a blanket absence of monitoring.",
+          "scope": "Cross-signal integration, with existing instrumentation acknowledged.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 7 October 2026. Phase 1 proposals and local choices. / S10 Executive Summary L13",
+          "basis": "FINDING",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/observability.md#L13-L13",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-09.txt#L96-L96"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "target": "CAF-0101"
+        }
+      ],
+      "rationale": "The source recognises existing monitoring components. Its shortfall concerns composition only."
+    },
+    {
+      "rawId": "RAW-S10-004",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The source frames this choice. Approval remains unknown.",
+          "scope": "Prometheus with Kafka Exporter, Zipkin, application logs to a central backend, Grafana queries and Prometheus rules through Alertmanager to notification.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 7 October 2026. Phase 1 proposals and local choices. / S10 Executive Summary L15",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/observability.md#L15-L40",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-09.txt#L97-L97"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-03"
+          ],
+          "target": "CAF-0102"
+        }
+      ],
+      "rationale": "Parts 0–7 form one target model across signals and alert delivery. The diagram is conceptual. Central logging technology and execution remain open."
+    },
+    {
+      "rawId": "RAW-S10-044",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "PART",
+            "index": 1
+          },
+          "role": "SUPPORTS",
+          "rationale": "Same file and service as N-12. Both reflect configuration inspection, with no independent execution.",
+          "scope": "Notification activation evidence only.",
+          "accountIndex": 1,
+          "baseline": "Phase 0, 7 October 2026. Phase 1 proposals and local choices. / S10 OBS-29 — `application-resilience.yml` loading is not demonstrated L319",
+          "basis": "GAP",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/observability.md#L319-L327",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-09.txt#L137-L137"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-05"
+          ],
+          "target": "CAF-0054"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 1
+          },
+          "role": "SUPPORTS",
+          "rationale": "The same review names this service. Activation can differ per application.",
+          "scope": "Order activation evidence only.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 7 October 2026. Phase 1 proposals and local choices. / S10 OBS-29 — `application-resilience.yml` loading is not demonstrated L319",
+          "basis": "GAP",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/observability.md#L319-L327",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-09.txt#L137-L137"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-05"
+          ],
+          "target": "CAF-0103"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 1
+          },
+          "role": "SUPPORTS",
+          "rationale": "The same review names this service. Activation can differ per application.",
+          "scope": "Payment activation evidence only.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 7 October 2026. Phase 1 proposals and local choices. / S10 OBS-29 — `application-resilience.yml` loading is not demonstrated L319",
+          "basis": "GAP",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/observability.md#L319-L327",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-09.txt#L137-L137"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-05"
+          ],
+          "target": "CAF-0104"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 1
+          },
+          "role": "SUPPORTS",
+          "rationale": "The same review names this service. Activation can differ per application.",
+          "scope": "Inventory activation evidence only.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 7 October 2026. Phase 1 proposals and local choices. / S10 OBS-29 — `application-resilience.yml` loading is not demonstrated L319",
+          "basis": "GAP",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/observability.md#L319-L327",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-09.txt#L137-L137"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-05"
+          ],
+          "target": "CAF-0105"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 2
+          },
+          "role": "SUPPORTS",
+          "rationale": "The risk is conditional even though the missing proof is explicit.",
+          "scope": "Any of the four audited services missing effective activation.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 7 October 2026. Phase 1 proposals and local choices. / S10 OBS-29 — `application-resilience.yml` loading is not demonstrated L319",
+          "basis": "HYPOTHESIS",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/observability.md#L319-L327",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-09.txt#L137-L137"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-05"
+          ],
+          "target": "CAF-0106"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 3
+          },
+          "role": "SUPPORTS",
+          "rationale": "The proposed action includes a verification step.",
+          "scope": "OBS-29 common configuration strategy.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 7 October 2026. Phase 1 proposals and local choices. / S10 OBS-29 — `application-resilience.yml` loading is not demonstrated L319",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/observability.md#L319-L327",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-09.txt#L137-L137"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-05"
+          ],
+          "target": "CAF-0107"
+        }
+      ],
+      "rationale": "Part 0 labels the gap. Part 1 repeats Notification and extends the same question to three other owners. Part 2 records the conditional effect. Part 3 proposes a remediation and proof method."
+    },
+    {
+      "rawId": "RAW-S10-106",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The timing direction proposes a scope boundary. Its historical postponement is recorded separately.",
+          "scope": "Database metrics tooling only.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 7 October 2026. Phase 1 proposals and local choices. / S10 Technology Decisions L566",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/observability.md#L566-L566",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-09.txt#L199-L199"
+          ],
+          "strength": "INDIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-03"
+          ],
+          "target": "CAF-0108"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 1
+          },
+          "role": "DOCUMENTS_DEFERRAL",
+          "rationale": "Preserve the reported sequencing without adopting it.",
+          "scope": "Database metrics tooling only.",
+          "accountIndex": 1,
+          "baseline": "Phase 0, 7 October 2026. Phase 1 proposals and local choices. / S10 Technology Decisions L566",
+          "basis": "DEFERRAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/observability.md#L566-L566",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-09.txt#L199-L199"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "scopeOfChange": "October tool table postpones adoption without an earlier deadline or rejection of metrics.",
+          "gaps": [
+            "ME-03"
+          ],
+          "target": "CAF-0108"
+        }
+      ],
+      "rationale": "Both parts express one conditional tool deferral. No conclusion about existing database health."
+    }
+  ]
+}
