@@ -73,10 +73,27 @@ def fixture():
     return {
         "audit/findings/raw/S01/batch-001.json": raw_batch(),
         "audit/findings/canonical/records/batch-001.json":
-            canonical_batch("records", [{"id": "CAF-10000"}]),
+            canonical_batch("records", [{
+                "id": "CAF-10000", "kind": "DEFICIENCY", "assertion": "shortfall",
+                "components": ["ORDER"], "concern": "STATE", "scope": "scope",
+                "significance": "significance", "mechanism": "mechanism",
+                "consequence": "consequence",
+                "historical": [{"baseline": "baseline", "account": "account",
+                                "basis": "FINDING"}],
+                "implementation": {"state": "NOT_ASSESSED"},
+                "runtime": {"state": "NOT_ASSESSED"},
+                "disposition": "UNDECIDED", "lifecycle": "ACTIVE",
+            }]),
         "audit/findings/canonical/mappings/S01/batch-001.json":
             canonical_batch("coverage", [{"rawId": "RAW-S01-001", "disposition": "MAPPED",
-                                          "edges": [{"target": "CAF-10000"}]}]),
+                                          "rationale": "reason", "edges": [{
+                                              "target": "CAF-10000", "selector": {"type": "WHOLE"},
+                                              "role": "SUPPORTS", "rationale": "reason",
+                                              "scope": "scope", "accountIndex": 0,
+                                              "baseline": "baseline", "basis": "FINDING",
+                                              "provenance": ["ref"], "strength": "DIRECT",
+                                              "dependence": "ORIGINAL",
+                                          }]}]),
     }
 
 
@@ -201,7 +218,9 @@ class PopulationTests(unittest.TestCase):
         from validation import validate_artifacts
         data = fixture()
         data["audit/findings/canonical/mappings/S01/batch-001.json"]["coverage"] = [
-            {"rawId": "RAW-S01-001", "disposition": "UNRESOLVED"}]
+            {"rawId": "RAW-S01-001", "disposition": "UNRESOLVED",
+             "rationale": "reason", "residual": [{"selector": {"type": "WHOLE"},
+                                                  "reason": "unknown", "next": "investigate"}]}]
         self.assertEqual(validate_artifacts(data)[0], [])
 
 
@@ -265,7 +284,7 @@ class HumanDiagnosticTests(unittest.TestCase):
     def test_unicode_property_on_cp1252(self):
         path, report = self.artifact_report("\u2603")
         output = self.render(report, "human").decode("cp1252")
-        self.assertTrue(output.startswith("Findings validation: FAIL (first increment)\n"))
+        self.assertTrue(output.startswith("Findings validation: FAIL (structural increment)\n"))
         self.assertTrue(output.endswith(
             f"UNEXPECTED_FIELD {path}#/zzz: Unexpected envelope field\n"
             f"UNEXPECTED_FIELD {path}#/\\u2603: Unexpected envelope field\n"))
@@ -275,7 +294,7 @@ class HumanDiagnosticTests(unittest.TestCase):
         output = self.render(report, "human").decode("cp1252")
         self.assertNotIn("\x1b", output)
         self.assertNotIn("\nPASS", output)
-        self.assertTrue(output.startswith("Findings validation: FAIL (first increment)\n"))
+        self.assertTrue(output.startswith("Findings validation: FAIL (structural increment)\n"))
         self.assertTrue(output.endswith(
             f"UNEXPECTED_FIELD {path}#/x\\nPASS\\u001b[2J: Unexpected envelope field\n"
             f"UNEXPECTED_FIELD {path}#/zzz: Unexpected envelope field\n"))

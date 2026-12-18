@@ -1,7 +1,8 @@
 ﻿# Findings validation toolkit
 
-AI-0.5.6-B.2-T.2 implements the first bounded, read-only increment of
-architectural knowledge validation. It uses the Python standard library
+AI-0.5.6-B.2-T.7-I extends the accepted AI-0.5.6-B.2-T.2 foundation with
+read-only canonical record and mapping structural validation.
+It uses the Python standard library
 and targets Python 3.11 and later. Execution was verified on Windows with
 Python 3.13.5. Other interpreter versions and operating systems have yet
 to be tested.
@@ -61,6 +62,11 @@ The authorities are [raw schema](../../audit/findings/FINDINGS_SCHEMA.md),
   Check the five coverage disposition strings and each mapping edge's
   canonical target identity. Unresolved dispositions and partial
   population coverage are valid during consolidation.
+- Validate closed canonical record and mapping objects, required and
+  optional fields, nonblank scalar strings, exact enums and nonempty
+  distinct arrays, including nested accounts, checks, issues, links,
+  pairs, residuals, edges and selectors. Enforce local conditional
+  requirements and bounds described below.
 - Derive population counts from recognised paths and decoded arrays.
   Count distinct syntactically valid raw and canonical IDs and unique
   coverage IDs with matching group and existing raw identity. Outside
@@ -78,6 +84,44 @@ so reference resolution is independent of traversal order. The tests use
 isolated temporary directories and a read-only regression against the
 accepted repository. The accepted snapshot counts are test expectations
 and are not production validation conditions.
+
+## Structural rule inventory
+
+References below refer to sections of the canonical contract 1.0.0.
+The structural tests exercise these rules through the normal validator
+entry point. Existing envelope and identity checks continue to operate
+alongside the new checks.
+
+| Contract reference | Local structural rule | Regression coverage |
+| --- | --- | --- |
+| JSON grammar | Closed objects, required fields, no nulls, nonblank scalar strings, nonempty distinct arrays and exact enums. Decoded integers exclude booleans and fractional/exponent forms. | `test_closed_required_and_types`, `test_nested_account_types`, `test_array_cardinality`, `test_edge_integer_bounds` |
+| Record, kind table | Require the specified narrative fields for each kind and at least one account with a required basis. Additional historical bases are permitted. | `test_all_record_kind_boundaries` |
+| Record, Component and Concern | Exact vocabulary, distinct component list and UNKNOWN alone. | `test_unknown_component_alone`, `test_closed_required_and_types` |
+| Record, Account and Check | Closed account and check objects, exact basis and state. Require baseline, evidence and limits for assessed states and prohibit all three for NOT_ASSESSED. | `test_nested_account_types`, `test_assessments_and_disposition`, `test_valid_assessed_decision` |
+| Record, disposition and approval | Require dispositionRef exactly for non-UNDECIDED; approval exactly for decision questions; decisionRef for non-pending decision approval. Optional references must be nonblank. | `test_decision_conditions`, `test_assessments_and_disposition` |
+| Record, Issue; canonical README, Historical issue boundaries | Integer 8 through 12, exact role, source and rationale; #12 governance only. | `test_issue_boundaries`, `test_issue_twelve_is_governance` |
+| Identity and change, Link and Pair | Closed typed links and integer pairs; accounts permitted only for SUPERSEDES; local owner historical index bounds, self-link prohibition, lower numeric symmetric owner, unique projected link key and local lifecycle/successor cardinality. | `test_link_shape_and_lifecycle`, `test_link_local_identity_rules`, `test_split_requires_distinct_successor_targets`, `test_local_pair_bound` |
+| Coverage and evidence, Entry and Remainder | Five-disposition matrix using substantive/context edge roles; required or prohibited residual arrays; closed remainder fields and gap vocabulary. | `test_disposition_matrix`, `test_remainder_shape` |
+| Coverage and evidence, Edge | Required typed fields, selector, exact role/basis/strength/dependence, nonnegative account indices, provenance, optional issues and gap codes. Unique projected edge key. | `test_edge_required_and_enums`, `test_edge_integer_bounds`, `test_duplicate_edges` |
+| Coverage and evidence, role and dependence conditions | scopeOfChange exactly for remediation, deferral and supersession; prior exactly for supersession and distinct from accountIndex; origins exactly for DERIVED. | `test_edge_conditional_fields`, `test_edge_positive_conditions_and_distinct_arrays` |
+| Selectors | WHOLE, PART and TEXT closed shapes, zero-based index/start, positive end, start < end, nonblank quote and plain pointer with valid tilde escapes. Applies to edges and remainders. | `test_selector_shapes`, `test_remainder_selector`, `test_selector_resolution_deferred` |
+
+Review.md requires separate evidence and review for historical,
+implementation, runtime, disposition and approval assertions. Field
+presence and vocabulary checks establish structural properties only.
+Requirements involving material unknowns, mechanism quality, responsibility,
+applicable governance, issue #10 dependency direction, inherited gap
+associations, required account support, actual displacement or provenance
+require external evidence or interpretation. The condition requiring
+SUPERSEDES account pairs when displacement applies to specific accounts
+also requires interpretation. Pending approval may carry a decisionRef
+because the contract permits references to related proposals.
+
+The unchanged JSON loader decodes the integer token -0 as Python 0.
+The digits-only lexical rule cannot be recovered from decoded objects;
+this specific check is deferred. All decoded integer values must be
+nonnegative (positive where specified), with booleans and Decimal values
+excluded. Unicode scalar validity is also enforced by the loader.
 
 ## Exit codes and output
 
@@ -108,15 +152,20 @@ available. No timestamps or absolute checkout paths are included.
 
 ## Deferred validation
 
-NOT_IMPLEMENTED includes historical Git pins and byte hashes, inventory
-agreement, all nested closed-object schemas and conditional requirements,
-raw historical category and source range reconciliation, canonical
-relationship graphs and identity reservations, account indices and prior
-pointers, selector resolution, support and provenance, review locators,
-issue and gap references, amendment semantics and history. Formatting
-conventions such as indentation and stable property order are also
-outside this slice. Pilot fragment schemas are outside the authoritative
-validation scope. The validator makes no claim of full contract
-compliance. Semantic fidelity, architectural equivalence, causal support,
-review acceptance, implementation and runtime behaviour require
-independent evidence and assessment.
+NOT_IMPLEMENTED includes historical Git pins and exact snapshot/hash
+verification, inventory agreement, comprehensive nested historical raw
+validation, source range reconciliation, selector resolution (including
+array token interpretation, string bounds and quote equality), external
+account and prior index resolution, exact account baseline/basis matching,
+link target resolution, relationship graph traversal and cycle detection,
+identity reservation history, historical lifecycle transitions, complete
+amendment verification, review locators, evidence support and provenance
+interpretation, conditional evidence applicability, issue and gap
+association interpretation and the lexical negative-zero limitation above.
+Formatting conventions such as indentation and stable property order
+and pilot fragment schemas remain outside this slice.
+
+PASS means the enabled checks succeeded. Full contract compliance,
+semantic fidelity, architectural equivalence, causal support, review
+acceptance, implementation and runtime behaviour require further
+verification and independent assessment.

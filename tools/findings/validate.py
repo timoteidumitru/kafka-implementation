@@ -1,4 +1,4 @@
-﻿"""Read-only first-increment validator for architectural evidence."""
+﻿"""Read-only structural validator for architectural evidence."""
 import argparse
 from decimal import InvalidOperation
 import json
@@ -20,14 +20,21 @@ IMPLEMENTED = (
     "coverage uniqueness, disposition vocabulary and raw references",
     "mapping edge canonical target references",
     "derived population accounting",
+    "canonical record, account, assessment, issue, link and pair structure",
+    "record kind, disposition, approval and local lifecycle conditions",
+    "coverage disposition cardinality and residual structure",
+    "mapping edge, selector shape, local bounds and conditional fields",
 )
 DEFERRED = (
     "exact expected inventory and historical Git pin/hash verification",
-    "complete nested schemas, enums and conditional requirements",
-    "selector resolution, account indices, prior references and support",
-    "canonical links, cycles, reservations, lifecycle and amendment semantics",
-    "review locators, provenance, issue and gap references",
+    "comprehensive nested historical raw and amendment validation",
+    "selector and quote resolution, external account indices and prior references",
+    "evidence support, provenance interpretation and conditional evidence applicability",
+    "relationship graph traversal, link target resolution and cycle detection",
+    "identity reservation history, historical lifecycle transitions and complete amendment verification",
+    "review locators, issue and gap association interpretation",
     "historical source ranges, raw related references and evidence reconciliation",
+    "lexical negative zero detection for canonical integer fields",
 )
 
 
@@ -88,7 +95,7 @@ def escape_diagnostic_text(value):
 
 
 def print_human(result):
-    print(f"Findings validation: {result['status']} (first increment)")
+    print(f"Findings validation: {result['status']} (structural increment)")
     for name, count in result["population"].items():
         if isinstance(count, dict):
             print(name)

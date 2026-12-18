@@ -1,14 +1,13 @@
-﻿"""First-increment structural, identity and reference validation."""
+﻿"""Structural, identity and basic reference validation."""
 import re
 from collections import Counter
 
 from artifacts import GROUP, NUMBER, classify
+from structure import (CANONICAL_ID, DISPOSITIONS, coverage_structure, edge_structure,
+                       record_structure, unique_edges)
 
 RAW_ID = re.compile(rf"RAW-({GROUP})-({NUMBER})")
 RAW_NUMERIC = re.compile(rf"RAW-({GROUP})-([0-9]+)")
-CANONICAL_ID = re.compile(r"CAF-(?!0000$)(?:[0-9]{4}|[1-9][0-9]{4,})")
-DISPOSITIONS = ("MAPPED", "PARTIALLY_MAPPED", "CONTEXT_ONLY",
-                "NO_STANDALONE_CONCERN", "UNRESOLVED")
 PAYLOADS = {"records": "records", "mappings": "coverage", "amendments": "amendment"}
 
 
@@ -139,6 +138,7 @@ def record_checks(check, records, state):
         pointer = f"/records/{index}"
         if not check.object(record, pointer):
             continue
+        record_structure(check, record, pointer)
         identity = check.field(record, "id", nonblank, pointer)
         if identity is not None:
             if not CANONICAL_ID.fullmatch(identity):
@@ -154,6 +154,7 @@ def mapping_checks(check, entries, state):
         pointer = f"/coverage/{index}"
         if not check.object(entry, pointer):
             continue
+        coverage_structure(check, entry, pointer)
         identity = check.field(entry, "rawId", nonblank, pointer)
         if identity is not None:
             key_pointer = pointer + "/rawId"
@@ -172,10 +173,12 @@ def mapping_checks(check, entries, state):
             check.issue("COVERAGE_DISPOSITION", pointer + "/disposition", "Unknown coverage disposition")
         if "edges" in entry:
             edges = check.field(entry, "edges", nonempty_array, pointer)
+            unique_edges(check, edges or [], pointer)
             for edge_index, edge in enumerate(edges or []):
                 edge_pointer = f"{pointer}/edges/{edge_index}"
                 if not check.object(edge, edge_pointer):
                     continue
+                edge_structure(check, edge, edge_pointer)
                 target = check.field(edge, "target", nonblank, edge_pointer)
                 if target is not None:
                     if not CANONICAL_ID.fullmatch(target):
