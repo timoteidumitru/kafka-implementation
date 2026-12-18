@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "1.0.0",
+  "review": "P4-CANDIDATE-1",
+  "coverage": [
+    {
+      "rawId": "RAW-S05-003",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The timing direction proposes a scope boundary. Its historical postponement is recorded separately.",
+          "scope": "Notification frontend integration.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 03 October 2026 (1-8) / S05 1. Audit Scope L24",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/notification-service.md#L24-L25",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-05.txt#L155-L155"
+          ],
+          "strength": "INDIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-03"
+          ],
+          "target": "CAF-0051"
+        },
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "DOCUMENTS_DEFERRAL",
+          "rationale": "Preserve the reported sequencing without adopting it.",
+          "scope": "Notification frontend integration.",
+          "accountIndex": 1,
+          "baseline": "Phase 0, 03 October 2026 (1-8) / S05 1. Audit Scope L24",
+          "basis": "DEFERRAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/notification-service.md#L24-L25",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-05.txt#L155-L155"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "scopeOfChange": "October scope leaves in-app integration for later. No earlier delivery commitment shown. Backend durability remains separate.",
+          "gaps": [
+            "ME-03"
+          ],
+          "target": "CAF-0051"
+        }
+      ],
+      "rationale": "A frontend prerequisite sets scope only. It supplies no delivery channel or approval."
+    },
+    {
+      "rawId": "RAW-S05-014",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The assessment explicitly limits maturity. The responsibility list identifies the output channel.",
+          "scope": "Console proof of concept, excluding hypothetical providers.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 03 October 2026 (1-8) / S05 2. Current Architecture L72",
+          "basis": "FINDING",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/notification-service.md#L72-L73",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-05.txt#L166-L166",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/notification-service.md#L59-L70"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "target": "CAF-0052"
+        }
+      ],
+      "rationale": "The proof-of-concept qualification limits the durability finding. Read the preceding console responsibility with the assessment."
+    },
+    {
+      "rawId": "RAW-S05-021",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "SUPPORTS",
+          "rationale": "N-01 identifies the obsolete subscription. The later December Medium checkpoint addresses the mismatch alone. The October Critical scenario supplies no traffic trace.",
+          "scope": "Local topic population, separate from a configured name difference.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 03 October 2026 (1-8) / S05 Problem L151",
+          "basis": "HYPOTHESIS",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/notification-service.md#L151-L153",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-05.txt#L173-L173",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/notification-service.md#L144-L150",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/notification-service.md#L165-L171"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-05"
+          ],
+          "target": "CAF-0053"
+        }
+      ],
+      "rationale": "Wrong-topic consumption and silence are alternative consequences of a single subscription mismatch. Retain local topic existence as a condition."
+    },
+    {
+      "rawId": "RAW-S05-060",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "SUPPORTS",
+          "rationale": "N-12 explains why a dependency cannot establish profile activation.",
+          "scope": "Notification resilience profile or explicit import.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 03 October 2026 (1-8) / S05 Finding N-12 --- `application-resilience.yml` loading must be verified L623",
+          "basis": "GAP",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/notification-service.md#L623-L652",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-05.txt#L212-L212"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-05"
+          ],
+          "target": "CAF-0054"
+        }
+      ],
+      "rationale": "Parts 0–3 jointly distinguish file presence, profile convention, inferred profile name and dependency limitations. Retain the Notification gap when the broader audit repeats it."
+    }
+  ]
+}

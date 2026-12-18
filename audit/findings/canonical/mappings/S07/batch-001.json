@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "1.0.0",
+  "review": "P4-CANDIDATE-1",
+  "coverage": [
+    {
+      "rawId": "RAW-S07-011",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The repair directly establishes a historical control within the factory.",
+          "scope": "Factory behaviour only, excluding declaration policy.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 audit (date unspecified in section) / S07 FIXED DURING AUDIT L25",
+          "basis": "REMEDIATION",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/shared-events.md#L25-L29",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L153-L153"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0074"
+        },
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "DOCUMENTS_REMEDIATION",
+          "rationale": "Also preserve the displaced behaviour.",
+          "scope": "Factory behaviour only, excluding declaration policy.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 audit (date unspecified in section) / S07 FIXED DURING AUDIT L25",
+          "basis": "REMEDIATION",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/shared-events.md#L25-L29",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L153-L153"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "scopeOfChange": "During the undated audit automatic inheritance ceased. No declaration standardisation or compatibility proof follows.",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0074"
+        }
+      ],
+      "rationale": "The repair itself is positive support and a documented change. Recompilation is a reported limit on evidence, without an independent build artifact."
+    },
+    {
+      "rawId": "RAW-S07-012",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The explicit exception bounds the shortfall.",
+          "scope": "Declarations across shared event contracts.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 audit (date unspecified in section) / S07 IMPROVE L31",
+          "basis": "FINDING",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/shared-events.md#L31-L33",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L154-L154"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0075"
+        }
+      ],
+      "rationale": "Preserve the one constant as a counterexample to universal absence. Policy consistency can change independently of factory logic."
+    },
+    {
+      "rawId": "RAW-S07-014",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "SUPPORTS",
+          "rationale": "INVESTIGATE calls for evidence of value.",
+          "scope": "Shared event discriminator responsibilities.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 audit (date unspecified in section) / S07 INVESTIGATE L38",
+          "basis": "GAP",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/shared-events.md#L38-L39",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L156-L156"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0076"
+        }
+      ],
+      "rationale": "The question is assessable as an investigation gap. No redundancy or removal inferred."
+    },
+    {
+      "rawId": "RAW-S07-020",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The timing direction proposes a scope boundary. Its historical postponement is recorded separately.",
+          "scope": "Declaration sequencing only.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 audit (date unspecified in section) / S07 LATER L51",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/shared-events.md#L51-L53",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L162-L162"
+          ],
+          "strength": "INDIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0077"
+        },
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "DOCUMENTS_DEFERRAL",
+          "rationale": "Preserve the reported sequencing without adopting it.",
+          "scope": "Declaration sequencing only.",
+          "accountIndex": 1,
+          "baseline": "Phase 0 audit (date unspecified in section) / S07 LATER L51",
+          "basis": "DEFERRAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/shared-events.md#L51-L53",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L162-L162"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "scopeOfChange": "Phase 0 LATER delays the policy change. Factory correction remains outside it. Earlier deadline unknown.",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0077"
+        }
+      ],
+      "rationale": "Retain proposed standardisation and its ordering constraint separately from the present inconsistency."
+    }
+  ]
+}

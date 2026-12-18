@@ -1,0 +1,160 @@
+{
+  "schemaVersion": "1.0.0",
+  "review": "P4-CANDIDATE-1",
+  "coverage": [
+    {
+      "rawId": "RAW-S11-001",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The build audit explicitly recognises this strength.",
+          "scope": "Repository organisation.",
+          "accountIndex": 0,
+          "baseline": "Repository and build audit baseline (date unspecified in section) / S11 KEEP L4",
+          "basis": "OBSERVATION",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/repository&build.md#L4-L5",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L174-L174"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0109"
+        }
+      ],
+      "rationale": "KEEP supports a bounded structural safeguard. It makes no claim of successful compilation, service isolation or release safety."
+    },
+    {
+      "rawId": "RAW-S11-011",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The audit identifies naming drift only.",
+          "scope": "Repository package convention.",
+          "accountIndex": 0,
+          "baseline": "Repository and build audit baseline (date unspecified in section) / S11 IMPROVE / INVESTIGATE L25",
+          "basis": "FINDING",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/repository&build.md#L25-L26",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L184-L184"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0110"
+        }
+      ],
+      "rationale": "The naming deviation is historical. The register mentions aa50a5b as a potential change without establishing full displacement."
+    },
+    {
+      "rawId": "RAW-S11-015",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The explicit ownership question supplies the gap.",
+          "scope": "Repository module responsibility for event serialization.",
+          "accountIndex": 0,
+          "baseline": "Repository and build audit baseline (date unspecified in section) / S11 IMPROVE / INVESTIGATE L34",
+          "basis": "GAP",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/repository&build.md#L34-L34",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L188-L188"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0111"
+        }
+      ],
+      "rationale": "The audit asks for ownership review. Actual wire compatibility requires different evidence."
+    },
+    {
+      "rawId": "RAW-S11-018",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The timing direction proposes a scope boundary. Its historical postponement is recorded separately.",
+          "scope": "Repository upgrade planning.",
+          "accountIndex": 0,
+          "baseline": "Repository and build audit baseline (date unspecified in section) / S11 LATER L57",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/repository&build.md#L57-L58",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L191-L191"
+          ],
+          "strength": "INDIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0112"
+        },
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "DOCUMENTS_DEFERRAL",
+          "rationale": "Preserve the reported sequencing without adopting it.",
+          "scope": "Repository upgrade planning.",
+          "accountIndex": 1,
+          "baseline": "Repository and build audit baseline (date unspecified in section) / S11 LATER L57",
+          "basis": "DEFERRAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/repository&build.md#L57-L58",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L191-L191"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "scopeOfChange": "Undated LATER postpones the decision alone. No prior delivery date evidenced.",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0112"
+        }
+      ],
+      "rationale": "Only the timing of an upgrade decision is supported. No target version, delivery or approval follows."
+    }
+  ]
+}

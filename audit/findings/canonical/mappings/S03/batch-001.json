@@ -1,0 +1,390 @@
+{
+  "schemaVersion": "1.0.0",
+  "review": "P4-CANDIDATE-1",
+  "coverage": [
+    {
+      "rawId": "RAW-S03-060",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The diagram posits a future commit and failed send. It supplies no Order-owned publisher evidence.",
+          "scope": "Only after durable Payment state exists.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 audit (undated) / S03 §16 — Database / Event Consistency L969",
+          "basis": "HYPOTHESIS",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/payment-service.md#L969-L1004",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-03.txt#L508-L508"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0025"
+        }
+      ],
+      "rationale": "Retain future Payment persistence as a precondition. Order is the affected consumer, with no claim of existing Payment storage."
+    },
+    {
+      "rawId": "RAW-S03-081",
+      "disposition": "UNRESOLVED",
+      "rationale": "The annotation alone supplies no independently assessable protection or proven defect. Keep both premise and inference together. No other pilot identity addresses Payment bulkhead selection.",
+      "residual": [
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "reason": "No explicit thread-pool selection is reported. Effective proxy wiring and runtime mode are absent, so apparent non-use remains undecided.",
+          "next": "Recover effective configuration, defaults and proxy path at the audit baseline and a trace of actual execution mode. Reconsider the inference under separate authority.",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ]
+        }
+      ]
+    },
+    {
+      "rawId": "RAW-S03-112",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "PART",
+            "index": 0
+          },
+          "role": "SUPPORTS",
+          "rationale": "This listed test has its own failure oracle. The proposed exercise does not establish the feature.",
+          "scope": "Payment Priority 11, duplicate event ID.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 audit (undated) / S03 §33 — Phase 1 Priority Order L1783",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/payment-service.md#L1783-L1807",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-03.txt#L719-L719"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0026"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 1
+          },
+          "role": "SUPPORTS",
+          "rationale": "The distinct-ID scenario requires an order-level business oracle. Priority 11 proposes the exercise.",
+          "scope": "Payment Priority 11, different IDs for one order.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 audit (undated) / S03 §33 — Phase 1 Priority Order L1783",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/payment-service.md#L1783-L1807",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-03.txt#L719-L719",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/payment-service.md#L337-L370",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/payment-service.md#L1670-L1679",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/payment-service.md#L1850-L1860"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0027"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 2
+          },
+          "role": "SUPPORTS",
+          "rationale": "Business uniqueness supplies the expected result for distinct events on one order. Priority 11 proposes the exercise.",
+          "scope": "Payment Priority 11, Payment business invariant.",
+          "accountIndex": 1,
+          "baseline": "Phase 0 audit (undated) / S03 §33 — Phase 1 Priority Order L1783",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/payment-service.md#L1783-L1807",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-03.txt#L719-L719",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/payment-service.md#L337-L370",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/payment-service.md#L1670-L1679",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/payment-service.md#L1850-L1860"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0027"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 3
+          },
+          "role": "SUPPORTS",
+          "rationale": "This listed test has its own failure oracle. The proposed exercise does not establish the feature.",
+          "scope": "Payment Priority 11, Payment transitions.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 audit (undated) / S03 §33 — Phase 1 Priority Order L1783",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/payment-service.md#L1783-L1807",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-03.txt#L719-L719"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0028"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 4
+          },
+          "role": "SUPPORTS",
+          "rationale": "This listed test has its own failure oracle. The proposed exercise does not establish the feature.",
+          "scope": "Payment Priority 11, pre-commit failure.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 audit (undated) / S03 §33 — Phase 1 Priority Order L1783",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/payment-service.md#L1783-L1807",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-03.txt#L719-L719"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0029"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 5
+          },
+          "role": "SUPPORTS",
+          "rationale": "This listed test has its own failure oracle. The proposed exercise does not establish the feature.",
+          "scope": "Payment Priority 11, post-provider failure.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 audit (undated) / S03 §33 — Phase 1 Priority Order L1783",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/payment-service.md#L1783-L1807",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-03.txt#L719-L719"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0030"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 6
+          },
+          "role": "SUPPORTS",
+          "rationale": "This listed test has its own failure oracle. The proposed exercise does not establish the feature.",
+          "scope": "Payment Priority 11, Kafka retry.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 audit (undated) / S03 §33 — Phase 1 Priority Order L1783",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/payment-service.md#L1783-L1807",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-03.txt#L719-L719"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0031"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 7
+          },
+          "role": "SUPPORTS",
+          "rationale": "This listed test has its own failure oracle. The proposed exercise does not establish the feature.",
+          "scope": "Payment Priority 11, DLT recovery.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 audit (undated) / S03 §33 — Phase 1 Priority Order L1783",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/payment-service.md#L1783-L1807",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-03.txt#L719-L719"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0032"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 8
+          },
+          "role": "SUPPORTS",
+          "rationale": "This listed test has its own failure oracle. The proposed exercise does not establish the feature.",
+          "scope": "Payment Priority 11, outbox publication.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 audit (undated) / S03 §33 — Phase 1 Priority Order L1783",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/payment-service.md#L1783-L1807",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-03.txt#L719-L719"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0033"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 9
+          },
+          "role": "SUPPORTS",
+          "rationale": "This listed test has its own failure oracle. The proposed exercise does not establish the feature.",
+          "scope": "Payment Priority 11, concurrent duplicates.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 audit (undated) / S03 §33 — Phase 1 Priority Order L1783",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/payment-service.md#L1783-L1807",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-03.txt#L719-L719"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0034"
+        }
+      ],
+      "rationale": "Preserve all ten proposed dimensions. Parts 1 and 2 supply the scenario and business oracle for one check. Part 0 tests repeated event identity and part 9 tests concurrent delivery separately. No execution or coverage inferred."
+    },
+    {
+      "rawId": "RAW-S03-041",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The timing direction proposes a scope boundary. Its historical postponement is recorded separately.",
+          "scope": "Payment refactoring only.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 audit (undated) / S03 §7 — External Payment Side Effects Require Stronger Idempotency L564",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/payment-service.md#L564-L564",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-03.txt#L408-L408"
+          ],
+          "strength": "INDIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0035"
+        },
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "DOCUMENTS_DEFERRAL",
+          "rationale": "Preserve the reported sequencing without adopting it.",
+          "scope": "Payment refactoring only.",
+          "accountIndex": 1,
+          "baseline": "Phase 0 audit (undated) / S03 §7 — External Payment Side Effects Require Stronger Idempotency L564",
+          "basis": "DEFERRAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/payment-service.md#L564-L564",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-03.txt#L408-L408"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "scopeOfChange": "Undated Phase 0 scope excludes initial integration. No previous commitment or permanent exclusion shown.",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0035"
+        }
+      ],
+      "rationale": "The scope exception is a timing proposal and an explicit deferral. It leaves external side-effect safety undecided."
+    }
+  ]
+}

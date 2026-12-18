@@ -1,0 +1,204 @@
+{
+  "schemaVersion": "1.0.0",
+  "review": "P4-CANDIDATE-1",
+  "coverage": [
+    {
+      "rawId": "RAW-S08-016",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "PART",
+            "index": 2
+          },
+          "role": "SUPPORTS",
+          "rationale": "The audit expects runtime ownership of active profiles.",
+          "scope": "Gateway profile selection under Compose and outside it.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 5 October 2026. Audit complete, Phase 1 actions prospective. / S08 AG-01 — Docker profile hard-coded in `application.yml` L62",
+          "basis": "FINDING",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/api-gateway.md#L62-L71",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-07.txt#L80-L80"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "target": "CAF-0078"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 4
+          },
+          "role": "SUPPORTS",
+          "rationale": "Phase 1 action applies the preceding environment rule.",
+          "scope": "Gateway profile ownership.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 5 October 2026. Audit complete, Phase 1 actions prospective. / S08 AG-01 — Docker profile hard-coded in `application.yml` L62",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/api-gateway.md#L62-L71",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-07.txt#L80-L80"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "target": "CAF-0079"
+        }
+      ],
+      "rationale": "Parts 0–1 identify AG-01 and priority. Parts 2–3 establish the configuration conflict. Part 4 proposes its correction."
+    },
+    {
+      "rawId": "RAW-S08-021",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "PART",
+            "index": 2
+          },
+          "role": "SUPPORTS",
+          "rationale": "AG-06 distinguishes local suitability from a proxy deployment.",
+          "scope": "Gateway behind a trusted proxy. Direct local addressing was acceptable.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 5 October 2026. Audit complete, Phase 1 actions prospective. / S08 AG-06 — IP rate limiting assumes remote address represents the client L121",
+          "basis": "HYPOTHESIS",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/api-gateway.md#L121-L130",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-07.txt#L85-L85"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-05"
+          ],
+          "target": "CAF-0080"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 3
+          },
+          "role": "SUPPORTS",
+          "rationale": "Blind trust is explicitly cautioned against. Spoofing is the conditional interpretation.",
+          "scope": "Forwarded headers used for Gateway limits.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 5 October 2026. Audit complete, Phase 1 actions prospective. / S08 AG-06 — IP rate limiting assumes remote address represents the client L121",
+          "basis": "HYPOTHESIS",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/api-gateway.md#L121-L130",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-07.txt#L85-L85"
+          ],
+          "strength": "INDIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-05"
+          ],
+          "target": "CAF-0081"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 4
+          },
+          "role": "SUPPORTS",
+          "rationale": "The future action addresses the two distinct trust assumptions.",
+          "scope": "Gateway rate-limit keys.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 5 October 2026. Audit complete, Phase 1 actions prospective. / S08 AG-06 — IP rate limiting assumes remote address represents the client L121",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/api-gateway.md#L121-L130",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-07.txt#L85-L85"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-05"
+          ],
+          "target": "CAF-0082"
+        }
+      ],
+      "rationale": "Parts 0–1 set scope. Part 2 accepts direct local addressing conditionally. Part 3 is a separate spoofing warning. Part 4 proposes topology-aware resolution."
+    },
+    {
+      "rawId": "RAW-S08-027",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "PART",
+            "index": 3
+          },
+          "role": "SUPPORTS",
+          "rationale": "The timing direction proposes a scope boundary. Its historical postponement is recorded separately.",
+          "scope": "Possible token validation, authorisation, principal extraction and principal-based limits. Business logic excluded.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 5 October 2026. Audit complete, Phase 1 actions prospective. / S08 AG-12 — Authentication/authorization is intentionally missing L179",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/api-gateway.md#L179-L188",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-07.txt#L91-L91"
+          ],
+          "strength": "INDIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-03"
+          ],
+          "target": "CAF-0083"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 2
+          },
+          "role": "DOCUMENTS_DEFERRAL",
+          "rationale": "Preserve the reported sequencing without adopting it.",
+          "scope": "Possible token validation, authorisation, principal extraction and principal-based limits. Business logic excluded.",
+          "accountIndex": 1,
+          "baseline": "Phase 0, 5 October 2026. Audit complete, Phase 1 actions prospective. / S08 AG-12 — Authentication/authorization is intentionally missing L179",
+          "basis": "DEFERRAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/api-gateway.md#L179-L188",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-07.txt#L91-L91"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "scopeOfChange": "AG-12 leaves security for future work. No prior delivery or regression established. Domain logic stays outside the Gateway.",
+          "gaps": [
+            "ME-03"
+          ],
+          "target": "CAF-0083"
+        }
+      ],
+      "rationale": "Parts 0–2 document intentional omission. Part 3 lists possible edge responsibilities under one allocation question. Part 4 sets a business-logic exclusion. No regression or transfer of domain ownership inferred."
+    },
+    {
+      "rawId": "RAW-S08-034",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The source frames this choice. Approval remains unknown.",
+          "scope": "Platform contains Eureka and Gateway. Observability groups Prometheus, Grafana, Alertmanager, Zipkin and Kafka Exporter.",
+          "accountIndex": 0,
+          "baseline": "Phase 0, 5 October 2026. Audit complete, Phase 1 actions prospective. / S08 AG-19 — Zipkin and Kafka Exporter are logically observability components L244",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/api-gateway.md#L244-L266",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-07.txt#L98-L98"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-03"
+          ],
+          "target": "CAF-0084"
+        }
+      ],
+      "rationale": "Parts 0–2 set the existing Compose context. Parts 3–6 propose one logical responsibility split with movement optional. Discovery itself remains with Eureka."
+    }
+  ]
+}

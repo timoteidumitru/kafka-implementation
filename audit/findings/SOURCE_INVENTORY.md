@@ -1,6 +1,6 @@
 # Source inventory
 
-A.1 establishes identities and A.2 qualifies their use. Paths resolve at the extraction checkout in [the manifest](EXTRACTION_MANIFEST.md). Audit dates are in 2026. The roadmap extends into 2027. Complete means accepted B.1 extraction, including the S02 condition. See [final supervisor acceptance](SUPERVISOR_REVIEW.md#final-supervisor-acceptance-of-continuations-06-10). Later evidence qualifies only the claims it covers.
+A.1 establishes identities and A.2 qualifies their use. Paths resolve at the extraction checkout in [the manifest](EXTRACTION_MANIFEST.md). Audit dates are in 2026. The roadmap extends into 2027. Complete means accepted B.1 extraction, with the S02 condition closed through [PR #16](SUPERVISOR_REVIEW.md#pr-16-integration). See [final supervisor acceptance](SUPERVISOR_REVIEW.md#final-supervisor-acceptance-of-continuations-06-10). Later evidence qualifies only the claims it covers.
 
 | ID | Source and purpose | B.1 | Historical scope, limits and possible supersession |
 |---|---|---|---|
@@ -23,7 +23,7 @@ P.2B imported the five complete groups without extracting new sources. S01, S07 
 
 At PR #14, seven groups (S01-S05, S07, S11) are accepted and integrated with 629 occurrences, E/O/D 136/373/120, 514 approved classifications and 115 conditional S02 nulls. See [integration closure](SUPERVISOR_REVIEW.md#pr-14-integration-closure). Canonical findings 0.
 
-S06 (154), S08 (87), S09 (109), S10 (114) and S12 (576) are each `ACCEPTED_WITH_DOCUMENTED_NON_BLOCKING_LIMITATIONS`. At final extraction these 1,040 occurrences awaited integration. [PR #15](SUPERVISOR_REVIEW.md#pr-15-integration) brought integration to 12/12 historically accepted groups and 1,669 occurrences. The [locally accepted S02 amendments](SUPERVISOR_REVIEW.md#s02-acceptance) leave source coverage unchanged and await integration.
+S06 (154), S08 (87), S09 (109), S10 (114) and S12 (576) are each `ACCEPTED_WITH_DOCUMENTED_NON_BLOCKING_LIMITATIONS`. At final extraction these 1,040 occurrences awaited integration. [PR #15](SUPERVISOR_REVIEW.md#pr-15-integration) brought integration to 12/12 historically accepted groups and 1,669 occurrences. The [accepted S02 amendments](SUPERVISOR_REVIEW.md#s02-acceptance) are integrated with unchanged source coverage.
 
 ## S04 section coverage
 

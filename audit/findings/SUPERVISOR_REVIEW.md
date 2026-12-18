@@ -442,3 +442,223 @@ The reviewer's authoritative accounting below supersedes the C1 report figures a
 | Total | 337 | 1105 | 227 | 1669 |
 
 The supervisor accepts ME-01 through ME-05 as documented non-blocking limitations of B.1 evidence preparation. All remain OPEN and constrain claims, backlog migration and later engineering decisions. Extraction-time limitations and original counting codes still apply. Acceptance provides no application or runtime certification. See the [resume boundary](PROGRESS.md#resume-boundary).
+
+## PR 16 integration
+
+AI-0.5.6-B.2-P.2 records B.1 COMPLETE_AND_INTEGRATED. B1-F05 CLOSED.
+S02-NORM-OBS-001 CLOSED — REPORTING_ONLY. This checkpoint supersedes earlier
+pending integration instructions and preserves their historical scope.
+
+Supervisor-supplied, repository-owner-approved PR #16 acceptance evidence records
+mandatory Maven verify CI passed, integrated candidate fingerprints 6/6,
+historical artifacts 15/15 byte-identical, non-S02 batches 11/11 unchanged,
+checkout verification 32/32 and zero integrity failures. Local and remote
+engineering branches were retired and protected master was synchronised and
+clean at acceptance. These are historical attestations.
+
+P.2 independently checked local merge
+`e3a585c1967e5a41f3faca80c8f178e0b8f8045f` with first parent
+`212cceca0db602abe29ea3ff97562991ce138620` and accepted second parent
+`ba770be596836456f17670f2a10d75a611487004`, the clean starting checkouts,
+artifact checksums and integrated population. It did not repeat remote checks
+or the semantic review. See the [current boundary](PROGRESS.md#resume-boundary).
+
+## B2 contract acceptance
+
+Recorded 17 December 2026 under AI-0.5.6-B.2-P.3, Stage 2. The engineering
+supervisor accepted canonical contract 1.0.0 against the following C1
+working copies, relative to audit/findings. These are pre-P.3 byte hashes.
+
+| Reviewed file | SHA-256 |
+|---|---|
+| canonical/CANONICAL_SCHEMA.md | `fe140d51bf7b9752b60fc47285909674f18e0f83d5850e3653b2103b0cb0a331` |
+| canonical/CONSOLIDATION_MANIFEST.md | `b4f4f089dfb9f1b1840bd4de0f953c00a592fc4fada08bcb1faa8f39da9e423c` |
+| canonical/README.md | `1ab746d5ff1d5f00491c9ba6223ccbf6fded737dea43c249a8cc926231ed310c` |
+| canonical/REVIEW.md | `87ca6d9875fd9f391e9eaded72a3f94df71d3029235cf47c4f32671c1df9afd6` |
+| EXTRACTION_MANIFEST.md | `ea4f022c301f70eb9d019631abb1aef72687405ec44709a73ffca3097ebc51e8` |
+| PROGRESS.md | `2cab6e2e5c606ce1ddc78b94aa7dcca803af9dd9238da9e2627a7544ab428eb3` |
+| README.md | `8ffb3f2f6daacc0435ba13e79529cfe90226db123df910ce7372fbbb1e40ec3d` |
+| SOURCE_INVENTORY.md | `b6e0ffe229ddabb9ce49de3f108486e1faf5a6da7dfb90ea2ad86de4821a5da9` |
+| SUPERVISOR_REVIEW.md | `cf30cad89cea4c2dde800babef98ab4a14b6f87355c7cfea153ad32c0eed688f` |
+
+The supervisor supplied independent AI-0.5.6-B.2-P.2-C1-R outcome
+READY_FOR_PILOT. The reviewer reported 9/9 fingerprints, 5/5 corrections,
+6/6 design refinements retained, zero new material findings, 12/12 groups,
+12/12 unchanged batches, 15/15 unchanged evidence artifacts, 9/9 anchors,
+50/50 frozen inputs and zero review-created changes.
+
+B2-P2-RF-001, B2-P2-RF-002, B2-P2-RF-003, B2-P2-RF-004, B2-P2-RF-005
+and B2-CONTRACT-OBS-001 are CLOSED. B1-F02 and B1-F03 continue through
+B.2. ME-01 through ME-05 remain OPEN. PR #16 dispositions stand.
+P.3 separately checked the initial bytes, pin and populations. Authority
+covers draft consolidation only. Pilot acceptance, allocation, wider work
+and integration remain separate. No application assessment follows.
+
+## B2 pilot persistence clarification
+
+17 December 2026. The supervisor accepted the P.3 CLARIFICATION_REQUIRED
+discrepancy and authorised B2-P3-CL-001 in AI-0.5.6-B.2-P.3-C for the
+original 50 only. Markdown owns provisional bindings to incomplete JSON
+fragments. Contract 1.0.0 and prior closures stand. [P3C-DRAFT-1](canonical/REVIEW.md#p3c-draft-1)
+awaits independent semantic and identity review, including verification of
+this working method. No pilot acceptance, allocation or integration decision
+has been supplied.
+
+## P3 independent review
+
+17 December 2026. Under AI-0.5.6-B.2-P.3-C1 the supervisor supplied the
+AI-0.5.6-B.2-P.3-R result for P3C-DRAFT-1. CORRECTION_REQUIRED, three
+blocking and six non-blocking findings. B2-P3-CL-001 VERIFIED for provisional
+representation only. B2-P3-OBS-001 CONFIRMED_MATERIAL_GRANULARITY_DEFECT.
+Permanent allocation WITHHELD. The supervisor required treatment of all nine.
+
+[Draft 2 author response](canonical/REVIEW.md#p3c-draft-2) records
+B2-P3-RF-001 through B2-P3-RF-009 as CORRECTED_PENDING_INDEPENDENT_VERIFICATION.
+B2-P3-OBS-001 remains pending independent correction verification.
+No independent closure, supervisor pilot acceptance or wider authority.
+
+## P4 pilot acceptance
+
+17 December 2026, AI-0.5.6-B.2-P.4-I. The supervisor supplied independent
+AI-0.5.6-B.2-P.3-C1-R outcome READY_WITH_DOCUMENTED_NON_BLOCKING_LIMITATIONS
+for P3C-DRAFT-2. Supervisor disposition ACCEPTED_WITH_DOCUMENTED_NON_BLOCKING_LIMITATIONS.
+This decision applies exclusively to the eleven pre-update working-file
+SHA-256 fingerprints below, relative to audit/findings/. Retain this inventory
+when the acceptance documents advance. No original review transcript is claimed.
+
+| Reviewed path | SHA-256 |
+|---|---|
+| EXTRACTION_MANIFEST.md | `ea4f022c301f70eb9d019631abb1aef72687405ec44709a73ffca3097ebc51e8` |
+| PROGRESS.md | `148012fbfb9019a4302db379578f4470ad22dfa1ad1397150b8f94851e6e68cf` |
+| README.md | `8ffb3f2f6daacc0435ba13e79529cfe90226db123df910ce7372fbbb1e40ec3d` |
+| SOURCE_INVENTORY.md | `b6e0ffe229ddabb9ce49de3f108486e1faf5a6da7dfb90ea2ad86de4821a5da9` |
+| SUPERVISOR_REVIEW.md | `54dfee80ed122a79ed17cb646e9c79adbc2d4bc51b8140fd319cfa59a2146245` |
+| canonical/CANONICAL_SCHEMA.md | `fe140d51bf7b9752b60fc47285909674f18e0f83d5850e3653b2103b0cb0a331` |
+| canonical/CONSOLIDATION_MANIFEST.md | `8c818e67315a1310ab1f83da5b6118b69566adaf7f3d41dbd43ba94fadba8520` |
+| canonical/README.md | `46afe251e852557ff723393d0c1f99de9fb4d069fbf269907cbb5309b6dfa367` |
+| canonical/REVIEW.md | `d18e3a73e95885a0edc21ce741f7bf1360b2f9625df6ebef177e15be81c48e3b` |
+| canonical/pilot/README.md | `e2335d25b040eabbd94699abe2493b611164882183a5879c4fa505e9d8dfb02d` |
+| canonical/pilot/fragments.json | `04a23e22025c67ad1272aa502fc1071fd657c8a38d6a5fbac40efe1314802b3a` |
+
+B2-P3-RF-001 through B2-P3-RF-009 are CLOSED following independent
+verification. B2-P3-OBS-001 is CLOSED following independent verification of
+the material granularity correction. B2-P3-CL-001 is ACCEPTED for continued
+provisional persistence only, with suitability independently verified.
+New material defects reported by the regression were zero.
+
+The supervisor accepts the [provisional population](canonical/CONSOLIDATION_MANIFEST.md#p4-accepted-pilot)
+and its identity, account, relationship, selector and historical coverage
+semantics. The unavailable original Draft 1 bytes are an accepted non-blocking
+limitation. Independent assessment used the immutable historical sources,
+[durable correspondence](canonical/pilot/README.md#p3c-draft-1-to-p3c-draft-2)
+and accepted contract. Neither independent byte-level transformation comparison
+nor exact preservation of unavailable original child positions is established.
+
+This decision grants no authority for reservation, allocation, authoritative
+materialisation, acceptance of an authoritative snapshot, broader processing
+or integration. No current implementation or runtime defect follows.
+
+## P4 allocation authority and pending review
+
+2026-12-17. Author checkpoint by Codex. The engineering supervisor's
+AI-0.5.6-B.2-P.4 assignment, stages 1 and 3, separately authorised permanent
+allocation and initial materialisation of accepted P3C-DRAFT-2 only.
+The [ledger](canonical/REVIEW.md#p4-reservation) records 114 issued and
+reserved numbers. [P4-CANDIDATE-1](canonical/REVIEW.md#p4-candidate-1)
+passed author checks for 114 records and 50 dispositions. The prior
+acceptance and reviewed hashes remain provisional in scope. Historical
+sources, raw batches and evidence remain pinned. The unavailable Draft 1
+bytes still limit comparison. No implementation or runtime assessment.
+
+Independent authoritative review PENDING, reviewer unassigned. Supervisor
+acceptance PENDING. No authoritative records accepted. Official accepted
+consolidation **0/1,669**. No wider processing or integration authorised.
+
+## P4 authoritative acceptance
+
+17 December 2026, AI-0.5.6-B.2-P.4-F. The engineering supervisor supplied
+independent review AI-0.5.6-B.2-P.4-R of P4-CANDIDATE-1 under canonical
+contract 1.0.0. Independent outcome READY_WITH_DOCUMENTED_NON_BLOCKING_LIMITATIONS.
+Supervisor authoritative disposition ACCEPTED_WITH_DOCUMENTED_NON_BLOCKING_LIMITATIONS.
+The supervisor accepts the exact independently fingerprinted authoritative
+pilot. The original reviewer transcript is unavailable to this finalisation
+agent. The findings below are attributed to supervisor-supplied review evidence.
+
+The following pre-finalisation inventory preserves the independently reviewed
+working-copy and canonical Git-content SHA-256 fingerprints, relative to
+audit/findings/. The acceptance entries in the four authorised documentation
+files advance their content while retaining the reviewed inventory. All
+authoritative JSON, accepted pilot artifacts and the contract remain identical.
+
+| Reviewed path | Working-copy SHA-256 | Git-content SHA-256 |
+|---|---|---|
+| EXTRACTION_MANIFEST.md | `ea4f022c301f70eb9d019631abb1aef72687405ec44709a73ffca3097ebc51e8` | `f306196c938a5043c614697bf272c6a8b81b83dc7739af6b550f8d2f2f2435de` |
+| PROGRESS.md | `ce4608c5c76fe364bbf37dbdea63bbf846168825c6dd79ba4bcc6b3efa76b0e6` | `1f8396f616a13545114e8e633f70cd448100b79b4d4e7d44dc536da3f2438129` |
+| README.md | `8ffb3f2f6daacc0435ba13e79529cfe90226db123df910ce7372fbbb1e40ec3d` | `9955088169ed5f8558e305849e983ab75fe61533f5eb3333245214fde94d9af0` |
+| SOURCE_INVENTORY.md | `b6e0ffe229ddabb9ce49de3f108486e1faf5a6da7dfb90ea2ad86de4821a5da9` | `c04c1952ba8d31ff841bbdc69408dfbcbad3223df0cfd183ff0893100a40eaeb` |
+| SUPERVISOR_REVIEW.md | `683e31199a41eb942fb750f1bdc818d391211ace20b6589984c1f4591465e0de` | `2ba77b123c4231471f8089609747078aecf3e9a9d7197fce3b34a708129e7f75` |
+| canonical/CANONICAL_SCHEMA.md | `fe140d51bf7b9752b60fc47285909674f18e0f83d5850e3653b2103b0cb0a331` | `fe140d51bf7b9752b60fc47285909674f18e0f83d5850e3653b2103b0cb0a331` |
+| canonical/CONSOLIDATION_MANIFEST.md | `639a2c2954bb4efa93a8aa40d97974d9dc548cc249756bf49262e4d0afcb059d` | `639a2c2954bb4efa93a8aa40d97974d9dc548cc249756bf49262e4d0afcb059d` |
+| canonical/README.md | `46afe251e852557ff723393d0c1f99de9fb4d069fbf269907cbb5309b6dfa367` | `46afe251e852557ff723393d0c1f99de9fb4d069fbf269907cbb5309b6dfa367` |
+| canonical/REVIEW.md | `50b91e3c0c9eb4397f76a6c3d790dcdb639c2b1d3be07ed18c0d8e5c293d9826` | `50b91e3c0c9eb4397f76a6c3d790dcdb639c2b1d3be07ed18c0d8e5c293d9826` |
+| canonical/mappings/S01/batch-001.json | `7e6125bdb6ed2927719de9c7b1456efd78ef832d7e6dda8154df931a07bbdcfb` | `7e6125bdb6ed2927719de9c7b1456efd78ef832d7e6dda8154df931a07bbdcfb` |
+| canonical/mappings/S02/batch-001.json | `91898179498ce00caab740bfa8c2e147d59c34f7b12f7f662b661af106fc5786` | `91898179498ce00caab740bfa8c2e147d59c34f7b12f7f662b661af106fc5786` |
+| canonical/mappings/S03/batch-001.json | `27e4eb5b10e81186c1bd048133b54eb4b263c36de86453e5f7bb5055cb2fac5c` | `27e4eb5b10e81186c1bd048133b54eb4b263c36de86453e5f7bb5055cb2fac5c` |
+| canonical/mappings/S04/batch-001.json | `591fe3c6ee58a4f298ae0b09898f139b1dad301b8ecaba5d08251ea5485f2ec8` | `591fe3c6ee58a4f298ae0b09898f139b1dad301b8ecaba5d08251ea5485f2ec8` |
+| canonical/mappings/S05/batch-001.json | `7ef3cacb230e2bef2f93655cc34f7b3210bbb9570f9dd647c36360ee235efbd2` | `7ef3cacb230e2bef2f93655cc34f7b3210bbb9570f9dd647c36360ee235efbd2` |
+| canonical/mappings/S06/batch-001.json | `d1b1c0456fe884c87a39777161c569a1425f4a010e339c99eb453b69af79d211` | `d1b1c0456fe884c87a39777161c569a1425f4a010e339c99eb453b69af79d211` |
+| canonical/mappings/S07/batch-001.json | `444bea93bc4afab9a530751140cd3f464e82f2167f323459bcda85cc89e87f2e` | `444bea93bc4afab9a530751140cd3f464e82f2167f323459bcda85cc89e87f2e` |
+| canonical/mappings/S08/batch-001.json | `7cadd880d3f10425f74678f64b7655b719bcc243fa8c99788a734294ac2c14fa` | `7cadd880d3f10425f74678f64b7655b719bcc243fa8c99788a734294ac2c14fa` |
+| canonical/mappings/S09/batch-001.json | `75141eb100d6c853dfcd5d070fc6f3976303663e3df69eab2ea6d1310c31584a` | `75141eb100d6c853dfcd5d070fc6f3976303663e3df69eab2ea6d1310c31584a` |
+| canonical/mappings/S10/batch-001.json | `248e71cfa33bb31f4a827f1c24af12c2253de9d46cc85bf4f7918ce17d083342` | `248e71cfa33bb31f4a827f1c24af12c2253de9d46cc85bf4f7918ce17d083342` |
+| canonical/mappings/S11/batch-001.json | `a73aec991d43d26b8cc0f9ec2358622e780240ee84ac8a965d58c6c3e29b1409` | `a73aec991d43d26b8cc0f9ec2358622e780240ee84ac8a965d58c6c3e29b1409` |
+| canonical/mappings/S12/batch-001.json | `5e476825418b6d97ec6609f79e54bb2aeb3e5aa733243737886d4f4ab9a73202` | `5e476825418b6d97ec6609f79e54bb2aeb3e5aa733243737886d4f4ab9a73202` |
+| canonical/pilot/README.md | `e2335d25b040eabbd94699abe2493b611164882183a5879c4fa505e9d8dfb02d` | `e2335d25b040eabbd94699abe2493b611164882183a5879c4fa505e9d8dfb02d` |
+| canonical/pilot/fragments.json | `04a23e22025c67ad1272aa502fc1071fd657c8a38d6a5fbac40efe1314802b3a` | `04a23e22025c67ad1272aa502fc1071fd657c8a38d6a5fbac40efe1314802b3a` |
+| canonical/records/batch-001.json | `e27d5c7da626c0d0ca9e92877379a5e98f7da2f67529f6bda599809d11ffecbd` | `e27d5c7da626c0d0ca9e92877379a5e98f7da2f67529f6bda599809d11ffecbd` |
+| canonical/records/batch-002.json | `30dc536c16a3a9c83e15b45222e2bf73745ce343e3eb667cccea2d563576a6e7` | `30dc536c16a3a9c83e15b45222e2bf73745ce343e3eb667cccea2d563576a6e7` |
+| canonical/records/batch-003.json | `80b06687645b146a66ddeccdda6acea8d393f68c9d2f44cdd4e4e181311ef6f0` | `80b06687645b146a66ddeccdda6acea8d393f68c9d2f44cdd4e4e181311ef6f0` |
+
+Independent results: 26/26 candidate fingerprints and 26/26 canonical
+Git-content fingerprints matched, permanent identity allocation 114/114,
+complete record equivalence 114/114, complete coverage equivalence 50/50,
+historical accounts 143/143, evidence edges 149/149, canonical links 21/21,
+selector references 150/150 and targeted corrections 9/9 verified.
+Semantic discrepancies 0. New correction findings 0.
+
+The supervisor accepts these documented non-blocking limitations.
+
+- Original Draft 1 bytes remain unavailable. Direct comparison against accepted
+  Draft 2 succeeded.
+- Shared evidence families do not establish independent technical corroboration.
+- Complete structural and semantic equivalence was independently verified.
+  Broader identity assessment relies on previous independent provisional acceptance.
+- Current implementation and deployed runtime remain unassessed.
+- Full-population consolidation and preservation remain incomplete.
+
+The independent review initially applied canonical LF requirements incorrectly
+to immutable historical raw files. A subsequent checksum comparison required
+hexadecimal case normalisation. Corrected validation completed successfully
+without candidate changes. Both diagnostics were reviewer-script issues.
+
+B2-P3-RF-001 through RF-009 and B2-P3-OBS-001 remain CLOSED.
+B2-P3-CL-001 remains accepted for historical provisional persistence.
+B1-F02 and B1-F03 preservation is accepted within the pilot only, with
+full-population obligations outstanding. ME-01 through ME-05 remain OPEN.
+RAW-S03-081 remains UNRESOLVED.
+
+This decision supersedes the pending authoritative acceptance checkpoint.
+The [review entry](canonical/REVIEW.md#p4-candidate-1-authoritative-acceptance)
+retains the stable batch review key and immutable reservation history.
+Local acceptance covers 114 identities and 50 historical coverage dispositions
+(47 MAPPED, one UNRESOLVED, two NO_STANDALONE_CONCERN). Integrated authoritative
+identities and coverage both remain zero. B.2 is IN_PROGRESS. Repository
+integration is NOT_STARTED. B.1 remains COMPLETE_AND_INTEGRATED.
+
+The combined contract and pilot are prepared for controlled staging subject
+to final regression and repository integrity verification. This acceptance
+authorises recording authoritative pilot acceptance only. Publication,
+integration, wider consolidation, current implementation assessment and
+application remediation require separate authority. Candidate-specific
+mandatory remote CI and repository-owner publication and integration decisions
+remain outstanding.

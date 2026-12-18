@@ -1,0 +1,193 @@
+{
+  "schemaVersion": "1.0.0",
+  "review": "P4-CANDIDATE-1",
+  "coverage": [
+    {
+      "rawId": "RAW-S12-001",
+      "disposition": "NO_STANDALONE_CONCERN",
+      "rationale": "The roadmap sets broad readiness and interview-learning goals. No specific control, mechanism, unresolved claim or necessary interpretive target is identified."
+    },
+    {
+      "rawId": "RAW-S12-233",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The explicit acceptance item carries forward the same integrated gap, without an execution result.",
+          "scope": "Normal HTTP creation through production wiring with real MySQL and Kafka.",
+          "accountIndex": 2,
+          "baseline": "6 December 2026, 6e8adc332dc6b2ec396f3f3d362e8d4b78878998 / S12 Transactional Outbox L563",
+          "basis": "GAP",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:SYSTEM_IMPROVE_ROADMAP.md#L563-L566",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-10.txt#L369-L369",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L28-L28",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L57-L57"
+          ],
+          "strength": "DIRECT",
+          "dependence": "DERIVED",
+          "origins": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L164-L170"
+          ],
+          "issues": [
+            {
+              "number": 8,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L45-L51",
+              "rationale": "Order publication epic, including its foundations."
+            },
+            {
+              "number": 10,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "Historical integrated Order proof only. A.2 lines 28 and 57 limit compatibility to immediate downstream decoding. Wider routes and live status remain outside scope."
+            },
+            {
+              "number": 9,
+              "role": "DEPENDENCY",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L47-L51",
+              "rationale": "The historical #10 proof assignment depends on #9 dispatch."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0018"
+        },
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "CONTEXT",
+          "rationale": "The link locates the implementation dependency. Open tracking alone cannot demonstrate a missing caller.",
+          "scope": "Production dispatch after local commit, excluding individual relay methods.",
+          "accountIndex": 1,
+          "baseline": "6 December 2026, bca7938bd57c488d16ad5b49e9978aeae0cee87f / S02 §3 Automatic dispatch L164",
+          "basis": "FINDING",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:SYSTEM_IMPROVE_ROADMAP.md#L563-L566",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-10.txt#L369-L369"
+          ],
+          "strength": "DIRECT",
+          "dependence": "DERIVED",
+          "origins": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/order-service.md#L164-L170"
+          ],
+          "issues": [
+            {
+              "number": 8,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L45-L51",
+              "rationale": "Order publication epic, including its foundations."
+            },
+            {
+              "number": 9,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L46-L51",
+              "rationale": "Automatic claim-to-relay implementation only."
+            }
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0002"
+        }
+      ],
+      "rationale": "The roadmap repeats the open test requirement and identifies the dispatch work it would exercise. It supplies no fresh source inspection."
+    },
+    {
+      "rawId": "RAW-S12-234",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The source frames this choice. Approval remains unknown.",
+          "scope": "Generic critical publication path only. The adjacent Order status is separate.",
+          "accountIndex": 0,
+          "baseline": "Roadmap plan October 2026 to February 2027 (individual proposal date unspecified) / S12 Transactional Outbox L568",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:SYSTEM_IMPROVE_ROADMAP.md#L568-L584",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-10.txt#L370-L370"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-03"
+          ],
+          "target": "CAF-0113"
+        }
+      ],
+      "rationale": "All six parts form one critical-path design. Order is nearby context, with no claim that every publisher implements this flow. The adjacent Order issue scopes concern a specific path and do not define this generic design."
+    },
+    {
+      "rawId": "RAW-S12-381",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The timing direction proposes a scope boundary. Its historical postponement is recorded separately.",
+          "scope": "Phase 6 after controlled deployment and readiness gates.",
+          "accountIndex": 0,
+          "baseline": "Roadmap plan October 2026 to February 2027 (individual proposal date unspecified) / S12 14. Phase 6 --- Controlled Cloud Deployment L956",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:SYSTEM_IMPROVE_ROADMAP.md#L956-L957",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-10.txt#L517-L517",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:SYSTEM_IMPROVE_ROADMAP.md#L907-L955"
+          ],
+          "strength": "INDIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-03"
+          ],
+          "target": "CAF-0114"
+        },
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "DOCUMENTS_DEFERRAL",
+          "rationale": "Preserve the reported sequencing without adopting it.",
+          "scope": "Phase 6 after controlled deployment and readiness gates.",
+          "accountIndex": 1,
+          "baseline": "Roadmap plan October 2026 to February 2027 (individual proposal date unspecified) / S12 14. Phase 6 --- Controlled Cloud Deployment L956",
+          "basis": "DEFERRAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:SYSTEM_IMPROVE_ROADMAP.md#L956-L957",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-10.txt#L517-L517",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:SYSTEM_IMPROVE_ROADMAP.md#L907-L955"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "scopeOfChange": "Roadmap defers further evaluation past the initial cloud exercise. No earlier adoption or rejection evidenced.",
+          "gaps": [
+            "ME-03"
+          ],
+          "target": "CAF-0114"
+        }
+      ],
+      "rationale": "One sequencing gate applies to the illustrative ECS, managed Kafka, Kubernetes and other options. The roadmap postpones evaluation itself."
+    },
+    {
+      "rawId": "RAW-S12-576",
+      "disposition": "NO_STANDALONE_CONCERN",
+      "rationale": "A general depth-over-breadth rule for project work. It specifies no independent architectural change, test result or required target and cannot override dated progress evidence."
+    }
+  ]
+}

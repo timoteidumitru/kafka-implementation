@@ -166,9 +166,9 @@ The combined standard-library check reconciled identifiers, counts, classificati
 
 ## PR #15 and S02 normalisation
 
-[PR #15](SUPERVISOR_REVIEW.md#pr-15-integration) integrated the five remaining groups. All 12 groups are extracted, persisted, historically accepted and integrated. Zero groups await extraction. The integrated predecessor contains 1,554 classified occurrences and 115 conditional S02 nulls. The uncommitted C1 [amendments](SUPERVISOR_REVIEW.md#s02-classification-amendments) fill only those nulls. The [supervisor accepted all 115](SUPERVISOR_REVIEW.md#s02-acceptance) after independent review. Integration remains pending.
+[PR #15](SUPERVISOR_REVIEW.md#pr-15-integration) integrated the five remaining groups. All 12 groups are extracted, persisted, historically accepted and integrated. Zero groups await extraction. The integrated predecessor contains 1,554 classified occurrences and 115 conditional S02 nulls. The C1 [amendments](SUPERVISOR_REVIEW.md#s02-classification-amendments) fill only those nulls. The [supervisor accepted all 115](SUPERVISOR_REVIEW.md#s02-acceptance) after independent review. [PR #16](SUPERVISOR_REVIEW.md#pr-16-integration) integrated the accepted candidate. Earlier staging instructions are historical.
 
-| Primary classification | Integrated | Added in S02 | Candidate |
+| Primary classification | PR #15 | Added in S02 | PR #16 |
 |---|---:|---:|---:|
 | SOURCE_OBSERVATION | 223 | 50 | 273 |
 | HISTORICAL_FINDING | 237 | 32 | 269 |
@@ -181,9 +181,9 @@ The combined standard-library check reconciled identifiers, counts, classificati
 | INSUFFICIENT_EVIDENCE | 1 | 0 | 1 |
 | Non-null | 1554 | 115 | 1669 |
 
-Candidate nulls 0. Both populations retain 1,669 occurrences, global E/O/D 337/1105/227, S02 E/O/D 48/23/44 and zero canonical findings. The accepted local candidate has 1,669 globally unique raw IDs and zero outstanding classification corrections. The original B1-F05 notes record extraction-time limitations.
+PR #16 nulls 0. Both populations retain 1,669 occurrences, global E/O/D 337/1105/227, S02 E/O/D 48/23/44 and zero canonical findings. The integrated candidate has 1,669 globally unique raw IDs and zero outstanding classification corrections. The original B1-F05 notes record extraction-time limitations.
 
 | S02 revision | Canonical Git content SHA-256 (LF) |
 |---|---|
 | PR #15 merge | `F8EC36E334253FFCBFEBF31CB825EE767FE94F2E9B2B0427E9EBAED3C8115D61` |
-| Accepted local candidate | `34B57B542351F42D6722ABFFFB35739D7009EB6F66128D7E1FBEAE5F34FCFAD7` |
+| PR #16 merge | `34B57B542351F42D6722ABFFFB35739D7009EB6F66128D7E1FBEAE5F34FCFAD7` |

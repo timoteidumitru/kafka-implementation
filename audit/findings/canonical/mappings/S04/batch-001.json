@@ -1,0 +1,352 @@
+{
+  "schemaVersion": "1.0.0",
+  "review": "P4-CANDIDATE-1",
+  "coverage": [
+    {
+      "rawId": "RAW-S04-001",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "PART",
+            "index": 0
+          },
+          "role": "SUPPORTS",
+          "rationale": "The summary explicitly lists this strength. Protection is limited to the stated capability.",
+          "scope": "Inventory Phase 0 summary, a real `InventoryItem` aggregate.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 1. Executive Summary L9",
+          "basis": "OBSERVATION",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/inventory-service.md#L9-L12",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-04.txt#L86-L86"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "target": "CAF-0036"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 1
+          },
+          "role": "SUPPORTS",
+          "rationale": "The summary explicitly lists this strength. Protection is limited to the stated capability.",
+          "scope": "Inventory Phase 0 summary, encapsulated stock reservation behaviour.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 1. Executive Summary L9",
+          "basis": "OBSERVATION",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/inventory-service.md#L9-L12",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-04.txt#L86-L86"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "target": "CAF-0037"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 2
+          },
+          "role": "SUPPORTS",
+          "rationale": "The summary explicitly lists this strength. Protection is limited to the stated capability.",
+          "scope": "Inventory Phase 0 summary, transactional mutation.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 1. Executive Summary L9",
+          "basis": "OBSERVATION",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/inventory-service.md#L9-L12",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-04.txt#L86-L86"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "target": "CAF-0038"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 3
+          },
+          "role": "SUPPORTS",
+          "rationale": "The summary explicitly lists this strength. Protection is limited to the stated capability.",
+          "scope": "Inventory Phase 0 summary, database locking.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 1. Executive Summary L9",
+          "basis": "OBSERVATION",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/inventory-service.md#L9-L12",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-04.txt#L86-L86"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "target": "CAF-0039"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 4
+          },
+          "role": "SUPPORTS",
+          "rationale": "The summary explicitly lists this strength. Protection is limited to the stated capability.",
+          "scope": "Inventory Phase 0 summary, persisted processed-event IDs.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 1. Executive Summary L9",
+          "basis": "OBSERVATION",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/inventory-service.md#L9-L12",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-04.txt#L86-L86"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "target": "CAF-0040"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 5
+          },
+          "role": "SUPPORTS",
+          "rationale": "The summary explicitly lists this strength. Protection is limited to the stated capability.",
+          "scope": "Inventory Phase 0 summary, Kafka event publication.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 1. Executive Summary L9",
+          "basis": "OBSERVATION",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/inventory-service.md#L9-L12",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-04.txt#L86-L86"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "target": "CAF-0041"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 6
+          },
+          "role": "SUPPORTS",
+          "rationale": "The summary explicitly lists this strength. Protection is limited to the stated capability.",
+          "scope": "Inventory Phase 0 summary, retry/DLT foundations.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 1. Executive Summary L9",
+          "basis": "OBSERVATION",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/inventory-service.md#L9-L12",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-04.txt#L86-L86"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "target": "CAF-0042"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 7
+          },
+          "role": "SUPPORTS",
+          "rationale": "The summary explicitly lists this strength. Protection is limited to the stated capability.",
+          "scope": "Inventory Phase 0 summary, observability.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 1. Executive Summary L9",
+          "basis": "OBSERVATION",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/inventory-service.md#L9-L12",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-04.txt#L86-L86"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "target": "CAF-0043"
+        }
+      ],
+      "rationale": "Preserve all eight positive elements as bounded capabilities. The aggregate and encapsulation address different design properties. Integration foundations imply neither atomic delivery nor tested recovery."
+    },
+    {
+      "rawId": "RAW-S04-012",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The scenario limits what persisted IDs can establish. Issue #11 supplies investigation context only. A.2 qualifies the assigned-ID premise and duplicate evidence without establishing insert or merge.",
+          "scope": "Separate completion of marker and reservation only.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 4. HIGH PRIORITY --- Idempotency Transaction Boundary L56",
+          "basis": "HYPOTHESIS",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/inventory-service.md#L56-L65",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-04.txt#L97-L97",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/inventory-service.md#L47-L55",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L25-L27"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "issues": [
+            {
+              "number": 11,
+              "role": "SCOPE",
+              "source": "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/A2-evidence-reconciliation.txt#L48-L51",
+              "rationale": "Inventory idempotency investigation only. No duplicate outcome or replay authority follows."
+            }
+          ],
+          "gaps": [
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0044"
+        }
+      ],
+      "rationale": "Parts 0–3 form one ordered counterexample. Marker success, failed reservation and skipped redelivery are conditional steps, with no confirmed duplicate or persistence operation inferred."
+    },
+    {
+      "rawId": "RAW-S04-016",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "WHOLE"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The source frames this choice. Approval remains unknown.",
+          "scope": "Inventory local transaction through post-commit Kafka handoff.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 Phase 1 action --- Transactional Outbox L89",
+          "basis": "PROPOSAL",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/inventory-service.md#L89-L102",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-04.txt#L101-L101"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-03"
+          ],
+          "target": "CAF-0045"
+        }
+      ],
+      "rationale": "Parts 0–2 are a single transaction and post-commit flow. Inventory explicitly includes the marker, unlike the generic roadmap design."
+    },
+    {
+      "rawId": "RAW-S04-054",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "PART",
+            "index": 0
+          },
+          "role": "SUPPORTS",
+          "rationale": "The verification request leaves this condition open.",
+          "scope": "Inventory recovery with topic auto-creation disabled.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 18. DLT Configuration L309",
+          "basis": "GAP",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/inventory-service.md#L309-L311",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-04.txt#L139-L139"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-05"
+          ],
+          "target": "CAF-0046"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 1
+          },
+          "role": "SUPPORTS",
+          "rationale": "The verification request leaves this condition open.",
+          "scope": "Inventory recovery with topic auto-creation disabled.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 18. DLT Configuration L309",
+          "basis": "GAP",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/inventory-service.md#L309-L311",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-04.txt#L139-L139"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-05"
+          ],
+          "target": "CAF-0047"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 2
+          },
+          "role": "SUPPORTS",
+          "rationale": "The verification request leaves this condition open.",
+          "scope": "Inventory recovery with topic auto-creation disabled.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 18. DLT Configuration L309",
+          "basis": "GAP",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/inventory-service.md#L309-L311",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-04.txt#L139-L139"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-05"
+          ],
+          "target": "CAF-0048"
+        },
+        {
+          "selector": {
+            "type": "PART",
+            "index": 3
+          },
+          "role": "SUPPORTS",
+          "rationale": "The verification request leaves this condition open.",
+          "scope": "Inventory recovery with topic auto-creation disabled.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 18. DLT Configuration L309",
+          "basis": "GAP",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/inventory-service.md#L309-L311",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-04.txt#L139-L139"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-05"
+          ],
+          "target": "CAF-0049"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 59,
+            "end": 96,
+            "quote": "DLT topics\nare explicitly provisioned"
+          },
+          "role": "SUPPORTS",
+          "rationale": "The verification request leaves this condition open.",
+          "scope": "Inventory recovery with topic auto-creation disabled.",
+          "accountIndex": 0,
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 18. DLT Configuration L309",
+          "basis": "GAP",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/inventory-service.md#L309-L311",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-04.txt#L139-L139"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-05"
+          ],
+          "target": "CAF-0050"
+        }
+      ],
+      "rationale": "Disabled automatic creation makes explicit provisioning the common premise. Preserve each operational criterion and the overall existence check."
+    }
+  ]
+}

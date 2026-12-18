@@ -1,0 +1,1306 @@
+{
+  "schemaVersion": "1.0.0",
+  "review": "P4-CANDIDATE-1",
+  "records": [
+    {
+      "id": "CAF-0039",
+      "kind": "SAFEGUARD",
+      "assertion": "Inventory used database locking.",
+      "components": [
+        "INVENTORY"
+      ],
+      "concern": "CONCURRENCY",
+      "scope": "Inventory Phase 0 summary, database locking.",
+      "significance": "Competing requests can observe the same stock.",
+      "historical": [
+        {
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 1. Executive Summary L9",
+          "basis": "OBSERVATION",
+          "account": "Inventory used database locking. Database locks coordinate access to stock."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Database locks coordinate access to stock.",
+      "consequence": "Can restrict contention without proving all race outcomes."
+    },
+    {
+      "id": "CAF-0040",
+      "kind": "SAFEGUARD",
+      "assertion": "Inventory persisted processed event IDs.",
+      "components": [
+        "INVENTORY"
+      ],
+      "concern": "IDEMPOTENCY",
+      "scope": "Inventory Phase 0 summary, persisted processed-event IDs.",
+      "significance": "Duplicate recognition depends on durable identity.",
+      "historical": [
+        {
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 1. Executive Summary L9",
+          "basis": "OBSERVATION",
+          "account": "Inventory persisted processed event IDs. A durable event marker records prior handling."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "A durable event marker records prior handling.",
+      "consequence": "Permits duplicate detection without proving successful reservation or atomic claiming."
+    },
+    {
+      "id": "CAF-0041",
+      "kind": "SAFEGUARD",
+      "assertion": "Inventory had Kafka publication capability.",
+      "components": [
+        "INVENTORY",
+        "KAFKA"
+      ],
+      "concern": "PUBLICATION",
+      "scope": "Inventory Phase 0 summary, Kafka event publication.",
+      "significance": "Other services depend on Inventory outcomes.",
+      "historical": [
+        {
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 1. Executive Summary L9",
+          "basis": "OBSERVATION",
+          "account": "Inventory had Kafka publication capability. The service publishes events to Kafka."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "The service publishes events to Kafka.",
+      "consequence": "Provides a result channel without proving broker acknowledgement."
+    },
+    {
+      "id": "CAF-0042",
+      "kind": "SAFEGUARD",
+      "assertion": "Inventory had retry and dead-letter foundations.",
+      "components": [
+        "INVENTORY",
+        "KAFKA"
+      ],
+      "concern": "RECOVERY",
+      "scope": "Inventory Phase 0 summary, retry/DLT foundations.",
+      "significance": "Failed messages require a recovery path.",
+      "historical": [
+        {
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 1. Executive Summary L9",
+          "basis": "OBSERVATION",
+          "account": "Inventory had retry and dead-letter foundations. Recovery infrastructure supports retries and diversion."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Recovery infrastructure supports retries and diversion.",
+      "consequence": "Provides a failure path without proving provisioning or recovery success."
+    },
+    {
+      "id": "CAF-0043",
+      "kind": "SAFEGUARD",
+      "assertion": "Inventory included observability support.",
+      "components": [
+        "INVENTORY"
+      ],
+      "concern": "OBSERVABILITY",
+      "scope": "Inventory Phase 0 summary, observability.",
+      "significance": "Operators need evidence to distinguish slow processing from failure.",
+      "historical": [
+        {
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 1. Executive Summary L9",
+          "basis": "OBSERVATION",
+          "account": "Inventory included observability support. The audit identifies instrumentation capability in the service."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "The audit identifies instrumentation capability in the service.",
+      "consequence": "Supports diagnosis without establishing signal delivery or coverage."
+    },
+    {
+      "id": "CAF-0044",
+      "kind": "RISK_HYPOTHESIS",
+      "assertion": "A premature marker may suppress Inventory recovery.",
+      "components": [
+        "INVENTORY",
+        "KAFKA"
+      ],
+      "concern": "IDEMPOTENCY",
+      "scope": "Separate completion of marker and reservation only.",
+      "significance": "An early marker can turn a transient failure into a permanent omission.",
+      "historical": [
+        {
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 4. HIGH PRIORITY --- Idempotency Transaction Boundary L56",
+          "basis": "HYPOTHESIS",
+          "account": "A premature marker may suppress Inventory recovery. If the marker survives failed stock work, redelivery may be treated as a duplicate."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "If the marker survives failed stock work, redelivery may be treated as a duplicate.",
+      "consequence": "Reservation may never occur.",
+      "uncertainty": "Force stock rollback and redeliver. Marker rollback or successful reprocessing would break the path. Assigned-ID insert versus merge is unresolved. A.2 leaves saveAndFlush with an assigned ID, guard outcomes and marker survival unverified. Duplicate reservation was neither demonstrated nor ruled out.",
+      "links": [
+        {
+          "type": "QUALIFIES",
+          "scope": "Meaning of a persisted ID",
+          "rationale": "A stored ID may precede business success in the depicted failure path.",
+          "evidence": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/inventory-service.md#L9-L12",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/inventory-service.md#L56-L65"
+          ],
+          "target": "CAF-0040"
+        },
+        {
+          "type": "QUALIFIES",
+          "scope": "Transaction reach",
+          "rationale": "Transactional stock updates alone do not include a separately committed marker.",
+          "evidence": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/inventory-service.md#L9-L12",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/inventory-service.md#L56-L65"
+          ],
+          "target": "CAF-0038"
+        }
+      ]
+    },
+    {
+      "id": "CAF-0045",
+      "kind": "DECISION_QUESTION",
+      "assertion": "Should Inventory commit marker, stock and intent together before relay?",
+      "components": [
+        "INVENTORY",
+        "KAFKA"
+      ],
+      "concern": "TRANSACTIONS",
+      "scope": "Inventory local transaction through post-commit Kafka handoff.",
+      "significance": "One rollback boundary determines whether redelivery can finish incomplete work.",
+      "historical": [
+        {
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 Phase 1 action --- Transactional Outbox L89",
+          "basis": "PROPOSAL",
+          "account": "Propose one commit for ProcessedEvent, mutation and OutboxEvent followed by publisher delivery to Kafka."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Joint commit limits partial effects but needs relay recovery. Separate writes simplify wiring while leaving a failure window.",
+      "uncertainty": "Atomicity versus relay cost. No approval or delivery evidence.",
+      "approval": "PENDING",
+      "links": [
+        {
+          "type": "OVERLAPS",
+          "scope": "Local intent before relay",
+          "rationale": "Inventory adds processed-event participation to the generic sequence.",
+          "evidence": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/inventory-service.md#L89-L102",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:SYSTEM_IMPROVE_ROADMAP.md#L568-L584"
+          ],
+          "target": "CAF-0113"
+        }
+      ]
+    },
+    {
+      "id": "CAF-0046",
+      "kind": "VERIFICATION_GAP",
+      "assertion": "Inventory DLT compatible partition counts required verification.",
+      "components": [
+        "INVENTORY",
+        "KAFKA"
+      ],
+      "concern": "RECOVERY",
+      "scope": "Inventory recovery with topic auto-creation disabled.",
+      "significance": "Partition compatibility affects whether a failed record can be routed.",
+      "historical": [
+        {
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 18. DLT Configuration L309",
+          "basis": "GAP",
+          "account": "Inventory DLT compatible partition counts required verification."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Cannot establish routability.",
+      "uncertainty": "Compare source and DLT partition routing. No result is supplied."
+    },
+    {
+      "id": "CAF-0047",
+      "kind": "VERIFICATION_GAP",
+      "assertion": "Inventory DLT retention required verification.",
+      "components": [
+        "INVENTORY",
+        "KAFKA"
+      ],
+      "concern": "RECOVERY",
+      "scope": "Inventory recovery with topic auto-creation disabled.",
+      "significance": "Retention determines the investigation window.",
+      "historical": [
+        {
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 18. DLT Configuration L309",
+          "basis": "GAP",
+          "account": "Inventory DLT retention required verification."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Cannot establish evidence availability.",
+      "uncertainty": "Compare retention with the recovery window. No result is supplied."
+    },
+    {
+      "id": "CAF-0048",
+      "kind": "VERIFICATION_GAP",
+      "assertion": "Inventory DLT monitoring required verification.",
+      "components": [
+        "INVENTORY",
+        "KAFKA"
+      ],
+      "concern": "RECOVERY",
+      "scope": "Inventory recovery with topic auto-creation disabled.",
+      "significance": "Recovery failures must be observable.",
+      "historical": [
+        {
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 18. DLT Configuration L309",
+          "basis": "GAP",
+          "account": "Inventory DLT monitoring required verification."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Cannot establish operator detection.",
+      "uncertainty": "Exercise failure alerts. No result is supplied."
+    },
+    {
+      "id": "CAF-0049",
+      "kind": "VERIFICATION_GAP",
+      "assertion": "Inventory DLT documented recovery required verification.",
+      "components": [
+        "INVENTORY",
+        "KAFKA"
+      ],
+      "concern": "RECOVERY",
+      "scope": "Inventory recovery with topic auto-creation disabled.",
+      "significance": "Operators need criteria for replay and escalation.",
+      "historical": [
+        {
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 18. DLT Configuration L309",
+          "basis": "GAP",
+          "account": "Inventory DLT documented recovery required verification."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Cannot establish repeatable recovery.",
+      "uncertainty": "Walk through the replay procedure. No result is supplied."
+    },
+    {
+      "id": "CAF-0050",
+      "kind": "VERIFICATION_GAP",
+      "assertion": "Inventory DLT explicit topic provisioning required verification.",
+      "components": [
+        "INVENTORY",
+        "KAFKA"
+      ],
+      "concern": "RECOVERY",
+      "scope": "Inventory recovery with topic auto-creation disabled.",
+      "significance": "Disabled auto-creation makes destination availability an explicit dependency.",
+      "historical": [
+        {
+          "baseline": "Phase 0 --- Architecture Audit (undated, lines 1–5 and 571–576) / S04 18. DLT Configuration L309",
+          "basis": "GAP",
+          "account": "Inventory DLT explicit topic provisioning required verification."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Cannot establish destination existence.",
+      "uncertainty": "Compare provisioned topics to error-handler destinations. No result is supplied.",
+      "links": [
+        {
+          "type": "QUALIFIES",
+          "scope": "Operational readiness",
+          "rationale": "Retry infrastructure does not establish actual topics.",
+          "evidence": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/inventory-service.md#L9-L12",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/inventory-service.md#L309-L311"
+          ],
+          "target": "CAF-0042"
+        },
+        {
+          "type": "OVERLAPS",
+          "scope": "Inventory topic existence",
+          "rationale": "The Inventory verification request concerns the provisioning boundary reported by infrastructure. Relative chronology is unknown.",
+          "evidence": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/inventory-service.md#L309-L311",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L12-L12",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L170-L170"
+          ],
+          "target": "CAF-0059"
+        }
+      ]
+    },
+    {
+      "id": "CAF-0051",
+      "kind": "DECISION_QUESTION",
+      "assertion": "When should in-app delivery be integrated?",
+      "components": [
+        "NOTIFICATION"
+      ],
+      "concern": "DELIVERY",
+      "scope": "Notification frontend integration.",
+      "significance": "The delivery surface depends on an available client.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 03 October 2026 (1-8) / S05 1. Audit Scope L24",
+          "basis": "PROPOSAL",
+          "account": "Sequence integration after frontend availability."
+        },
+        {
+          "baseline": "Phase 0, 03 October 2026 (1-8) / S05 1. Audit Scope L24",
+          "basis": "DEFERRAL",
+          "account": "Postponed until a frontend exists."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Waiting avoids speculative integration but leaves an in-app channel unavailable.",
+      "uncertainty": "Requires an existing frontend. Its timing is unknown.",
+      "approval": "PENDING"
+    },
+    {
+      "id": "CAF-0052",
+      "kind": "DEFICIENCY",
+      "assertion": "Notification lacked a durable delivery subsystem.",
+      "components": [
+        "NOTIFICATION"
+      ],
+      "concern": "DELIVERY",
+      "scope": "Console proof of concept, excluding hypothetical providers.",
+      "significance": "A console message offers no durable delivery history.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 03 October 2026 (1-8) / S05 2. Current Architecture L72",
+          "basis": "FINDING",
+          "account": "Notification lacked a durable delivery subsystem. Console output provides no durable delivery record."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Console output provides no durable delivery record.",
+      "consequence": "Recovery cannot rely on a persistent notification history."
+    },
+    {
+      "id": "CAF-0053",
+      "kind": "RISK_HYPOTHESIS",
+      "assertion": "Notification could consume unrelated traffic or receive nothing.",
+      "components": [
+        "NOTIFICATION",
+        "KAFKA"
+      ],
+      "concern": "DELIVERY",
+      "scope": "Local topic population, separate from a configured name difference.",
+      "significance": "The broker inventory determines how a subscription error surfaces.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 03 October 2026 (1-8) / S05 Problem L151",
+          "basis": "HYPOTHESIS",
+          "account": "Notification could consume unrelated traffic or receive nothing. If obsolete subscriptions miss the versioned producers, available legacy traffic determines what arrives."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "If obsolete subscriptions miss the versioned producers, available legacy traffic determines what arrives.",
+      "consequence": "Expected events may fail to reach Notification.",
+      "uncertainty": "Compare broker inventory and records received against intended producer topics. Correct receipt on aligned routes would refute the path.",
+      "links": [
+        {
+          "type": "OVERLAPS",
+          "scope": "Notification subscription drift",
+          "rationale": "The configured mismatch supplies the scenario premise. Actual receipt also depends on broker contents.",
+          "evidence": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/notification-service.md#L151-L153",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L12-L12",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L73-L73"
+          ],
+          "target": "CAF-0056"
+        }
+      ]
+    },
+    {
+      "id": "CAF-0054",
+      "kind": "VERIFICATION_GAP",
+      "assertion": "Loading of Notification application-resilience.yml was unproved.",
+      "components": [
+        "NOTIFICATION"
+      ],
+      "concern": "CONFIGURATION",
+      "scope": "Notification resilience profile or explicit import.",
+      "significance": "An inactive profile can leave intended policies unbound.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 03 October 2026 (1-8) / S05 Finding N-12 --- `application-resilience.yml` loading must be verified L623",
+          "basis": "GAP",
+          "account": "Loading of Notification application-resilience.yml was unproved."
+        },
+        {
+          "baseline": "Phase 0, 7 October 2026. Phase 1 proposals and local choices. / S10 OBS-29 — `application-resilience.yml` loading is not demonstrated L319",
+          "basis": "GAP",
+          "account": "The wider review also found no demonstrated activation for Notification."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Cannot rely on effective resilience policies.",
+      "uncertainty": "Inspect active profiles and imports then trace bound settings in a running instance. File presence and a starter do not establish loading."
+    },
+    {
+      "id": "CAF-0055",
+      "kind": "DEFICIENCY",
+      "assertion": "MySQL lacked a data volume.",
+      "components": [
+        "MYSQL",
+        "INFRASTRUCTURE"
+      ],
+      "concern": "DATA",
+      "scope": "8 October local deployment. Local database lifecycle only.",
+      "significance": "Data lifetime depends on the storage boundary.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "FINDING",
+          "account": "MySQL lacked a data volume. Container data lacked independent persistence."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Container data lacked independent persistence.",
+      "consequence": "Recreation could lose local state.",
+      "uncertainty": "Runtime effect unverified."
+    },
+    {
+      "id": "CAF-0056",
+      "kind": "DEFICIENCY",
+      "assertion": "Notification subscribed to obsolete names.",
+      "components": [
+        "NOTIFICATION",
+        "KAFKA"
+      ],
+      "concern": "EVENT_CONTRACT",
+      "scope": "8 October local deployment. INF-19 concerns subscription configuration.",
+      "significance": "Consumers and producers need the same versioned topic contract.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "FINDING",
+          "account": "Notification subscribed to obsolete names. Unversioned names diverged from the provisioned .v1 contract."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Unversioned names diverged from the provisioned .v1 contract.",
+      "consequence": "Producer traffic may bypass this consumer.",
+      "uncertainty": "Runtime effect unverified."
+    },
+    {
+      "id": "CAF-0057",
+      "kind": "DEFICIENCY",
+      "assertion": "Notification targeted an unprovisioned DLQ.",
+      "components": [
+        "NOTIFICATION",
+        "INFRASTRUCTURE",
+        "KAFKA"
+      ],
+      "concern": "RECOVERY",
+      "scope": "8 October local deployment. INF-20 concerns the manual fallback destination.",
+      "significance": "Fallback publication needs its own destination.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "FINDING",
+          "account": "Notification targeted an unprovisioned DLQ. The script omitted the fallback destination."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "The script omitted the fallback destination.",
+      "consequence": "Failed notifications could lack a recovery record.",
+      "uncertainty": "Runtime effect unverified."
+    },
+    {
+      "id": "CAF-0058",
+      "kind": "DEFICIENCY",
+      "assertion": "Order lacked required DLT provisioning.",
+      "components": [
+        "ORDER",
+        "INFRASTRUCTURE",
+        "KAFKA"
+      ],
+      "concern": "RECOVERY",
+      "scope": "8 October local deployment. Order consumer only. The payment DLT is shared.",
+      "significance": "Order handles failures from more than one source topic.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "FINDING",
+          "account": "Order lacked required DLT provisioning. Provisioning omitted Payment and Inventory failure destinations."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Provisioning omitted Payment and Inventory failure destinations.",
+      "consequence": "Dead-letter publication could fail.",
+      "uncertainty": "Runtime effect unverified.",
+      "links": [
+        {
+          "type": "OVERLAPS",
+          "scope": "Missing payment.events.v1.DLT",
+          "rationale": "Two recovery owners refer to the same missing destination.",
+          "evidence": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L165-L171"
+          ],
+          "target": "CAF-0059"
+        }
+      ]
+    },
+    {
+      "id": "CAF-0059",
+      "kind": "DEFICIENCY",
+      "assertion": "Inventory lacked required DLT provisioning.",
+      "components": [
+        "INVENTORY",
+        "INFRASTRUCTURE",
+        "KAFKA"
+      ],
+      "concern": "RECOVERY",
+      "scope": "8 October local deployment. Inventory consumer only. The payment DLT is shared.",
+      "significance": "Inventory shares a failure destination with another consumer.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "FINDING",
+          "account": "Inventory lacked required DLT provisioning. Provisioning omitted Payment failure destinations."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Provisioning omitted Payment failure destinations.",
+      "consequence": "Dead-letter publication could fail.",
+      "uncertainty": "Runtime effect unverified."
+    },
+    {
+      "id": "CAF-0060",
+      "kind": "DEFICIENCY",
+      "assertion": "Order did not observe asynchronous send completion.",
+      "components": [
+        "ORDER",
+        "KAFKA"
+      ],
+      "concern": "PUBLICATION",
+      "scope": "8 October local deployment. Order producer in INF-21.",
+      "significance": "Order lifecycle visibility depends on broker outcomes.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "FINDING",
+          "account": "Order did not observe asynchronous send completion. Ignored send futures leave broker outcomes unchecked."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Ignored send futures leave broker outcomes unchecked.",
+      "consequence": "A failed publication could escape detection.",
+      "uncertainty": "October observation only. Later Order callback capability cannot establish coverage of every send site."
+    },
+    {
+      "id": "CAF-0061",
+      "kind": "DEFICIENCY",
+      "assertion": "Payment did not observe asynchronous send completion.",
+      "components": [
+        "PAYMENT",
+        "KAFKA"
+      ],
+      "concern": "PUBLICATION",
+      "scope": "8 October local deployment. Payment producer in INF-21.",
+      "significance": "Payment completion may be logged before confirmation.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "FINDING",
+          "account": "Payment did not observe asynchronous send completion. Ignored send futures leave broker outcomes unchecked."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Ignored send futures leave broker outcomes unchecked.",
+      "consequence": "A failed publication could escape detection.",
+      "uncertainty": "October observation only. Later Order callback capability cannot establish coverage of every send site."
+    },
+    {
+      "id": "CAF-0062",
+      "kind": "DEFICIENCY",
+      "assertion": "Inventory did not observe asynchronous send completion.",
+      "components": [
+        "INVENTORY",
+        "KAFKA"
+      ],
+      "concern": "PUBLICATION",
+      "scope": "8 October local deployment. Inventory producer in INF-21.",
+      "significance": "Reservation results must reach downstream consumers.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "FINDING",
+          "account": "Inventory did not observe asynchronous send completion. Ignored send futures leave broker outcomes unchecked."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Ignored send futures leave broker outcomes unchecked.",
+      "consequence": "A failed publication could escape detection.",
+      "uncertainty": "October observation only. Later Order callback capability cannot establish coverage of every send site."
+    },
+    {
+      "id": "CAF-0063",
+      "kind": "DEFICIENCY",
+      "assertion": "Notification did not observe asynchronous send completion.",
+      "components": [
+        "NOTIFICATION",
+        "KAFKA"
+      ],
+      "concern": "PUBLICATION",
+      "scope": "8 October local deployment. Notification fallback only.",
+      "significance": "Failure forwarding has a second failure window.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "FINDING",
+          "account": "Notification did not observe asynchronous send completion. Ignored send futures leave broker outcomes unchecked."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Ignored send futures leave broker outcomes unchecked.",
+      "consequence": "A failed publication could escape detection.",
+      "uncertainty": "October observation only. Later Order callback capability cannot establish coverage of every send site."
+    },
+    {
+      "id": "CAF-0064",
+      "kind": "DEFICIENCY",
+      "assertion": "INF-22 reported a Order listener fallback that logged and returned.",
+      "components": [
+        "ORDER",
+        "KAFKA"
+      ],
+      "concern": "RECOVERY",
+      "scope": "8 October summary limited to the reported Order listener return path.",
+      "significance": "A handled return can conceal processing failure.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "FINDING",
+          "account": "INF-22 reported a Order listener fallback that logged and returned. The reported normal return failed to propagate processing errors to the container. Consequences remained conditional (R)."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "The reported normal return failed to propagate processing errors to the container.",
+      "consequence": "Retry ownership may be bypassed.",
+      "uncertainty": "INF-22 classified the exposure as likely risk (R). Effective configuration and runtime outcomes were unverified."
+    },
+    {
+      "id": "CAF-0065",
+      "kind": "DEFICIENCY",
+      "assertion": "INF-31 reported a Inventory publisher fallback that logged and returned.",
+      "components": [
+        "INVENTORY",
+        "KAFKA"
+      ],
+      "concern": "PUBLICATION",
+      "scope": "8 October summary limited to the reported Inventory publisher return path.",
+      "significance": "Caller-visible failure determines whether publication is retried.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "FINDING",
+          "account": "INF-31 reported a Inventory publisher fallback that logged and returned. The reported normal return failed to propagate send failures to the caller. Consequences remained conditional (R)."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "The reported normal return failed to propagate send failures to the caller.",
+      "consequence": "The caller may lack a retry signal.",
+      "uncertainty": "INF-31 classified the exposure as likely risk (R). Effective configuration and runtime outcomes were unverified."
+    },
+    {
+      "id": "CAF-0066",
+      "kind": "RISK_HYPOTHESIS",
+      "assertion": "Custom factories may ignore spring.kafka settings.",
+      "components": [
+        "PLATFORM",
+        "KAFKA"
+      ],
+      "concern": "CONFIGURATION",
+      "scope": "Custom map construction only.",
+      "significance": "Configuration ownership depends on how client settings are built.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "HYPOTHESIS",
+          "account": "Custom factories may ignore spring.kafka settings. If properties are omitted from hand-built maps they may never reach clients."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "If properties are omitted from hand-built maps they may never reach clients.",
+      "consequence": "Declared and effective client policies could diverge.",
+      "uncertainty": "Compare effective maps with the intended settings. Full propagation would refute the scenario."
+    },
+    {
+      "id": "CAF-0067",
+      "kind": "DEFICIENCY",
+      "assertion": "A shared database account exceeded service boundaries.",
+      "components": [
+        "INFRASTRUCTURE",
+        "MYSQL"
+      ],
+      "concern": "SECURITY",
+      "scope": "8 October local deployment. Database permissions, without any claim of observed cross-service reads.",
+      "significance": "Shared permissions weaken isolation between service data stores.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "FINDING",
+          "account": "A shared database account exceeded service boundaries. One principal could access all logical databases."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "One principal could access all logical databases.",
+      "consequence": "One service compromise could affect other stores.",
+      "uncertainty": "Runtime effect unverified."
+    },
+    {
+      "id": "CAF-0068",
+      "kind": "DEFICIENCY",
+      "assertion": "Type dispatch conventions differed across services.",
+      "components": [
+        "PLATFORM",
+        "SHARED_EVENTS",
+        "KAFKA"
+      ],
+      "concern": "EVENT_CONTRACT",
+      "scope": "8 October local deployment. INF-38 describes wire settings across services.",
+      "significance": "Subtype resolution depends on consistent metadata.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "FINDING",
+          "account": "Type dispatch conventions differed across services. Type header policies varied across producers and consumers."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Type header policies varied across producers and consumers.",
+      "consequence": "Subtype selection could fail on a real route.",
+      "uncertainty": "Runtime effect unverified."
+    },
+    {
+      "id": "CAF-0069",
+      "kind": "VERIFICATION_GAP",
+      "assertion": "Integration evidence for concrete type dispatch was missing.",
+      "components": [
+        "PLATFORM",
+        "KAFKA"
+      ],
+      "concern": "EVENT_CONTRACT",
+      "scope": "Serializer to consumer subtype selection.",
+      "significance": "Configured codecs cannot establish successful routing alone.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L12",
+          "basis": "GAP",
+          "account": "Integration evidence for concrete type dispatch was missing."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Cannot establish interoperability.",
+      "uncertainty": "Round-trip each concrete subtype with actual headers, codecs and listeners."
+    },
+    {
+      "id": "CAF-0070",
+      "kind": "DECISION_QUESTION",
+      "assertion": "Allow documented local compromises under distinct production requirements?",
+      "components": [
+        "INFRASTRUCTURE"
+      ],
+      "concern": "DEPLOYMENT",
+      "scope": "Single broker and database server, Docker-internal plaintext and static discovery.",
+      "significance": "Availability and trust requirements differ by environment.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Executive summary L14",
+          "basis": "PROPOSAL",
+          "account": "Classify local choices separately from production defects where limitations and production requirements are explicit."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Local simplicity reduces setup burden while parity exposes availability and security constraints earlier.",
+      "uncertainty": "Document limits and define production needs separately. No production waiver.",
+      "approval": "PENDING"
+    },
+    {
+      "id": "CAF-0071",
+      "kind": "RISK_HYPOTHESIS",
+      "assertion": "Order fallback could make failure look successful.",
+      "components": [
+        "ORDER",
+        "KAFKA"
+      ],
+      "concern": "RECOVERY",
+      "scope": "Order listener under the audited fallback configuration only.",
+      "significance": "Handler visibility determines whether Order recovery starts.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 B. Kafka topic topology, publishing and error paths L76",
+          "basis": "HYPOTHESIS",
+          "account": "Order fallback could make failure look successful. If the logging fallback returns normally the container can treat invocation as handled."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "If the logging fallback returns normally the container can treat invocation as handled.",
+      "consequence": "A failed event may escape recovery.",
+      "uncertainty": "INF-22 rated this a likely risk (R). Force failure under each effective profile and trace handler calls and offsets. Correct propagation and retry would defeat this path. The later Order audit reported processor exceptions propagated without listener fallback to DefaultErrorHandler. Effective profiles and wrappers remained unverified. No platform-wide closure follows.",
+      "links": [
+        {
+          "type": "QUALIFIES",
+          "scope": "Order listener only",
+          "rationale": "INF-22 narrows CSA-24 to logging and returning. No inference of change from audit sequence.",
+          "evidence": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L76-L76",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/cross-service-architecture&deployment-integration.md#L110-L110"
+          ],
+          "target": "CAF-0006"
+        }
+      ]
+    },
+    {
+      "id": "CAF-0072",
+      "kind": "IMPROVEMENT",
+      "assertion": "Use Spring Kafka recovery for retryable Order failures.",
+      "components": [
+        "ORDER",
+        "KAFKA"
+      ],
+      "concern": "RECOVERY",
+      "scope": "Order fallback and offsets.",
+      "significance": "Retry policy must align error handling with offset behaviour.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 B. Kafka topic topology, publishing and error paths L76",
+          "basis": "PROPOSAL",
+          "account": "Use Spring Kafka recovery for retryable Order failures. Propagate the failure and verify offsets under retry."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Propagate the failure and verify offsets under retry.",
+      "consequence": "Restores visibility but requires broker-backed recovery checks.",
+      "links": [
+        {
+          "type": "QUALIFIES",
+          "scope": "Order error ownership",
+          "rationale": "Order explicitly selects Spring Kafka within the broader retry policy.",
+          "evidence": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/infrastructure&kafka-integration.md#L76-L76",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/cross-service-architecture&deployment-integration.md#L110-L110"
+          ],
+          "target": "CAF-0007"
+        }
+      ],
+      "uncertainty": "The later Order audit reported processor exceptions propagated without listener fallback to DefaultErrorHandler. Effective profiles and wrappers remained unverified. No platform-wide closure follows."
+    },
+    {
+      "id": "CAF-0073",
+      "kind": "DECISION_QUESTION",
+      "assertion": "When should P1-17 infrastructure options enter implementation scope?",
+      "components": [
+        "INFRASTRUCTURE"
+      ],
+      "concern": "DEPLOYMENT",
+      "scope": "One deployment or SLO gate for KRaft, HA, TLS, managed databases and production orchestration.",
+      "significance": "Operational complexity must be justified by deployment requirements or explicit service-level objectives.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Ordered Phase 1 plan L261",
+          "basis": "PROPOSAL",
+          "account": "Condition KRaft on deployment needs."
+        },
+        {
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Ordered Phase 1 plan L261",
+          "basis": "DEFERRAL",
+          "account": "KRaft marked LATER pending deployment requirements."
+        },
+        {
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Ordered Phase 1 plan L261",
+          "basis": "PROPOSAL",
+          "account": "Condition HA on deployment needs."
+        },
+        {
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Ordered Phase 1 plan L261",
+          "basis": "DEFERRAL",
+          "account": "HA marked LATER pending deployment requirements."
+        },
+        {
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Ordered Phase 1 plan L261",
+          "basis": "PROPOSAL",
+          "account": "Condition TLS on deployment needs."
+        },
+        {
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Ordered Phase 1 plan L261",
+          "basis": "DEFERRAL",
+          "account": "TLS marked LATER pending deployment requirements."
+        },
+        {
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Ordered Phase 1 plan L261",
+          "basis": "PROPOSAL",
+          "account": "Condition managed databases on deployment needs."
+        },
+        {
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Ordered Phase 1 plan L261",
+          "basis": "DEFERRAL",
+          "account": "managed databases marked LATER pending deployment requirements."
+        },
+        {
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Ordered Phase 1 plan L261",
+          "basis": "PROPOSAL",
+          "account": "Condition production orchestration on deployment needs."
+        },
+        {
+          "baseline": "Phase 0, 8 October 2026. Supplied files only. / S06 Ordered Phase 1 plan L261",
+          "basis": "DEFERRAL",
+          "account": "production orchestration marked LATER pending deployment requirements."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Waiting defers benefits and costs. Earlier adoption trades metadata changes for migration work, redundancy for operational complexity, transport protection for certificate management, reduced database administration for provider dependence and deployment control for platform overhead.",
+      "uncertainty": "Requires explicit deployment or service-level objectives. None selected here.",
+      "approval": "PENDING"
+    },
+    {
+      "id": "CAF-0074",
+      "kind": "SAFEGUARD",
+      "assertion": "EventMetadataFactory stopped automatic upstream version inheritance.",
+      "components": [
+        "SHARED_EVENTS"
+      ],
+      "concern": "EVENT_CONTRACT",
+      "scope": "Factory behaviour only, excluding declaration policy.",
+      "significance": "A new event contract can evolve separately from its input.",
+      "historical": [
+        {
+          "baseline": "Phase 0 audit (date unspecified in section) / S07 FIXED DURING AUDIT L25",
+          "basis": "REMEDIATION",
+          "account": "Phase 0 reports the inheritance correction and successful recompilation."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Outgoing metadata no longer automatically copies the source version.",
+      "consequence": "Reduces accidental version coupling without proving correct versions for all events.",
+      "uncertainty": "Recompilation reported only. The register cites 7357c92 as consistent provenance."
+    },
+    {
+      "id": "CAF-0075",
+      "kind": "DEFICIENCY",
+      "assertion": "Contract-owned versions were inconsistent.",
+      "components": [
+        "SHARED_EVENTS"
+      ],
+      "concern": "EVENT_CONTRACT",
+      "scope": "Declarations across shared event contracts.",
+      "significance": "Consumers rely on consistent version ownership.",
+      "historical": [
+        {
+          "baseline": "Phase 0 audit (date unspecified in section) / S07 IMPROVE L31",
+          "basis": "FINDING",
+          "account": "Contract-owned versions were inconsistent. Only OrderCreatedEvent had a VERSION constant."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Only OrderCreatedEvent had a VERSION constant.",
+      "consequence": "Version selection could drift between contracts.",
+      "links": [
+        {
+          "type": "OVERLAPS",
+          "scope": "Declaration consistency",
+          "rationale": "The finding supplies the problem scope for the timing question.",
+          "evidence": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/shared-events.md#L31-L33",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/shared-events.md#L51-L53"
+          ],
+          "target": "CAF-0077"
+        },
+        {
+          "type": "QUALIFIES",
+          "scope": "Phase 0 factory repair and remaining declaration inconsistency only.",
+          "rationale": "The remaining inconsistent declarations limit the historical repair to factory inheritance. Neither full standardisation nor wire compatibility follows.",
+          "evidence": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/shared-events.md#L25-L29",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/shared-events.md#L31-L33"
+          ],
+          "target": "CAF-0074"
+        }
+      ]
+    },
+    {
+      "id": "CAF-0076",
+      "kind": "VERIFICATION_GAP",
+      "assertion": "The value of EventType remained unclear.",
+      "components": [
+        "SHARED_EVENTS"
+      ],
+      "concern": "EVENT_CONTRACT",
+      "scope": "Shared event discriminator responsibilities.",
+      "significance": "Discriminator removal could affect routing compatibility.",
+      "historical": [
+        {
+          "baseline": "Phase 0 audit (date unspecified in section) / S07 INVESTIGATE L38",
+          "basis": "GAP",
+          "account": "The value of EventType remained unclear."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Cannot justify retention or removal on utility grounds.",
+      "uncertainty": "Trace usage, dispatch and compatibility requirements across consumers."
+    }
+  ]
+}

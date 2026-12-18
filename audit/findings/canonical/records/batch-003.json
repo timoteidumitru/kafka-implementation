@@ -1,0 +1,1134 @@
+{
+  "schemaVersion": "1.0.0",
+  "review": "P4-CANDIDATE-1",
+  "records": [
+    {
+      "id": "CAF-0077",
+      "kind": "DECISION_QUESTION",
+      "assertion": "Standardise version declarations now or after topology review?",
+      "components": [
+        "SHARED_EVENTS"
+      ],
+      "concern": "EVENT_CONTRACT",
+      "scope": "Declaration sequencing only.",
+      "significance": "Version policy depends on which contracts are actually exchanged.",
+      "historical": [
+        {
+          "baseline": "Phase 0 audit (date unspecified in section) / S07 LATER L51",
+          "basis": "PROPOSAL",
+          "account": "Sequence uniform declarations after topology review."
+        },
+        {
+          "baseline": "Phase 0 audit (date unspecified in section) / S07 LATER L51",
+          "basis": "DEFERRAL",
+          "account": "Delay standardisation until topology is understood."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Early uniformity limits drift but can encode incorrect topology assumptions. Waiting prolongs inconsistency.",
+      "uncertainty": "Requires understanding the complete event topology. No approval supplied.",
+      "approval": "PENDING"
+    },
+    {
+      "id": "CAF-0078",
+      "kind": "DEFICIENCY",
+      "assertion": "Gateway selected Docker in base configuration.",
+      "components": [
+        "API_GATEWAY"
+      ],
+      "concern": "CONFIGURATION",
+      "scope": "Gateway profile selection under Compose and outside it.",
+      "significance": "Base profile selection affects all launch environments.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 5 October 2026. Audit complete, Phase 1 actions prospective. / S08 AG-01 — Docker profile hard-coded in `application.yml` L62",
+          "basis": "FINDING",
+          "account": "Gateway selected Docker in base configuration. Base YAML activates docker even though Compose also selects it."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Base YAML activates docker even though Compose also selects it.",
+      "consequence": "Local launches can inherit deployment-specific settings."
+    },
+    {
+      "id": "CAF-0079",
+      "kind": "IMPROVEMENT",
+      "assertion": "Select Gateway profiles externally.",
+      "components": [
+        "API_GATEWAY"
+      ],
+      "concern": "CONFIGURATION",
+      "scope": "Gateway profile ownership.",
+      "significance": "Launch configuration belongs to the runtime environment.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 5 October 2026. Audit complete, Phase 1 actions prospective. / S08 AG-01 — Docker profile hard-coded in `application.yml` L62",
+          "basis": "PROPOSAL",
+          "account": "Select Gateway profiles externally. Separate base, local, Docker and eventual production files. Remove the default activation."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Separate base, local, Docker and eventual production files. Remove the default activation.",
+      "consequence": "Improves portability but requires explicit launch configuration."
+    },
+    {
+      "id": "CAF-0080",
+      "kind": "RISK_HYPOTHESIS",
+      "assertion": "A proxy address could replace the client rate-limit key.",
+      "components": [
+        "API_GATEWAY"
+      ],
+      "concern": "DEPLOYMENT",
+      "scope": "Gateway behind a trusted proxy. Direct local addressing was acceptable.",
+      "significance": "Per-client fairness depends on the address observed at the Gateway.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 5 October 2026. Audit complete, Phase 1 actions prospective. / S08 AG-06 — IP rate limiting assumes remote address represents the client L121",
+          "basis": "HYPOTHESIS",
+          "account": "A proxy address could replace the client rate-limit key. If getRemoteAddress sees the proxy, clients may share one key."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "If getRemoteAddress sees the proxy, clients may share one key.",
+      "consequence": "Unrelated clients could share throttling.",
+      "uncertainty": "Compare actual keys for distinct clients behind the trusted hop. Correct separation rebuts this path."
+    },
+    {
+      "id": "CAF-0081",
+      "kind": "RISK_HYPOTHESIS",
+      "assertion": "Untrusted forwarded addresses could misidentify callers.",
+      "components": [
+        "API_GATEWAY"
+      ],
+      "concern": "SECURITY",
+      "scope": "Forwarded headers used for Gateway limits.",
+      "significance": "Rate limits require trustworthy attribution.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 5 October 2026. Audit complete, Phase 1 actions prospective. / S08 AG-06 — IP rate limiting assumes remote address represents the client L121",
+          "basis": "HYPOTHESIS",
+          "account": "Untrusted forwarded addresses could misidentify callers. If callers can set trusted headers, they can misstate their address."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "If callers can set trusted headers, they can misstate their address.",
+      "consequence": "Address-based limits may be bypassed.",
+      "uncertainty": "Verify that trusted hops strip or replace untrusted input. Enforced replacement defeats this premise."
+    },
+    {
+      "id": "CAF-0082",
+      "kind": "IMPROVEMENT",
+      "assertion": "Define production client IP resolution.",
+      "components": [
+        "API_GATEWAY"
+      ],
+      "concern": "SECURITY",
+      "scope": "Gateway rate-limit keys.",
+      "significance": "Address selection depends on which network hops are trusted.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 5 October 2026. Audit complete, Phase 1 actions prospective. / S08 AG-06 — IP rate limiting assumes remote address represents the client L121",
+          "basis": "PROPOSAL",
+          "account": "Define production client IP resolution. Use the actual trusted proxy topology."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Use the actual trusted proxy topology.",
+      "consequence": "Improves attribution but requires maintaining trusted hop rules."
+    },
+    {
+      "id": "CAF-0083",
+      "kind": "DECISION_QUESTION",
+      "assertion": "Which identity controls should the Gateway own?",
+      "components": [
+        "API_GATEWAY"
+      ],
+      "concern": "SECURITY",
+      "scope": "Possible token validation, authorisation, principal extraction and principal-based limits. Business logic excluded.",
+      "significance": "The edge can enforce identity while business policy stays in services.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 5 October 2026. Audit complete, Phase 1 actions prospective. / S08 AG-12 — Authentication/authorization is intentionally missing L179",
+          "basis": "PROPOSAL",
+          "account": "Consider assigning edge security controls to the Gateway while excluding business logic."
+        },
+        {
+          "baseline": "Phase 0, 5 October 2026. Audit complete, Phase 1 actions prospective. / S08 AG-12 — Authentication/authorization is intentionally missing L179",
+          "basis": "DEFERRAL",
+          "account": "JWT and security intentionally outside the audited implementation."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Central validation can simplify consistent enforcement but couples the edge to identity policy. Distributed controls increase coordination.",
+      "uncertainty": "Trusted principal availability and responsibility boundaries govern. No owner approved.",
+      "approval": "PENDING"
+    },
+    {
+      "id": "CAF-0084",
+      "kind": "DECISION_QUESTION",
+      "assertion": "Separate logical observability ownership from platform Compose grouping?",
+      "components": [
+        "INFRASTRUCTURE",
+        "OBSERVABILITY"
+      ],
+      "concern": "DEPLOYMENT",
+      "scope": "Platform contains Eureka and Gateway. Observability groups Prometheus, Grafana, Alertmanager, Zipkin and Kafka Exporter.",
+      "significance": "Operational ownership can cross file boundaries.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 5 October 2026. Audit complete, Phase 1 actions prospective. / S08 AG-19 — Zipkin and Kafka Exporter are logically observability components L244",
+          "basis": "PROPOSAL",
+          "account": "Classify Zipkin and Kafka Exporter with observability despite current platform grouping."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Logical grouping clarifies responsibility but may differ from physical files. Relocation adds deployment churn.",
+      "uncertainty": "Clarity takes priority over optional relocation. Audit location does not assign Gateway ownership.",
+      "approval": "PENDING",
+      "links": [
+        {
+          "type": "OVERLAPS",
+          "scope": "Zipkin and Kafka Exporter roles",
+          "rationale": "Logical grouping corresponds to trace and metric roles. The signal design makes no relocation decision.",
+          "evidence": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/api-gateway.md#L244-L266",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/observability.md#L15-L40"
+          ],
+          "target": "CAF-0102"
+        }
+      ]
+    },
+    {
+      "id": "CAF-0085",
+      "kind": "DEFICIENCY",
+      "assertion": "Eureka needed work on configuration ownership.",
+      "components": [
+        "EUREKA"
+      ],
+      "concern": "CONFIGURATION",
+      "scope": "Eureka Server local registry, excluding application feature work.",
+      "significance": "Registry settings need an identifiable source of truth.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 6 October 2026. Standalone local registry. / S09 1. Executive Summary L24",
+          "basis": "FINDING",
+          "account": "Eureka needed work on configuration ownership. Configuration sources lacked consistent parameterisation."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Configuration sources lacked consistent parameterisation.",
+      "consequence": "Ownership ambiguity can produce conflicting overrides."
+    },
+    {
+      "id": "CAF-0086",
+      "kind": "DEFICIENCY",
+      "assertion": "Eureka needed work on environment separation.",
+      "components": [
+        "EUREKA"
+      ],
+      "concern": "CONFIGURATION",
+      "scope": "Eureka Server local registry, excluding application feature work.",
+      "significance": "Environment coupling affects portability of discovery.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 6 October 2026. Standalone local registry. / S09 1. Executive Summary L24",
+          "basis": "FINDING",
+          "account": "Eureka needed work on environment separation. Docker activation lacked corresponding environment separation."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Docker activation lacked corresponding environment separation.",
+      "consequence": "Local launches can inherit deployment assumptions."
+    },
+    {
+      "id": "CAF-0087",
+      "kind": "DEFICIENCY",
+      "assertion": "Eureka needed work on dependency standardisation.",
+      "components": [
+        "EUREKA"
+      ],
+      "concern": "BUILD",
+      "scope": "Eureka Server local registry, excluding application feature work.",
+      "significance": "Dependency drift can undermine compatibility across the reactor.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 6 October 2026. Standalone local registry. / S09 1. Executive Summary L24",
+          "basis": "FINDING",
+          "account": "Eureka needed work on dependency standardisation. The child duplicated Cloud dependency management."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "The child duplicated Cloud dependency management.",
+      "consequence": "Version ownership can drift."
+    },
+    {
+      "id": "CAF-0088",
+      "kind": "DEFICIENCY",
+      "assertion": "Eureka needed work on container hardening.",
+      "components": [
+        "EUREKA"
+      ],
+      "concern": "DEPLOYMENT",
+      "scope": "Eureka Server local registry, excluding application feature work.",
+      "significance": "Runtime packaging sets the registry attack surface.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 6 October 2026. Standalone local registry. / S09 1. Executive Summary L24",
+          "basis": "FINDING",
+          "account": "Eureka needed work on container hardening. The container baseline had limited hardening."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "The container baseline had limited hardening.",
+      "consequence": "Unnecessary runtime exposure may persist."
+    },
+    {
+      "id": "CAF-0089",
+      "kind": "DECISION_QUESTION",
+      "assertion": "Should Eureka share the tracing and metrics stack of other runtime modules or use dependencies tailored to registry needs?",
+      "components": [
+        "EUREKA"
+      ],
+      "concern": "OBSERVABILITY",
+      "scope": "EU-13 review of Eureka observability dependencies within a cross-service strategy.",
+      "significance": "A coherent strategy requires knowing which telemetry each runtime needs.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 6 October 2026. Standalone local registry. / S09 1. Executive Summary L24",
+          "basis": "PROPOSAL",
+          "account": "EU-13 proposed reviewing the stack and asked whether every runtime needed the same tracing dependencies."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Uniform dependencies simplify comparisons but can include unnecessary libraries. Tailoring reduces that burden but may complicate common instrumentation.",
+      "approval": "PENDING",
+      "uncertainty": "Review actual tracing and metrics needs in the observability audit and distinguish intentional reuse from copying. No uniform stack was mandated."
+    },
+    {
+      "id": "CAF-0090",
+      "kind": "DEFICIENCY",
+      "assertion": "Eureka needed work on local versus HA documentation.",
+      "components": [
+        "EUREKA"
+      ],
+      "concern": "DEPLOYMENT",
+      "scope": "Eureka Server local registry, excluding application feature work.",
+      "significance": "A single local instance cannot demonstrate failover.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 6 October 2026. Standalone local registry. / S09 1. Executive Summary L24",
+          "basis": "FINDING",
+          "account": "Eureka needed work on local versus HA documentation. Single-node local limits needed explicit distinction from HA requirements."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Single-node local limits needed explicit distinction from HA requirements.",
+      "consequence": "Local success can be mistaken for production readiness."
+    },
+    {
+      "id": "CAF-0091",
+      "kind": "DECISION_QUESTION",
+      "assertion": "Should Eureka imitate business service layers?",
+      "components": [
+        "EUREKA"
+      ],
+      "concern": "GOVERNANCE",
+      "scope": "Registry packaging, excluding genuine new responsibilities.",
+      "significance": "Package structure should express registry responsibilities.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 6 October 2026. Standalone local registry. / S09 Assessment L54",
+          "basis": "PROPOSAL",
+          "account": "Avoid artificial controller, service, repository and domain packages for visual symmetry."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Minimal structure preserves role clarity. Symmetric packages may look familiar but add unused abstractions.",
+      "uncertainty": "Add layers only for real responsibilities. Future needs unknown.",
+      "approval": "PENDING"
+    },
+    {
+      "id": "CAF-0092",
+      "kind": "IMPROVEMENT",
+      "assertion": "Standardise child parent declarations.",
+      "components": [
+        "EUREKA",
+        "BUILD"
+      ],
+      "concern": "BUILD",
+      "scope": "Eureka as example of the reactor convention.",
+      "significance": "A consistent parent convention makes inheritance easier to inspect.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 6 October 2026. Standalone local registry. / S09 EU-02 — Child POM Should Explicitly Follow the Repository Parent Convention L265",
+          "basis": "PROPOSAL",
+          "account": "Standardise child parent declarations. Use an explicit ../pom.xml relativePath consistently."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Use an explicit ../pom.xml relativePath consistently.",
+      "consequence": "Improves clarity at the cost of repeated declarations."
+    },
+    {
+      "id": "CAF-0093",
+      "kind": "VERIFICATION_GAP",
+      "assertion": "Eureka policy evidence missing for lease renewal.",
+      "components": [
+        "EUREKA"
+      ],
+      "concern": "RESILIENCE",
+      "scope": "EU-07 local registry review. Peer behaviour conditional on a future topology.",
+      "significance": "Renewal frequency affects registry load and failure detection.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 6 October 2026. Standalone local registry. / S09 EU-07 — Eureka Operational Behaviour Needs an Explicit Policy L449",
+          "basis": "GAP",
+          "account": "Eureka policy evidence missing for lease renewal."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Cannot justify renewal load and liveness.",
+      "uncertainty": "To evaluate lease renewal, vary heartbeat interval and observe renewals. Local defaults supply no such evidence."
+    },
+    {
+      "id": "CAF-0094",
+      "kind": "VERIFICATION_GAP",
+      "assertion": "Eureka policy evidence missing for lease expiration.",
+      "components": [
+        "EUREKA"
+      ],
+      "concern": "RESILIENCE",
+      "scope": "EU-07 local registry review. Peer behaviour conditional on a future topology.",
+      "significance": "Expiration defines how long a silent instance remains eligible.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 6 October 2026. Standalone local registry. / S09 EU-07 — Eureka Operational Behaviour Needs an Explicit Policy L449",
+          "basis": "GAP",
+          "account": "Eureka policy evidence missing for lease expiration."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Cannot justify boundaries of stale registration.",
+      "uncertainty": "To evaluate lease expiration, stop heartbeats and time lease expiry. Local defaults supply no such evidence."
+    },
+    {
+      "id": "CAF-0095",
+      "kind": "VERIFICATION_GAP",
+      "assertion": "Eureka policy evidence missing for eviction.",
+      "components": [
+        "EUREKA"
+      ],
+      "concern": "RESILIENCE",
+      "scope": "EU-07 local registry review. Peer behaviour conditional on a future topology.",
+      "significance": "Removal scheduling affects stale routing.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 6 October 2026. Standalone local registry. / S09 EU-07 — Eureka Operational Behaviour Needs an Explicit Policy L449",
+          "basis": "GAP",
+          "account": "Eureka policy evidence missing for eviction."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Cannot justify removal latency.",
+      "uncertainty": "To evaluate eviction, compare expiry and removal under load. Local defaults supply no such evidence."
+    },
+    {
+      "id": "CAF-0096",
+      "kind": "VERIFICATION_GAP",
+      "assertion": "Eureka policy evidence missing for self-preservation.",
+      "components": [
+        "EUREKA"
+      ],
+      "concern": "RESILIENCE",
+      "scope": "EU-07 local registry review. Peer behaviour conditional on a future topology.",
+      "significance": "Partition handling trades false eviction against stale entries.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 6 October 2026. Standalone local registry. / S09 EU-07 — Eureka Operational Behaviour Needs an Explicit Policy L449",
+          "basis": "GAP",
+          "account": "Eureka policy evidence missing for self-preservation."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Cannot justify partition tolerance versus stale entries.",
+      "uncertainty": "To evaluate self-preservation, simulate widespread missed renewals. Local defaults supply no such evidence."
+    },
+    {
+      "id": "CAF-0097",
+      "kind": "VERIFICATION_GAP",
+      "assertion": "Eureka policy evidence missing for registry caching.",
+      "components": [
+        "EUREKA"
+      ],
+      "concern": "RESILIENCE",
+      "scope": "EU-07 local registry review. Peer behaviour conditional on a future topology.",
+      "significance": "Caching delays propagation of membership changes.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 6 October 2026. Standalone local registry. / S09 EU-07 — Eureka Operational Behaviour Needs an Explicit Policy L449",
+          "basis": "GAP",
+          "account": "Eureka policy evidence missing for registry caching."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Cannot justify freshness.",
+      "uncertainty": "To evaluate registry caching, measure client visibility after changes. Local defaults supply no such evidence."
+    },
+    {
+      "id": "CAF-0098",
+      "kind": "VERIFICATION_GAP",
+      "assertion": "Eureka policy evidence missing for peer replication.",
+      "components": [
+        "EUREKA"
+      ],
+      "concern": "RESILIENCE",
+      "scope": "EU-07 local registry review. Peer behaviour conditional on a future topology.",
+      "significance": "Replica convergence determines the value of peer redundancy.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 6 October 2026. Standalone local registry. / S09 EU-07 — Eureka Operational Behaviour Needs an Explicit Policy L449",
+          "basis": "GAP",
+          "account": "Eureka policy evidence missing for peer replication."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Cannot justify replicated consistency.",
+      "uncertainty": "To evaluate peer replication, observe peer convergence under interruption in a peer design. Local defaults supply no such evidence."
+    },
+    {
+      "id": "CAF-0099",
+      "kind": "VERIFICATION_GAP",
+      "assertion": "Eureka policy evidence missing for startup.",
+      "components": [
+        "EUREKA"
+      ],
+      "concern": "RESILIENCE",
+      "scope": "EU-07 local registry review. Peer behaviour conditional on a future topology.",
+      "significance": "Startup policy affects when clients can trust an empty registry.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 6 October 2026. Standalone local registry. / S09 EU-07 — Eureka Operational Behaviour Needs an Explicit Policy L449",
+          "basis": "GAP",
+          "account": "Eureka policy evidence missing for startup."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Cannot justify initial availability.",
+      "uncertainty": "To evaluate startup, exercise empty registry startup with zero sync wait. Local defaults supply no such evidence."
+    },
+    {
+      "id": "CAF-0100",
+      "kind": "DECISION_QUESTION",
+      "assertion": "Retain minimal local settings or import production tuning?",
+      "components": [
+        "EUREKA"
+      ],
+      "concern": "CONFIGURATION",
+      "scope": "Local registration and fetch disabled with zero empty-sync wait.",
+      "significance": "Timing changes can alter the interpretation of instance failure.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 6 October 2026. Standalone local registry. / S09 EU-07 — Eureka Operational Behaviour Needs an Explicit Policy L449",
+          "basis": "PROPOSAL",
+          "account": "Keep acceptable local settings until operational trade-offs justify changes. Avoid copying tutorial properties."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Minimal settings avoid speculative changes. Explicit tuning can improve detection but changes failure trade-offs.",
+      "uncertainty": "Understand failure effects before adding timing or eviction settings.",
+      "approval": "PENDING"
+    },
+    {
+      "id": "CAF-0101",
+      "kind": "DEFICIENCY",
+      "assertion": "Monitoring components lacked a coherent architecture.",
+      "components": [
+        "OBSERVABILITY"
+      ],
+      "concern": "OBSERVABILITY",
+      "scope": "Cross-signal integration, with existing instrumentation acknowledged.",
+      "significance": "Incident investigation crosses tool boundaries.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 7 October 2026. Phase 1 proposals and local choices. / S10 Executive Summary L13",
+          "basis": "FINDING",
+          "account": "Monitoring components lacked a coherent architecture. Independent component evolution fragmented the model."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Independent component evolution fragmented the model.",
+      "consequence": "Following evidence across signals may be harder."
+    },
+    {
+      "id": "CAF-0102",
+      "kind": "DECISION_QUESTION",
+      "assertion": "Adopt a common model across metrics, traces, logs and alerts?",
+      "components": [
+        "OBSERVABILITY"
+      ],
+      "concern": "OBSERVABILITY",
+      "scope": "Prometheus with Kafka Exporter, Zipkin, application logs to a central backend, Grafana queries and Prometheus rules through Alertmanager to notification.",
+      "significance": "Signal roles determine how operators correlate symptoms and alerts.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 7 October 2026. Phase 1 proposals and local choices. / S10 Executive Summary L15",
+          "basis": "PROPOSAL",
+          "account": "Propose an integrated signal and alerting model, without demonstrated telemetry flow."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "A shared model supports incident investigation but requires integration. Isolated tooling needs less coordination.",
+      "uncertainty": "Operational usefulness and central logging evaluation govern. No backend mandated.",
+      "approval": "PENDING"
+    },
+    {
+      "id": "CAF-0103",
+      "kind": "VERIFICATION_GAP",
+      "assertion": "Order resilience profile loading was unproved.",
+      "components": [
+        "ORDER"
+      ],
+      "concern": "CONFIGURATION",
+      "scope": "Order slice of OBS-29 only.",
+      "significance": "Order recovery depends on effective policy binding.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 7 October 2026. Phase 1 proposals and local choices. / S10 OBS-29 — `application-resilience.yml` loading is not demonstrated L319",
+          "basis": "GAP",
+          "account": "Order resilience profile loading was unproved."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Active policy cannot be assumed.",
+      "uncertainty": "Check imports and profile activation then observe effective resilience behaviour."
+    },
+    {
+      "id": "CAF-0104",
+      "kind": "VERIFICATION_GAP",
+      "assertion": "Payment resilience profile loading was unproved.",
+      "components": [
+        "PAYMENT"
+      ],
+      "concern": "CONFIGURATION",
+      "scope": "Payment slice of OBS-29 only.",
+      "significance": "Payment failure handling depends on effective policy binding.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 7 October 2026. Phase 1 proposals and local choices. / S10 OBS-29 — `application-resilience.yml` loading is not demonstrated L319",
+          "basis": "GAP",
+          "account": "Payment resilience profile loading was unproved."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Active policy cannot be assumed.",
+      "uncertainty": "Check imports and profile activation then observe effective resilience behaviour."
+    },
+    {
+      "id": "CAF-0105",
+      "kind": "VERIFICATION_GAP",
+      "assertion": "Inventory resilience profile loading was unproved.",
+      "components": [
+        "INVENTORY"
+      ],
+      "concern": "CONFIGURATION",
+      "scope": "Inventory slice of OBS-29 only.",
+      "significance": "Inventory recovery depends on effective policy binding.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 7 October 2026. Phase 1 proposals and local choices. / S10 OBS-29 — `application-resilience.yml` loading is not demonstrated L319",
+          "basis": "GAP",
+          "account": "Inventory resilience profile loading was unproved."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Active policy cannot be assumed.",
+      "uncertainty": "Check imports and profile activation then observe effective resilience behaviour."
+    },
+    {
+      "id": "CAF-0106",
+      "kind": "RISK_HYPOTHESIS",
+      "assertion": "Declared resilience policies might be inactive.",
+      "components": [
+        "ORDER",
+        "PAYMENT",
+        "INVENTORY",
+        "NOTIFICATION"
+      ],
+      "concern": "RESILIENCE",
+      "scope": "Any of the four audited services missing effective activation.",
+      "significance": "Configured limits protect work only when active.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 7 October 2026. Phase 1 proposals and local choices. / S10 OBS-29 — `application-resilience.yml` loading is not demonstrated L319",
+          "basis": "HYPOTHESIS",
+          "account": "Declared resilience policies might be inactive. Without profile selection, import or equivalent binding, expected policies may be absent."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Without profile selection, import or equivalent binding, expected policies may be absent.",
+      "consequence": "Observed retries or limits could differ from declared values.",
+      "uncertainty": "Trace effective policies per application. Correct binding and observed behaviour would rebut inactivity."
+    },
+    {
+      "id": "CAF-0107",
+      "kind": "IMPROVEMENT",
+      "assertion": "Make resilience configuration loading explicit.",
+      "components": [
+        "ORDER",
+        "PAYMENT",
+        "INVENTORY",
+        "NOTIFICATION"
+      ],
+      "concern": "CONFIGURATION",
+      "scope": "OBS-29 common configuration strategy.",
+      "significance": "Explicit binding makes resilience behaviour reproducible.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 7 October 2026. Phase 1 proposals and local choices. / S10 OBS-29 — `application-resilience.yml` loading is not demonstrated L319",
+          "basis": "PROPOSAL",
+          "account": "Make resilience configuration loading explicit. Import, activate or consolidate configuration and demonstrate runtime effects."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Import, activate or consolidate configuration and demonstrate runtime effects.",
+      "consequence": "Makes effective policy inspectable but requires profile and behaviour regression checks."
+    },
+    {
+      "id": "CAF-0108",
+      "kind": "DECISION_QUESTION",
+      "assertion": "When is a MySQL exporter warranted?",
+      "components": [
+        "OBSERVABILITY",
+        "MYSQL"
+      ],
+      "concern": "OBSERVABILITY",
+      "scope": "Database metrics tooling only.",
+      "significance": "A new exporter requires a diagnostic use case.",
+      "historical": [
+        {
+          "baseline": "Phase 0, 7 October 2026. Phase 1 proposals and local choices. / S10 Technology Decisions L566",
+          "basis": "PROPOSAL",
+          "account": "Gate exporter adoption on a demonstrated need."
+        },
+        {
+          "baseline": "Phase 0, 7 October 2026. Phase 1 proposals and local choices. / S10 Technology Decisions L566",
+          "basis": "DEFERRAL",
+          "account": "Exporter deferred until needed."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Extra metrics can expose storage pressure but add maintenance. Delay limits diagnostic depth.",
+      "uncertainty": "Evidence of need is required. The audit defines no threshold.",
+      "approval": "PENDING"
+    },
+    {
+      "id": "CAF-0109",
+      "kind": "SAFEGUARD",
+      "assertion": "The Maven reactor provided a clear module boundary.",
+      "components": [
+        "BUILD"
+      ],
+      "concern": "BUILD",
+      "scope": "Repository organisation.",
+      "significance": "Module structure identifies build ownership.",
+      "historical": [
+        {
+          "baseline": "Repository and build audit baseline (date unspecified in section) / S11 KEEP L4",
+          "basis": "OBSERVATION",
+          "account": "The Maven reactor provided a clear module boundary. Multi-module structure identifies separate build units."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "Multi-module structure identifies separate build units.",
+      "consequence": "Provides navigable boundaries without enforcing runtime isolation."
+    },
+    {
+      "id": "CAF-0110",
+      "kind": "DEFICIENCY",
+      "assertion": "Notification base package naming diverged.",
+      "components": [
+        "NOTIFICATION",
+        "BUILD"
+      ],
+      "concern": "BUILD",
+      "scope": "Repository package convention.",
+      "significance": "Naming consistency helps contributors locate service code.",
+      "historical": [
+        {
+          "baseline": "Repository and build audit baseline (date unspecified in section) / S11 IMPROVE / INVESTIGATE L25",
+          "basis": "FINDING",
+          "account": "Notification base package naming diverged. The module differed from its peers."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "mechanism": "The module differed from its peers.",
+      "consequence": "Inconsistent naming can hinder navigation.",
+      "uncertainty": "Later naming change aa50a5b requires scope comparison before supersession."
+    },
+    {
+      "id": "CAF-0111",
+      "kind": "VERIFICATION_GAP",
+      "assertion": "Shared serialization ownership remained unverified.",
+      "components": [
+        "BUILD",
+        "SHARED_EVENTS"
+      ],
+      "concern": "EVENT_CONTRACT",
+      "scope": "Repository module responsibility for event serialization.",
+      "significance": "Mapper ownership affects coupling between contracts and services.",
+      "historical": [
+        {
+          "baseline": "Repository and build audit baseline (date unspecified in section) / S11 IMPROVE / INVESTIGATE L34",
+          "basis": "GAP",
+          "account": "Shared serialization ownership remained unverified."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Cannot justify moving or retaining serialization centrally.",
+      "uncertainty": "Compare mapper consumers, contract responsibilities and module dependencies."
+    },
+    {
+      "id": "CAF-0112",
+      "kind": "DECISION_QUESTION",
+      "assertion": "Decide dependency and platform upgrades now or later?",
+      "components": [
+        "BUILD"
+      ],
+      "concern": "BUILD",
+      "scope": "Repository upgrade planning.",
+      "significance": "Platform changes require coordinated compatibility checks.",
+      "historical": [
+        {
+          "baseline": "Repository and build audit baseline (date unspecified in section) / S11 LATER L57",
+          "basis": "PROPOSAL",
+          "account": "Defer the upgrade choice."
+        },
+        {
+          "baseline": "Repository and build audit baseline (date unspecified in section) / S11 LATER L57",
+          "basis": "DEFERRAL",
+          "account": "Upgrade decision listed for later."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Earlier decisions can reduce support exposure but require compatibility work. Delay preserves the baseline longer.",
+      "uncertainty": "The audit supplies no timing threshold or approval.",
+      "approval": "PENDING"
+    },
+    {
+      "id": "CAF-0113",
+      "kind": "DECISION_QUESTION",
+      "assertion": "Use a transactional outbox for critical publication paths?",
+      "components": [
+        "PLATFORM",
+        "KAFKA"
+      ],
+      "concern": "PUBLICATION",
+      "scope": "Generic roadmap path from local write to Kafka.",
+      "significance": "Critical paths need durable publication intent after commit.",
+      "historical": [
+        {
+          "baseline": "Roadmap plan October 2026 to February 2027 (individual proposal date unspecified) / S12 Transactional Outbox L568",
+          "basis": "PROPOSAL",
+          "account": "Commit business state and OutboxEvent together before an outbox publisher sends to Kafka."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Durable intent reduces split outcomes but adds relay operation. Direct sending avoids relay cost while risking divergence.",
+      "uncertainty": "Criticality and recovery needs govern. No implementation decision evidenced.",
+      "approval": "PENDING"
+    },
+    {
+      "id": "CAF-0114",
+      "kind": "DECISION_QUESTION",
+      "assertion": "When should further cloud infrastructure be evaluated?",
+      "components": [
+        "INFRASTRUCTURE"
+      ],
+      "concern": "DEPLOYMENT",
+      "scope": "Phase 6 after controlled deployment and readiness gates.",
+      "significance": "Operational experience can inform the next infrastructure choice.",
+      "historical": [
+        {
+          "baseline": "Roadmap plan October 2026 to February 2027 (individual proposal date unspecified) / S12 14. Phase 6 --- Controlled Cloud Deployment L956",
+          "basis": "PROPOSAL",
+          "account": "Consider additional infrastructure only for a demonstrated next problem."
+        },
+        {
+          "baseline": "Roadmap plan October 2026 to February 2027 (individual proposal date unspecified) / S12 14. Phase 6 --- Controlled Cloud Deployment L956",
+          "basis": "DEFERRAL",
+          "account": "Only afterwards evaluate ECS, managed Kafka, Kubernetes or alternatives."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "lifecycle": "ACTIVE",
+      "consequence": "Later evaluation grounds selection in observed needs. Earlier evaluation permits planning but risks speculative complexity.",
+      "uncertainty": "Require a genuine remaining problem after initial deployment and assess cost.",
+      "approval": "PENDING"
+    }
+  ]
+}
