@@ -1,10 +1,9 @@
 ﻿# Findings validation toolkit
 
-AI-0.5.6-B.2-T.10-I extends the accepted identity, population and
-structural validation foundation with read-only evidence resolution
-and cross-artifact historical account checks.
+AI-0.5.6-B.2-T.16-B extends the accepted structural and evidence
+resolution validator with explicit read-only historical preservation.
 It uses the Python standard library
-and targets Python 3.11 and later. Execution was verified on Windows with
+and targets Python 3.11 and later. Execution was verified on Windows AMD64 with
 Python 3.13.5. Other interpreter versions and operating systems have yet
 to be tested.
 
@@ -14,6 +13,8 @@ From the repository root:
 
     python -B tools/findings/validate.py
     python -B tools/findings/validate.py --format json
+    python -B tools/findings/validate.py --verify-history
+    python -B tools/findings/validate.py --verify-history --format json
     python -B -m unittest discover -s tools/findings/tests -v
 
 The default repository is resolved relative to the script. From another
@@ -24,9 +25,9 @@ directory, use the script's absolute path. To inspect an isolated dataset:
 The fixture root must contain audit/findings/raw and audit/findings/canonical,
 with at least one recognised raw batch. Canonical payload directories are
 optional because the contract permits a snapshot before materialisation.
-No manifest parsing or exact expected-file inventory check is performed.
-The historical repository regression separately checks the accepted
-population. The CLI reads bytes and does not write repository data or caches.
+Standard validation requires no Git repository or historical objects.
+It reports historical preservation as NOT_RUN. The accepted population
+is separately checked in the regression suite. The CLI reads bytes and does not write repository data or caches.
 
 ## Contract and enabled checks
 
@@ -158,18 +159,82 @@ terminal history. Partial population coverage remains valid. Substantive
 role and strength checks establish the recorded support relationship.
 Semantic assessment remains OUTSIDE_DETERMINISTIC_SCOPE.
 
+## Explicit historical preservation
+
+Use `--verify-history` with either reporting format and optionally
+`--repo-root` pointing at the actual Git worktree root. Git and the
+local objects for the accepted PR #16 merge are required:
+
+- Commit `e3a585c1967e5a41f3faca80c8f178e0b8f8045f`
+- Tree `1b99040dba5856340c606da1a81346796da997a6`
+
+The accepted object identities are bound in the validator. It verifies
+object types and the commit's tree, then checks the introductory input
+pin in both HEAD and the working-copy consolidation manifest. Other
+manifest checkpoints may evolve. Expected original audit paths come
+from the primary table in the pinned SOURCE_INVENTORY.md. Expected raw
+and evidence files come from the pinned tree, including non-JSON files.
+The pinned FINDINGS_SCHEMA.md is also governed. These yield 40 inputs
+in the accepted dataset (12 sources, 12 raw batches, 15 evidence files
+and the raw schema). The counts are regression observations. Expected
+inventory is derived from the authority at execution time.
+
+The validator compares committed HEAD bytes exactly to the pinned
+content, and separately checks the working-copy inventory and bytes.
+Evidence artifacts require exact bytes on both surfaces. Original
+source text, historical raw JSON and the raw schema permit either
+exact pinned bytes or a complete LF-to-CRLF checkout conversion of
+pinned LF text. Mixed line endings, BOM insertion, whitespace edits
+and content reserialization can violate preservation. Canonical JSON
+continues to require LF. The preserved SHA256SUMS.txt covers the six
+original reports named in it. Historical batch report references and
+their originalReportSha256 values are independently reconciled with
+their evidence bytes. Earlier checkpoint fingerprints, including the
+PR #15 S02 batch, retain their historical meaning. The final PR #16
+representation is authoritative for this check.
+
+Historical raw and evidence directory inventories are inspected for
+unexpected files, including files ignored by Git. Missing inputs,
+unsafe links and non-regular historical inputs are diagnosed on the
+applicable surface. Canonical growth and unrelated repository files
+are outside this preservation inventory. The Git index is not an
+independent acceptance surface here. The owner must still verify staged
+content and perform separate committed-content acceptance checks.
+
+Git commands run locally with explicit arguments, optional locks and
+object replacement disabled, and lazy fetch and network protocols
+disabled. Linked worktrees are supported. A shallow or partial checkout
+must already contain the required commit, tree and blobs. Missing Git
+objects or an inaccessible Git context produce an operational error.
+The validator does not fetch missing history or change Git configuration.
+Normal Git ownership checks apply.
+
+Filesystem checks reject redirecting path components, including Windows
+reparse points, and unsupported path representations before historical
+reads. Run against a stable repository snapshot and filesystem. Python
+portable path checks and subsequent file reads are separate operations,
+so concurrent malicious path replacement is outside the trust model.
+Filesystem name equivalence follows the host platform. The trusted
+validator code, Git executable, local object storage and environment
+must themselves be trustworthy. Byte preservation establishes agreement
+with the accepted representation. Historical truth, semantic fidelity,
+subsequent amendment legitimacy and repository-wide integrity require
+separate review.
+
 ## Exit codes and output
 
 | Code | Status | Meaning |
 | --- | --- | --- |
 | 0 | PASS | All enabled checks passed |
-| 1 | FAIL | Invalid dataset content or unsupported JSON artifact |
-| 2 | ERROR | Invalid invocation, missing required input, filesystem access failure or unsupported symbolic link in the scanned tree |
+| 1 | FAIL | Deterministic dataset or historical integrity violation |
+| 2 | ERROR | Invalid invocation or operational failure preventing required validation |
 
 Operational failure takes precedence if input cannot be read. Missing
 raw/canonical directories or the absence of recognised raw batches are
-operational failures. The CLI checks the discovered population; exact
-inventory agreement remains a later check. An empty canonical population
+operational failures. Historical mode additionally reports missing governed inputs as inventory
+violations. If standard validation also encounters an operational failure
+(for example, no recognised raw batch remains), exit 2 takes precedence.
+Both sets of available diagnostics are retained. An empty canonical population
 is allowed when historical inputs are available.
 
 The human report lists populations, checks and diagnostics. Diagnostic
@@ -178,7 +243,12 @@ outer quotes, keeping control characters and non-ASCII text visible on
 ASCII-compatible output encodings. JSON mode preserves the original
 diagnostic values and
 emits one object with status, implemented_checks, deferred_checks,
-semantic_assessment, population and diagnostics. Invocation errors with
+semantic_assessment, population, diagnostics and historical_verification.
+The latter contains requested, status and the observed pinned population.
+NOT_RUN indicates standard validation, VERIFIED indicates completed
+historical preservation, FAILED indicates an integrity violation and ERROR
+indicates historical verification could not complete. Historical checks
+appear in enabled checks only when requested. Invocation errors with
 an explicit JSON format also emit JSON. The explicit --help option
 displays command help. Diagnostics are sorted by relative path, JSON
 Pointer, diagnostic code and message. An empty pointer denotes the
@@ -187,9 +257,9 @@ available. No timestamps or absolute checkout paths are included.
 
 ## Deferred validation
 
-NOT_IMPLEMENTED includes historical Git pins and exact snapshot/hash
-verification, inventory agreement, comprehensive nested historical raw
-validation, source range reconciliation, general link target resolution
+NOT_IMPLEMENTED includes comprehensive nested historical raw validation,
+historical source ranges, raw related references and original register
+reconciliation, general link target resolution
 (beyond explicit account pairs), relationship graph traversal and cycle detection,
 identity reservation history, historical lifecycle transitions, complete
 amendment verification, review locators, semantic evidence sufficiency and

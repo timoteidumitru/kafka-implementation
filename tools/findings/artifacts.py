@@ -2,6 +2,7 @@
 import json
 import os
 import re
+import stat
 from decimal import Decimal
 
 
@@ -78,12 +79,17 @@ class InputError(Exception):
         super().__init__(f"Cannot access required repository input: {path}")
 
 
+def is_redirect(info):
+    return (stat.S_ISLNK(info.st_mode)
+            or bool(getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT))
+
+
 def discover(root):
     """Return sorted repository-relative JSON paths, including unexpected ones."""
     root = root.absolute()
     findings = root / PREFIX
     for path in (root / "audit", findings):
-        if path.is_symlink():
+        if is_redirect(path.lstat()):
             raise InputError(path.relative_to(root).as_posix())
     for required in ("raw", "canonical"):
         if not (findings / required).is_dir():
@@ -97,9 +103,12 @@ def discover(root):
         for name in dirs + files:
             path = root / directory / name
             relative = path.relative_to(root).as_posix()
-            if path.is_symlink():
+            info = path.lstat()
+            if is_redirect(info):
                 raise InputError(relative)
             if name in files and path.suffix.lower() == ".json":
+                if not stat.S_ISREG(info.st_mode):
+                    raise InputError(relative)
                 paths.append(relative)
     paths.sort()
     if not any(classify(path) == "raw" for path in paths):

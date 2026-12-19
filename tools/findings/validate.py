@@ -32,14 +32,16 @@ IMPLEMENTED = (
     "substantive incoming account support and qualifying SUPPORTS per record kind",
 )
 DEFERRED = (
-    "exact expected inventory and historical Git pin/hash verification",
     "comprehensive nested historical raw and amendment validation",
     "semantic evidence sufficiency, provenance and origin interpretation, conditional evidence applicability",
     "relationship graph traversal, general link target resolution and cycle detection",
     "identity reservation history, historical lifecycle transitions and complete amendment verification",
     "review locators, issue and gap association interpretation",
-    "historical source ranges, raw related references and evidence reconciliation",
+    "historical source range, raw related reference and original register reconciliation",
 )
+
+
+HISTORICAL_CHECK = "pinned historical inventory, bytes, pin declaration and digest reconciliation"
 
 
 def new_report():
@@ -48,12 +50,13 @@ def new_report():
         "implemented_checks": list(IMPLEMENTED),
         "deferred_checks": {"status": "NOT_IMPLEMENTED", "checks": list(DEFERRED)},
         "semantic_assessment": "OUTSIDE_DETERMINISTIC_SCOPE",
+        "historical_verification": {"requested": False, "status": "NOT_RUN", "population": {}},
         "population": {},
         "diagnostics": [],
     }
 
 
-def validate_repository(root):
+def validate_standard(root):
     """Return exit code and deterministic report."""
     result = new_report()
     diagnostics = result["diagnostics"]
@@ -93,6 +96,22 @@ def validate_repository(root):
     return 0, result
 
 
+def validate_repository(root, verify_history=False):
+    code, result = validate_standard(root)
+    if not verify_history:
+        return code, result
+    from historical import verify_history as check_history
+    status, issues, population = check_history(root)
+    result["implemented_checks"].append(HISTORICAL_CHECK)
+    result["historical_verification"] = {
+        "requested": True, "status": status, "population": population,
+    }
+    result["diagnostics"] = sorted_diagnostics(result["diagnostics"] + issues)
+    code = max(code, {"VERIFIED": 0, "FAILED": 1, "ERROR": 2}[status])
+    result["status"] = ("PASS", "FAIL", "ERROR")[code]
+    return code, result
+
+
 def escape_diagnostic_text(value):
     """Render diagnostic text as printable ASCII without JSON's outer quotes."""
     return json.dumps(value, ensure_ascii=True)[1:-1]
@@ -107,6 +126,10 @@ def print_human(result):
                 print(f"  {disposition}: {total}")
         else:
             print(f"{name}: {count}")
+    history = result["historical_verification"]
+    print(f"Historical preservation: {history['status']}")
+    for name, count in history["population"].items():
+        print(f"  {name}: {count}")
     print("Enabled checks:")
     for check in result["implemented_checks"]:
         print(f"  - {check}")
@@ -134,12 +157,15 @@ def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     parser = ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parents[2])
+    parser.add_argument("--verify-history", action="store_true")
     parser.add_argument("--format", choices=("human", "json"), default="human")
     try:
         args = parser.parse_args(argv)
     except InvocationError:
         result = new_report()
         result["status"] = "ERROR"
+        if "--verify-history" in argv:
+            result["historical_verification"].update(requested=True, status="ERROR")
         result["diagnostics"].append(diagnostic("INVOCATION_ERROR", "", "",
                                                "Invalid arguments; use --help"))
         json_requested = "--format=json" in argv or any(
@@ -149,7 +175,7 @@ def main(argv=None):
         else:
             print_human(result)
         return 2
-    code, result = validate_repository(args.repo_root.absolute())
+    code, result = validate_repository(args.repo_root.absolute(), args.verify_history)
     if args.format == "json":
         print(json.dumps(result, sort_keys=True, ensure_ascii=True))
     else:
