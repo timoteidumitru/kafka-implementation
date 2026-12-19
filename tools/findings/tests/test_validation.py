@@ -217,10 +217,13 @@ class PopulationTests(unittest.TestCase):
     def test_unresolved_valid(self):
         from validation import validate_artifacts
         data = fixture()
-        data["audit/findings/canonical/mappings/S01/batch-001.json"]["coverage"] = [
-            {"rawId": "RAW-S01-001", "disposition": "UNRESOLVED",
+        raw, _, mappings = data.values()
+        raw["occurrences"].append(dict(raw["occurrences"][0], rawId="RAW-S01-002"))
+        raw["recordCount"] = 2
+        mappings["coverage"].append(
+            {"rawId": "RAW-S01-002", "disposition": "UNRESOLVED",
              "rationale": "reason", "residual": [{"selector": {"type": "WHOLE"},
-                                                  "reason": "unknown", "next": "investigate"}]}]
+                                                  "reason": "unknown", "next": "investigate"}]})
         self.assertEqual(validate_artifacts(data)[0], [])
 
 
@@ -260,7 +263,11 @@ class HumanDiagnosticTests(unittest.TestCase):
             {"code": "UNEXPECTED_FIELD", "path": path, "pointer": "/" + name,
              "message": "Unexpected envelope field"}
             for name in (property_name, "zzz")
-        ], key=lambda item: item["pointer"]))
+        ] + [{"code": "TARGET_RESOLUTION",
+              "path": "audit/findings/canonical/mappings/S01/batch-001.json",
+              "pointer": "/coverage/0/edges/0/target",
+              "message": "Target must resolve to exactly one valid canonical record"}],
+            key=lambda item: (item["path"], item["pointer"])))
         return path, report
 
     def render(self, report, output_format):
@@ -284,7 +291,7 @@ class HumanDiagnosticTests(unittest.TestCase):
     def test_unicode_property_on_cp1252(self):
         path, report = self.artifact_report("\u2603")
         output = self.render(report, "human").decode("cp1252")
-        self.assertTrue(output.startswith("Findings validation: FAIL (structural increment)\n"))
+        self.assertTrue(output.startswith("Findings validation: FAIL (evidence resolution increment)\n"))
         self.assertTrue(output.endswith(
             f"UNEXPECTED_FIELD {path}#/zzz: Unexpected envelope field\n"
             f"UNEXPECTED_FIELD {path}#/\\u2603: Unexpected envelope field\n"))
@@ -294,7 +301,7 @@ class HumanDiagnosticTests(unittest.TestCase):
         output = self.render(report, "human").decode("cp1252")
         self.assertNotIn("\x1b", output)
         self.assertNotIn("\nPASS", output)
-        self.assertTrue(output.startswith("Findings validation: FAIL (structural increment)\n"))
+        self.assertTrue(output.startswith("Findings validation: FAIL (evidence resolution increment)\n"))
         self.assertTrue(output.endswith(
             f"UNEXPECTED_FIELD {path}#/x\\nPASS\\u001b[2J: Unexpected envelope field\n"
             f"UNEXPECTED_FIELD {path}#/zzz: Unexpected envelope field\n"))
@@ -352,6 +359,44 @@ class CliTests(unittest.TestCase):
         human = self.run_cli()
         self.assertEqual(human.returncode, 0)
         self.assertIn("PASS", human.stdout)
+
+    def test_lexical_negative_zero(self):
+        path = self.root / "audit/findings/canonical/mappings/S01/batch-001.json"
+        original = path.read_bytes()
+        for token in (b"0", b"-0", b"0.0", b"0e0", b"true", b"-1", b"00"):
+            with self.subTest(token=token):
+                path.write_bytes(original.replace(b'"accountIndex": 0',
+                                                  b'"accountIndex": ' + token))
+                result = self.run_cli("--format", "json")
+                self.assertEqual(result.returncode, 0 if token == b"0" else 1)
+                if token == b"-0":
+                    self.assertIn("digits-only grammar", result.stdout)
+        path.write_bytes(original.replace(b'"rationale": "reason"',
+                                          b'"rationale": "text -0"'))
+        self.assertEqual(self.run_cli().returncode, 0)
+
+    def test_negative_zero_in_record_pair_and_selector(self):
+        records = self.root / "audit/findings/canonical/records/batch-001.json"
+        value = json.loads(records.read_bytes())
+        value["records"][0]["links"] = [
+            {"type": "SUPERSEDES", "target": "CAF-0002", "scope": "scope",
+             "rationale": "reason", "evidence": ["ref"], "accounts": [{"later": 0, "earlier": 0}]}]
+        records.write_bytes((json.dumps(value) + "\n").encode().replace(b'"later": 0', b'"later": -0'))
+        result = self.run_cli("--format", "json")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("digits-only grammar", result.stdout)
+        records.write_bytes((json.dumps(list(fixture().values())[1]) + "\n").encode())
+        mappings = self.root / "audit/findings/canonical/mappings/S01/batch-001.json"
+        value = json.loads(mappings.read_bytes())
+        value["coverage"][0]["edges"][0]["selector"] = {"type": "PART", "index": 0}
+        mappings.write_bytes((json.dumps(value) + "\n").encode().replace(b'"index": 0', b'"index": -0'))
+        result = self.run_cli("--format", "json")
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("digits-only grammar", result.stdout)
+
+    def test_historical_negative_zero_compatibility(self):
+        for category in ("raw", "pilot"):
+            self.assertEqual(load_json(b'{"value":-0}\n', category), {"value": 0})
 
     def test_dataset_error(self):
         path = self.root / "audit/findings/canonical/records/batch-001.json"

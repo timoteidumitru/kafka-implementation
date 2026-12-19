@@ -1,8 +1,9 @@
 ﻿"""Structural, identity and basic reference validation."""
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 
 from artifacts import GROUP, NUMBER, classify
+from evidence import validate_evidence
 from structure import (CANONICAL_ID, DISPOSITIONS, coverage_structure, edge_structure,
                        record_structure, unique_edges)
 
@@ -99,7 +100,7 @@ def raw_checks(check, batch, state):
               for key, predicate in RAW_FIELDS.items()}
     batch_id = values["batchId"]
     if batch_id is not None:
-        check.unique(batch_id, state["batch_ids"], "/batchId", "DUPLICATE_BATCH_ID")
+        state["batch_ids"][batch_id].append((check.path, "/batchId"))
     if values["sourceGroupId"] is not None and values["sourceGroupId"] != group:
         check.issue("SOURCE_GROUP_MISMATCH", "/sourceGroupId", "Expected path source group")
     occurrences = batch.get("occurrences")
@@ -116,13 +117,13 @@ def raw_checks(check, batch, state):
             numeric = RAW_NUMERIC.fullmatch(identity)
             if numeric and numeric[2].lstrip("0"):
                 sequence = (numeric[1], numeric[2].lstrip("0"))
-                check.unique(sequence, state["raw_sequences"], pointer + "/rawId",
-                             "DUPLICATE_RAW_SEQUENCE")
+                state["raw_sequences"][sequence].append((check.path, pointer + "/rawId"))
             match = RAW_ID.fullmatch(identity)
             if not match:
                 check.issue("RAW_ID_FORMAT", pointer + "/rawId", "Invalid raw identity")
             else:
                 check.unique(identity, state["raw_ids"], pointer + "/rawId", "DUPLICATE_RAW_ID")
+                state["raw_lookup"][identity].append((check.path, pointer, occurrence))
                 if match[1] != group:
                     check.issue("SOURCE_GROUP_MISMATCH", pointer + "/rawId", "Expected path source group")
         refs = check.field(occurrence, "sourceReferences", nonempty_array, pointer)
@@ -146,6 +147,7 @@ def record_checks(check, records, state):
             else:
                 check.unique(identity, state["canonical_ids"], pointer + "/id",
                              "DUPLICATE_CANONICAL_ID")
+                state["record_lookup"][identity].append((check.path, pointer, record))
 
 
 def mapping_checks(check, entries, state):
@@ -156,6 +158,7 @@ def mapping_checks(check, entries, state):
             continue
         coverage_structure(check, entry, pointer)
         identity = check.field(entry, "rawId", nonblank, pointer)
+        state["coverage_lookup"][identity].append((check.path, pointer, entry))
         if identity is not None:
             key_pointer = pointer + "/rawId"
             check.unique(identity, state["coverage_keys"], key_pointer, "DUPLICATE_COVERAGE")
@@ -190,8 +193,10 @@ def mapping_checks(check, entries, state):
 
 def validate_artifacts(artifacts, discovered_paths=None):
     diagnostics = []
-    state = {name: set() for name in ("raw_ids", "raw_sequences", "batch_ids",
-                                    "canonical_ids", "coverage_keys", "covered_ids")}
+    state = {name: set() for name in ("raw_ids", "canonical_ids",
+                                    "coverage_keys", "covered_ids")}
+    for name in ("raw_lookup", "record_lookup", "coverage_lookup", "raw_sequences", "batch_ids"):
+        state[name] = defaultdict(list)
     # All identities must be collected before checking mapping references.
     for category in ("raw", "records", "amendments", "mappings"):
         for path, batch in sorted(artifacts.items()):
@@ -219,6 +224,14 @@ def validate_artifacts(artifacts, discovered_paths=None):
                     record_checks(check, items, state)
                 else:
                     mapping_checks(check, items, state)
+    # Every participant in a collision is ambiguous, including the first.
+    for name, code in (("batch_ids", "DUPLICATE_BATCH_ID"),
+                       ("raw_sequences", "DUPLICATE_RAW_SEQUENCE")):
+        for locations in state[name].values():
+            if len(locations) > 1:
+                for path, pointer in locations:
+                    ArtifactChecks(path, diagnostics).issue(code, pointer, "Identity or key already occurs")
+    validate_evidence(state, diagnostics, ArtifactChecks)
     return sorted_diagnostics(diagnostics), population(artifacts, state, discovered_paths)
 
 

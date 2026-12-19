@@ -95,12 +95,17 @@ class StructureTests(unittest.TestCase):
         self.record.update(kind="DECISION_QUESTION", approval="APPROVED", decisionRef="ref",
                            uncertainty="criteria", disposition="COMPLETED", dispositionRef="ref")
         self.record["historical"][0]["basis"] = "PROPOSAL"
+        self.edge["basis"] = "PROPOSAL"
         self.record["implementation"] = {"state": "SUPPORTED", "baseline": "revision",
                                          "evidence": ["ref"], "limits": "limits"}
         self.assertEqual(validate_artifacts(self.data)[0], [])
 
     def test_disposition_matrix(self):
         residual = [{"selector": {"type": "WHOLE"}, "reason": "unknown", "next": "investigate"}]
+        raw, _, mappings = self.data.values()
+        raw["occurrences"].append(dict(raw["occurrences"][0], rawId="RAW-S01-002"))
+        raw["recordCount"] = 2
+        mappings["coverage"].append(dict(deepcopy(self.entry), rawId="RAW-S01-002"))
         for disposition, roles, has_residual, valid in (
             ("MAPPED", ["SUPPORTS"], False, True),
             ("MAPPED", ["CONTEXT"], False, False),
@@ -187,13 +192,16 @@ class StructureTests(unittest.TestCase):
                 self.edge["selector"] = selector
                 self.assert_violation("/coverage/0/edges/0/selector" + suffix, code)
 
-    def test_selector_resolution_deferred(self):
-        for selector in ({"type": "PART", "index": 999},
-                         {"type": "TEXT", "pointer": "/unknown~1~0", "start": 0,
-                          "end": 99, "quote": "unresolved"}):
+    def test_selector_resolution_enabled(self):
+        for selector, suffix, code in (
+            ({"type": "PART", "index": 999}, "/index", "PART_RESOLUTION"),
+            ({"type": "TEXT", "pointer": "/unknown~1~0", "start": 0,
+              "end": 99, "quote": "unresolved"}, "/pointer", "TEXT_RESOLUTION"),
+        ):
             self.edge["selector"] = selector
             self.edge["accountIndex"] = 999
-            self.assertEqual(validate_artifacts(self.data)[0], [])
+            self.assert_violation("/coverage/0/edges/0/selector" + suffix, code)
+            self.assert_violation("/coverage/0/edges/0/accountIndex", "ACCOUNT_INDEX")
 
     def test_remainder_selector(self):
         self.entry.update(disposition="UNRESOLVED", residual=[
@@ -247,6 +255,7 @@ class StructureTests(unittest.TestCase):
             with self.subTest(kind=kind, basis=basis):
                 self.record["kind"] = kind
                 self.record["historical"][0]["basis"] = basis
+                self.edge["basis"] = basis
                 for key in ("mechanism", "consequence", "uncertainty", "approval"):
                     self.record.pop(key, None)
                 self.record.update({key: "detail" for key in required})
@@ -261,14 +270,23 @@ class StructureTests(unittest.TestCase):
                 self.assert_violation("/records/0/historical", "HISTORICAL_BASIS")
 
     def test_local_pair_bound(self):
+        _, records, _ = self.data.values()
+        earlier = deepcopy(self.record)
+        earlier["id"] = "CAF-0002"
+        records["records"].append(earlier)
+        self.entry["edges"].append(dict(self.edge, target=earlier["id"]))
         self.record["links"] = [{"type": "SUPERSEDES", "target": "CAF-0002",
                                  "scope": "scope", "rationale": "reason", "evidence": ["ref"],
-                                 "accounts": [{"later": 1, "earlier": 99}]}]
+                                 "accounts": [{"later": 1, "earlier": 0}]}]
         self.assert_violation("/records/0/links/0/accounts/0/later", "ACCOUNT_INDEX")
         self.record["links"][0]["accounts"][0]["later"] = 0
         self.assertEqual(validate_artifacts(self.data)[0], [])
 
     def test_edge_positive_conditions_and_distinct_arrays(self):
+        raw = next(iter(self.data.values()))
+        raw["occurrences"][0]["compoundParts"] = ["historical claim"]
+        self.record["historical"].append(dict(self.record["historical"][0], account="prior"))
+        self.entry["edges"].extend([deepcopy(self.edge), dict(self.edge, accountIndex=1)])
         for role in ("DOCUMENTS_REMEDIATION", "DOCUMENTS_DEFERRAL", "SUPERSEDES"):
             with self.subTest(role=role):
                 self.edge.update(role=role, scopeOfChange="scope", dependence="DERIVED",

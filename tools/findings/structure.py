@@ -303,16 +303,33 @@ def edge_structure(check, obj, pointer):
         presence(check, obj, "origins", pointer, dependence == "DERIVED")
 
 
+def typed_key(value):
+    """Preserve decoded JSON types throughout a projected duplicate key."""
+    if isinstance(value, dict):
+        return (dict, tuple((key, typed_key(item)) for key, item in sorted(value.items())))
+    if isinstance(value, list):
+        return (list, tuple(typed_key(item) for item in value))
+    return (type(value), value)
+
+
 def unique_edges(check, edges, pointer):
     # Compared within one coverage entry; rawId is constant here.
     seen = []
+    reported = set()
     for index, edge in enumerate(edges):
         if not isinstance(edge, dict):
             continue
         keys = ("selector", "target", "accountIndex", "role", "scope")
         if not all(key in edge for key in keys):
             continue
-        identity = tuple(edge[key] for key in keys) + (edge.get("prior"),)
-        if identity in seen:
-            check.issue("DUPLICATE_EDGE", f"{pointer}/edges/{index}", "Mapping edge key already occurs")
-        seen.append(identity)
+        identity = tuple(typed_key(edge[key]) for key in keys)
+        if "prior" in edge:
+            identity += (typed_key(edge["prior"]),)
+        for previous, previous_identity in seen:
+            if identity == previous_identity:
+                check.issue("DUPLICATE_EDGE", f"{pointer}/edges/{index}", "Mapping edge key already occurs")
+                if previous not in reported:
+                    check.issue("DUPLICATE_EDGE", f"{pointer}/edges/{previous}", "Mapping edge key occurs again")
+                    reported.add(previous)
+                break
+        seen.append((index, identity))

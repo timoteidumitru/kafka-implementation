@@ -1,7 +1,8 @@
 ﻿# Findings validation toolkit
 
-AI-0.5.6-B.2-T.7-I extends the accepted AI-0.5.6-B.2-T.2 foundation with
-read-only canonical record and mapping structural validation.
+AI-0.5.6-B.2-T.10-I extends the accepted identity, population and
+structural validation foundation with read-only evidence resolution
+and cross-artifact historical account checks.
 It uses the Python standard library
 and targets Python 3.11 and later. Execution was verified on Windows with
 Python 3.13.5. Other interpreter versions and operating systems have yet
@@ -79,8 +80,13 @@ The authorities are [raw schema](../../audit/findings/FINDINGS_SCHEMA.md),
   malformed array entries. On ERROR the population is unavailable.
   Pilot JSON contributes only to file accounting.
 
-The implementation uses two passes over identity and mapping populations
-so reference resolution is independent of traversal order. The tests use
+The implementation collects identities before checking mapping references
+and resolves evidence against the collected snapshot after local validation.
+Invalid artifact envelopes exclude their contents from evidence resolution and
+support. Nested item errors are assessed at their own locations. All members
+of a numeric raw sequence collision are ambiguous, including malformed aliases.
+Projected duplicate-edge keys preserve decoded types and optional prior presence.
+Duplicate identities remain ambiguous. No lookup store is persisted. The tests use
 isolated temporary directories and a read-only regression against the
 accepted repository. The accepted snapshot counts are test expectations
 and are not production validation conditions.
@@ -104,24 +110,53 @@ alongside the new checks.
 | Coverage and evidence, Entry and Remainder | Five-disposition matrix using substantive/context edge roles; required or prohibited residual arrays; closed remainder fields and gap vocabulary. | `test_disposition_matrix`, `test_remainder_shape` |
 | Coverage and evidence, Edge | Required typed fields, selector, exact role/basis/strength/dependence, nonnegative account indices, provenance, optional issues and gap codes. Unique projected edge key. | `test_edge_required_and_enums`, `test_edge_integer_bounds`, `test_duplicate_edges` |
 | Coverage and evidence, role and dependence conditions | scopeOfChange exactly for remediation, deferral and supersession; prior exactly for supersession and distinct from accountIndex; origins exactly for DERIVED. | `test_edge_conditional_fields`, `test_edge_positive_conditions_and_distinct_arrays` |
-| Selectors | WHOLE, PART and TEXT closed shapes, zero-based index/start, positive end, start < end, nonblank quote and plain pointer with valid tilde escapes. Applies to edges and remainders. | `test_selector_shapes`, `test_remainder_selector`, `test_selector_resolution_deferred` |
+| Selectors | WHOLE, PART and TEXT closed shapes, zero-based index/start, positive end, start < end, nonblank quote and plain pointer with valid tilde escapes. Applies to edges and remainders. | `test_selector_shapes`, `test_remainder_selector`, `test_selector_resolution_enabled` |
 
 Review.md requires separate evidence and review for historical,
 implementation, runtime, disposition and approval assertions. Field
 presence and vocabulary checks establish structural properties only.
 Requirements involving material unknowns, mechanism quality, responsibility,
 applicable governance, issue #10 dependency direction, inherited gap
-associations, required account support, actual displacement or provenance
+associations, actual evidence sufficiency, displacement or provenance
 require external evidence or interpretation. The condition requiring
 SUPERSEDES account pairs when displacement applies to specific accounts
 also requires interpretation. Pending approval may carry a decisionRef
 because the contract permits references to related proposals.
 
-The unchanged JSON loader decodes the integer token -0 as Python 0.
-The digits-only lexical rule cannot be recovered from decoded objects;
-this specific check is deferred. All decoded integer values must be
-nonnegative (positive where specified), with booleans and Decimal values
-excluded. Unicode scalar validity is also enforced by the loader.
+The strict loader uses an integer-token hook for authoritative record and
+mapping batches. It rejects the numeric token -0 with a digits-only
+grammar diagnostic before the spelling is lost. JSON strings containing
+that text remain valid. Historical raw and provisional pilot decoding
+retain their existing integer behaviour. Structural integer checks still
+exclude booleans, negative values, decimal and exponent forms. Unicode
+scalar validity is also enforced by the loader.
+
+## Cross-artifact rule inventory
+
+| Contract reference | Deterministic rule | Representative regression |
+| --- | --- | --- |
+| JSON grammar, Z and N | Reject lexical negative zero in authoritative records and mappings at decoding. | test_lexical_negative_zero, test_historical_negative_zero_compatibility |
+| Selectors | WHOLE selects a unique raw occurrence; PART selects a zero-based existing nonblank string in compoundParts. | test_parts, test_duplicate_raw_cannot_resolve |
+| Selectors | TEXT traverses exact object keys and canonical zero-based array tokens, decoding ~1 then ~0. Requires string content, bounds and exact decoded scalar slice. Explicit raw identity fields cannot serve as selected content. | test_text_pointer_and_scalar_offsets, test_pointer_invalid_traversal |
+| Coverage and evidence, Remainder | Apply the same selector rules to residual evidence. | test_residual_resolution |
+| Coverage and evidence, Edge | Target resolves uniquely, accountIndex selects the target historical slot, and SUPERSEDES prior selects a distinct slot in the same target. Compare the selected account's exact baseline and basis. | test_account_bounds_and_correspondence, test_prior_bounds, test_duplicate_target_cannot_resolve |
+| Identity and change, Pair | Resolve explicit earlier slots against the linked target; the existing local later-slot check remains. | test_external_pair_bounds, test_local_pair_bound |
+| Record, Account; Coverage and evidence | Each retained account needs a resolved non-CONTEXT edge. Each identity needs a SUPPORTS edge matching a required basis, with non-INSUFFICIENT strength and DIRECT for DEFICIENCY or SAFEGUARD. Invalid references, duplicate edge keys and duplicate coverage cannot establish support. | test_support_requirements, test_duplicate_edge_cannot_support, test_malformed_entry_does_not_support |
+
+WHOLE does not require compound parts. TEXT offsets count decoded Python
+Unicode scalar values, including supplementary-plane characters and stored
+line breaks. No text transformations occur. Object keys are exact, so a
+numeric-looking object key is distinct from an array index. Raw content
+nested under originalFields is extensible; semantic review must assess
+whether the selected content actually supports the historical assertion.
+Origins are arrays of Ref strings, without Selector objects in contract
+1.0.0. Interpreting those upstream locators and acquisition paths remains
+deferred.
+
+The support checks apply to every retained account and identity, including
+terminal history. Partial population coverage remains valid. Substantive
+role and strength checks establish the recorded support relationship.
+Semantic assessment remains OUTSIDE_DETERMINISTIC_SCOPE.
 
 ## Exit codes and output
 
@@ -154,14 +189,12 @@ available. No timestamps or absolute checkout paths are included.
 
 NOT_IMPLEMENTED includes historical Git pins and exact snapshot/hash
 verification, inventory agreement, comprehensive nested historical raw
-validation, source range reconciliation, selector resolution (including
-array token interpretation, string bounds and quote equality), external
-account and prior index resolution, exact account baseline/basis matching,
-link target resolution, relationship graph traversal and cycle detection,
+validation, source range reconciliation, general link target resolution
+(beyond explicit account pairs), relationship graph traversal and cycle detection,
 identity reservation history, historical lifecycle transitions, complete
-amendment verification, review locators, evidence support and provenance
-interpretation, conditional evidence applicability, issue and gap
-association interpretation and the lexical negative-zero limitation above.
+amendment verification, review locators, semantic evidence sufficiency and
+provenance interpretation, conditional evidence applicability, issue and gap
+association interpretation.
 Formatting conventions such as indentation and stable property order
 and pilot fragment schemas remain outside this slice.
 

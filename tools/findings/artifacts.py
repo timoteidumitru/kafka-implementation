@@ -18,6 +18,12 @@ def reject_constant(value):
     raise ValueError(f"Nonfinite JSON constant: {value}")
 
 
+def canonical_integer(token):
+    if token == "-0":
+        raise ValueError("Canonical integer token -0 violates the digits-only grammar")
+    return int(token)
+
+
 def check_scalars(value):
     if isinstance(value, str):
         value.encode("utf-8", errors="strict")
@@ -37,7 +43,8 @@ def load_json(data, category):
     if category != "raw" and (b"\r" in data or not data.endswith(b"\n")):
         raise ValueError("Canonical JSON requires LF and a final newline")
     value = json.loads(data.decode("utf-8"), object_pairs_hook=unique_object,
-                       parse_constant=reject_constant, parse_float=Decimal)
+                       parse_constant=reject_constant, parse_float=Decimal,
+                       parse_int=canonical_integer if category in ("records", "mappings") else int)
     check_scalars(value)
     return value
 
