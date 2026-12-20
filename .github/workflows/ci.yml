@@ -178,3 +178,194 @@ jobs:
             **/target/failsafe-reports/TEST-*.xml
             **/target/failsafe-reports/*.txt
             **/target/failsafe-reports/failsafe-summary.xml
+
+  findings-toolkit-verify:
+    name: Findings toolkit verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+
+      - name: Verify runtime and historical authority readiness
+        id: readiness
+        run: |
+          set -euo pipefail
+
+          mkdir -p "$RUNNER_TEMP/findings-verification"
+          (
+            python --version
+            python -B -c 'import sys; sys.exit(0 if sys.version_info[:2] == (3, 13) else "Expected Python 3.13")'
+            git --version
+            git rev-parse HEAD 'HEAD^{tree}'
+            test "$(git rev-parse --is-shallow-repository)" = false
+
+            historical_commit=e3a585c1967e5a41f3faca80c8f178e0b8f8045f
+            historical_tree=1b99040dba5856340c606da1a81346796da997a6
+            git cat-file -e "$historical_commit^{commit}"
+            git cat-file -e "$historical_tree^{tree}"
+            test "$(git rev-parse "$historical_commit^{tree}")" = "$historical_tree"
+            git merge-base --is-ancestor "$historical_commit" HEAD
+
+            git status --porcelain=v1 --untracked-files=all --ignored > "$RUNNER_TEMP/findings-verification/initial-status.log"
+            cat "$RUNNER_TEMP/findings-verification/initial-status.log"
+            test ! -s "$RUNNER_TEMP/findings-verification/initial-status.log"
+            echo "Runtime, historical authority and initial cleanliness verified."
+          ) 2>&1 | tee "$RUNNER_TEMP/findings-verification/readiness.log"
+
+      - name: Run complete toolkit regression
+        if: ${{ !cancelled() && steps.readiness.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+
+          log="$RUNNER_TEMP/findings-verification/unittest.log"
+          python -B -m unittest discover -s tools/findings/tests -v 2>&1 | tee "$log"
+          python -B - "$log" <<'PY'
+          import re
+          import sys
+          from pathlib import Path
+
+          lines = Path(sys.argv[1]).read_text(encoding="utf-8").splitlines()
+          count = None
+          if len(lines) >= 5 and lines[-5:-3] == ["", "-" * 70] and lines[-2:] == ["", "OK"]:
+              count = re.fullmatch(r"Ran ([1-9][0-9]*) (test|tests) in [0-9]+\.[0-9]+s", lines[-3])
+          if count is None:
+              raise SystemExit("Expected a non-empty unittest run with an unqualified OK summary (zero skips).")
+          reported = int(count.group(1))
+          if count.group(2) != ("test" if reported == 1 else "tests"):
+              raise SystemExit("Unittest summary has inconsistent test-count wording.")
+
+          # Verbose unittest prints the test identity, optionally followed by
+          # the first line of its description, and one outcome per parent test.
+          identity = r"(\w+) \([^()\s]+\.\1\)"
+          observed = 0
+          awaiting_description = False
+          for line in lines[:-5]:
+              if awaiting_description:
+                  if not re.fullmatch(r".+ \.\.\. ok", line) or re.match(
+                      r"(?:Ran |OK\b|FAILED\b|FAIL\b|ERROR\b)", line
+                  ) or re.match(identity, line):
+                      raise SystemExit(f"Unsupported or unsuccessful unittest description/result: {line!r}")
+                  awaiting_description = False
+                  observed += 1
+              elif re.fullmatch(identity + r" \.\.\. ok", line):
+                  observed += 1
+              elif re.fullmatch(identity, line):
+                  awaiting_description = True
+              else:
+                  raise SystemExit(f"Unsupported or unsuccessful unittest result: {line!r}")
+          if awaiting_description or observed != reported:
+              raise SystemExit(f"Unittest result count mismatch: observed {observed}, reported {reported}.")
+          print(f"Verified {reported} tests with zero skips.")
+          PY
+
+      - name: Run standard validation
+        if: ${{ !cancelled() && steps.readiness.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+
+          python -B tools/findings/validate.py 2>&1 | tee "$RUNNER_TEMP/findings-verification/standard.log"
+
+      - name: Run historical validation
+        if: ${{ !cancelled() && steps.readiness.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+
+          python -B tools/findings/validate.py --verify-history 2>&1 | tee "$RUNNER_TEMP/findings-verification/historical.log"
+
+      - name: Verify JSON contracts and determinism
+        if: ${{ !cancelled() && steps.readiness.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+
+          python -B - "$RUNNER_TEMP/findings-verification" <<'PY'
+          import json
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          def reject_non_json_constant(value):
+              raise ValueError(f"Invalid JSON constant: {value}")
+
+          def reject_duplicate_properties(pairs):
+              result = {}
+              for name, value in pairs:
+                  if name in result:
+                      raise ValueError(f"Duplicate JSON property: {name!r}")
+                  result[name] = value
+              return result
+
+          directory = Path(sys.argv[1])
+          issues = []
+          for mode, requested, expected in (
+              ("standard", False, "NOT_RUN"),
+              ("historical", True, "VERIFIED"),
+          ):
+              command = [sys.executable, "-B", "tools/findings/validate.py"]
+              if requested:
+                  command.append("--verify-history")
+              command.extend(["--format", "json"])
+
+              captures = []
+              for attempt in (1, 2):
+                  result = subprocess.run(command, capture_output=True)
+                  (directory / f"{mode}-{attempt}.json").write_bytes(result.stdout)
+                  (directory / f"{mode}-{attempt}.stderr.log").write_bytes(result.stderr)
+                  captures.append(result.stdout)
+                  if result.returncode != 0 or result.stderr:
+                      issues.append(f"{mode} attempt {attempt}: exit {result.returncode}, stderr bytes {len(result.stderr)}")
+                  try:
+                      report = json.loads(
+                          result.stdout,
+                          parse_constant=reject_non_json_constant,
+                          object_pairs_hook=reject_duplicate_properties,
+                      )
+                      history = report["historical_verification"]
+                      if (
+                          report["status"] != "PASS"
+                          or report["diagnostics"] != []
+                          or history["requested"] is not requested
+                          or history["status"] != expected
+                      ):
+                          raise ValueError("Success contract violated")
+                  except (ValueError, KeyError, TypeError) as error:
+                      issues.append(f"{mode} attempt {attempt}: {error}")
+              if captures[0] != captures[1]:
+                  issues.append(f"{mode}: repeated JSON stdout differs")
+              else:
+                  print(f"{mode}: repeated JSON stdout is byte-identical")
+          if issues:
+              raise SystemExit("\n".join(issues))
+          PY
+
+      - name: Verify final repository cleanliness
+        if: ${{ !cancelled() && steps.readiness.outcome == 'success' }}
+        run: |
+          set -euo pipefail
+
+          git status --porcelain=v1 --untracked-files=all --ignored > "$RUNNER_TEMP/findings-verification/final-status.log"
+          cat "$RUNNER_TEMP/findings-verification/final-status.log"
+          test ! -s "$RUNNER_TEMP/findings-verification/final-status.log"
+
+      - name: Upload findings verification evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: findings-verification
+          retention-days: 7
+          if-no-files-found: warn
+          path: ${{ runner.temp }}/findings-verification/
