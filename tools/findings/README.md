@@ -1,7 +1,7 @@
 ﻿# Findings validation toolkit
 
-AI-0.5.6-B.2-T.16-B extends the accepted structural and evidence
-resolution validator with explicit read-only historical preservation.
+AI-0.5.6-B.2 / T.22 extends the accepted structural, evidence resolution
+and historical preservation validator with snapshot relationship integrity.
 It uses the Python standard library
 and targets Python 3.11 and later. Execution was verified on Windows AMD64 with
 Python 3.13.5. Other interpreter versions and operating systems have yet
@@ -79,7 +79,10 @@ The authorities are [raw schema](../../audit/findings/FINDINGS_SCHEMA.md),
   canonical JSON counts include unexpected JSON below canonical.
   Population values on FAIL are partial observations and can include
   malformed array entries. On ERROR the population is unavailable.
-  Pilot JSON contributes only to file accounting.
+  Pilot JSON contributes only to file accounting. Relationship population
+  includes active record entries, historical account slots, evidence mapping
+  edges, recognised link types, evidence supersession steps and explicit
+  supersession pairs. These are observed populations, including on FAIL.
 
 The implementation collects identities before checking mapping references
 and resolves evidence against the collected snapshot after local validation.
@@ -158,6 +161,62 @@ The support checks apply to every retained account and identity, including
 terminal history. Partial population coverage remains valid. Substantive
 role and strength checks establish the recorded support relationship.
 Semantic assessment remains OUTSIDE_DETERMINISTIC_SCOPE.
+
+## Canonical relationship integrity
+
+All seven canonical link types resolve to exactly one eligible authoritative
+record across all batches. Retained terminal records participate in resolution
+and traversal. Existing local structure checks enforce self-link, duplicate,
+numeric symmetric ownership and outgoing successor cardinality. Incoming
+MERGED_INTO edges require at least two distinct eligible predecessor identities
+for each resolved target.
+
+Four independent directed graphs are assembled temporarily:
+
+- DEPENDS_ON from dependent to prerequisite.
+- SUPERSEDES from later identity to earlier identity.
+- MERGED_INTO and SPLIT_INTO together, from predecessor to successor.
+- Account supersession from (identity, later slot) to (identity, earlier slot),
+  combining qualified SUPERSEDES mapping steps and explicit link account pairs.
+
+QUALIFIES, CONTRADICTS and OVERLAPS impose no general cycle restriction.
+Combinations across different graph families may be cyclic without violating
+any individual family. Identity-only supersession contributes no account
+transition. Account baseline equality and index order imply no transitions.
+
+Structural eligibility is frozen once before evidence and relationship
+resolution. An invalid envelope, ambiguous identity or any structural error
+within a record excludes that record from graph participation. Subsequent
+cross-reference, support and graph diagnostics cannot change that snapshot.
+Evidence steps qualify only through the existing evidence resolution and
+support eligibility checks, including unique raw and coverage resolution,
+selector validity, slot bounds and baseline/basis correspondence. An invalid
+external earlier pair slot excludes that pair without excluding its eligible
+identity relationship.
+
+Each graph uses iterative three-colour DFS with an explicit stack. Vertices and
+outgoing edges (target, path, pointer) are sorted. All components are traversed,
+including after a cycle is found. Grey vertices are active on the current path;
+black vertices are completed. Report the first deterministic cycle-closing edge
+per graph family, with a witness listing the participating vertices in order.
+Graph construction and traversal are O(V + E), with sorting O(V log V +
+sum(degree(v) log degree(v))) and one O(V) witness construction per family.
+Memory is O(V + E), excluding existing snapshot validation and diagnostics.
+
+TARGET_RESOLUTION identifies an unresolved link target, including explicit-pair
+links, at its target pointer. MERGE_PREDECESSOR_CARDINALITY identifies the
+single eligible incoming merge link at its target pointer. DEPENDENCY_CYCLE,
+IDENTITY_SUPERSESSION_CYCLE, SUCCESSOR_CYCLE and ACCOUNT_SUPERSESSION_CYCLE
+identify cycle-closing links, mapping edges or explicit account pairs.
+Each graph family reports independently.
+
+Relationship regression covers missing and ambiguous identities, invalid
+envelopes and owners, retained terminal traversal, numeric ownership,
+cardinality, graph composition, converging paths, disconnected components,
+invalid account transitions, deterministic ordering and chains exceeding
+ordinary recursion depth. Snapshot integrity does not establish chronology,
+successor freshness, identity reservation history, historical lifecycle
+reconstruction, amendment completeness or semantic relationship correctness.
 
 ## Explicit historical preservation
 
@@ -259,8 +318,7 @@ available. No timestamps or absolute checkout paths are included.
 
 NOT_IMPLEMENTED includes comprehensive nested historical raw validation,
 historical source ranges, raw related references and original register
-reconciliation, general link target resolution
-(beyond explicit account pairs), relationship graph traversal and cycle detection,
+reconciliation,
 identity reservation history, historical lifecycle transitions, complete
 amendment verification, review locators, semantic evidence sufficiency and
 provenance interpretation, conditional evidence applicability, issue and gap

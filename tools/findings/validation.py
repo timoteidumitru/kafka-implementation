@@ -3,7 +3,8 @@ import re
 from collections import Counter, defaultdict
 
 from artifacts import GROUP, NUMBER, classify
-from evidence import validate_evidence
+from evidence import InvalidLocations, array_items, validate_evidence
+from relationships import validate_relationships
 from structure import (CANONICAL_ID, DISPOSITIONS, coverage_structure, edge_structure,
                        record_structure, unique_edges)
 
@@ -231,7 +232,10 @@ def validate_artifacts(artifacts, discovered_paths=None):
             if len(locations) > 1:
                 for path, pointer in locations:
                     ArtifactChecks(path, diagnostics).issue(code, pointer, "Identity or key already occurs")
-    validate_evidence(state, diagnostics, ArtifactChecks)
+    invalid = InvalidLocations(diagnostics)
+    account_edges = validate_evidence(state, diagnostics, ArtifactChecks, invalid)
+    validate_relationships(state["record_lookup"], invalid, account_edges,
+                           diagnostics, ArtifactChecks)
     return sorted_diagnostics(diagnostics), population(artifacts, state, discovered_paths)
 
 
@@ -242,16 +246,37 @@ def population(artifacts, state, discovered_paths):
     groups = {path.split("/")[-2] for path in paths if classify(path) == "raw"}
     dispositions = dict.fromkeys(DISPOSITIONS, 0)
     raw_count = coverage_count = 0
+    active_count = account_count = edge_count = pair_count = supersession_steps = 0
+    link_counts = dict.fromkeys(("DEPENDS_ON", "QUALIFIES", "SUPERSEDES", "CONTRADICTS",
+                                "OVERLAPS", "MERGED_INTO", "SPLIT_INTO"), 0)
     for path, batch in artifacts.items():
         if not isinstance(batch, dict):
             continue
         category = classify(path)
         if category == "raw" and isinstance(batch.get("occurrences"), list):
             raw_count += len(batch["occurrences"])
+        elif category == "records":
+            for _, record in array_items(batch.get("records")):
+                if not isinstance(record, dict):
+                    continue
+                active_count += record.get("lifecycle") == "ACTIVE"
+                account_count += sum(1 for _ in array_items(record.get("historical")))
+                for _, link in array_items(record.get("links")):
+                    if not isinstance(link, dict):
+                        continue
+                    kind = link.get("type")
+                    if isinstance(kind, str) and kind in link_counts:
+                        link_counts[kind] += 1
+                        if kind == "SUPERSEDES":
+                            pair_count += sum(1 for _ in array_items(link.get("accounts")))
         elif category == "mappings" and isinstance(batch.get("coverage"), list):
             coverage_count += len(batch["coverage"])
             for entry in batch["coverage"]:
                 if isinstance(entry, dict):
+                    for _, edge in array_items(entry.get("edges")):
+                        edge_count += 1
+                        if isinstance(edge, dict) and edge.get("role") == "SUPERSEDES":
+                            supersession_steps += 1
                     disposition = entry.get("disposition")
                     if isinstance(disposition, str) and disposition in dispositions:
                         dispositions[disposition] += 1
@@ -262,6 +287,13 @@ def population(artifacts, state, discovered_paths):
         "historical_raw_occurrences": raw_count,
         "unique_raw_ids": len(state["raw_ids"]),
         "canonical_identities": len(state["canonical_ids"]),
+        "active_identities": active_count,
+        "historical_accounts": account_count,
+        "evidence_mapping_edges": edge_count,
+        "canonical_relationships": sum(link_counts.values()),
+        "relationship_types": link_counts,
+        "evidence_supersession_edges": supersession_steps,
+        "explicit_supersession_pairs": pair_count,
         "coverage_entries": coverage_count,
         "coverage_dispositions": dispositions,
         "unique_valid_coverage_ids": len(state["covered_ids"]),

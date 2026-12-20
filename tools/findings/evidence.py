@@ -135,26 +135,6 @@ def resolve_edge(check, edge, pointer, occurrence, records, invalid):
     return (edge["target"], index)
 
 
-def resolve_pairs(check, record, pointer, records, invalid):
-    """Resolve explicit earlier pair slots without traversing the link graph."""
-    for index, link in array_items(record.get("links")):
-        if not isinstance(link, dict) or link.get("type") != "SUPERSEDES":
-            continue
-        pairs = link.get("accounts")
-        if not isinstance(pairs, list) or not pairs:
-            continue
-        at = f"{pointer}/links/{index}"
-        target = resolve_unique(records, link.get("target"), invalid)
-        if target is None:
-            check.issue("TARGET_RESOLUTION", at + "/target",
-                        "Account pair requires exactly one valid target record")
-            continue
-        for pair_index, pair in enumerate(pairs):
-            if isinstance(pair, dict):
-                resolve_account(check, target, pair.get("earlier"),
-                                f"{at}/accounts/{pair_index}/earlier")
-
-
 def qualifying_support(record, edge):
     kind = record["kind"]
     return (edge["role"] == "SUPPORTS"
@@ -163,8 +143,8 @@ def qualifying_support(record, edge):
             and (kind not in ("DEFICIENCY", "SAFEGUARD") or edge["strength"] == "DIRECT"))
 
 
-def validate_evidence(state, diagnostics, checks):
-    invalid = InvalidLocations(diagnostics)
+def validate_evidence(state, diagnostics, checks, invalid):
+    account_edges = []
     raw_lookup = state["raw_lookup"]
     records = state["record_lookup"]
     substantive = set()
@@ -188,6 +168,8 @@ def validate_evidence(state, diagnostics, checks):
                         or invalid.entry_invalid(path, pointer) or invalid.invalid(path, at)
                         or len(diagnostics) != before):
                     continue
+                if edge["role"] == "SUPERSEDES":
+                    account_edges.append((endpoint, (endpoint[0], edge["prior"]), path, at))
                 if edge["role"] != "CONTEXT":
                     substantive.add(endpoint)
                 record = records[endpoint[0]][0][2]
@@ -199,10 +181,6 @@ def validate_evidence(state, diagnostics, checks):
                         resolve_selector(check, occurrence, remainder.get("selector"),
                                          f"{pointer}/residual/{index}/selector")
     for identity, candidates in records.items():
-        for path, pointer, candidate in candidates:
-            if invalid.envelope_invalid(path):
-                continue
-            resolve_pairs(checks(path, diagnostics), candidate, pointer, records, invalid)
         record = resolve_unique(records, identity, invalid)
         if record is None:
             continue
@@ -215,3 +193,4 @@ def validate_evidence(state, diagnostics, checks):
         if identity not in required:
             check.issue("REQUIRED_SUPPORT", pointer + "/historical",
                         "Record kind requires a qualifying SUPPORTS edge")
+    return account_edges

@@ -30,11 +30,13 @@ IMPLEMENTED = (
     "mapping account and prior indices, explicit external account pair bounds",
     "exact selected account baseline and basis correspondence",
     "substantive incoming account support and qualifying SUPPORTS per record kind",
+    "unique eligible targets for all canonical relationships",
+    "distinct incoming merge predecessor multiplicity",
+    "dependency, identity supersession, combined successor and combined account supersession cycle detection",
 )
 DEFERRED = (
     "comprehensive nested historical raw and amendment validation",
     "semantic evidence sufficiency, provenance and origin interpretation, conditional evidence applicability",
-    "relationship graph traversal, general link target resolution and cycle detection",
     "identity reservation history, historical lifecycle transitions and complete amendment verification",
     "review locators, issue and gap association interpretation",
     "historical source range, raw related reference and original register reconciliation",
@@ -118,7 +120,7 @@ def escape_diagnostic_text(value):
 
 
 def print_human(result):
-    print(f"Findings validation: {result['status']} (evidence resolution increment)")
+    print(f"Findings validation: {result['status']} (relationship integrity increment)")
     for name, count in result["population"].items():
         if isinstance(count, dict):
             print(name)

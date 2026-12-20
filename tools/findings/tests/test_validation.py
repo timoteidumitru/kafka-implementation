@@ -291,7 +291,7 @@ class HumanDiagnosticTests(unittest.TestCase):
     def test_unicode_property_on_cp1252(self):
         path, report = self.artifact_report("\u2603")
         output = self.render(report, "human").decode("cp1252")
-        self.assertTrue(output.startswith("Findings validation: FAIL (evidence resolution increment)\n"))
+        self.assertTrue(output.startswith("Findings validation: FAIL (relationship integrity increment)\n"))
         self.assertTrue(output.endswith(
             f"UNEXPECTED_FIELD {path}#/zzz: Unexpected envelope field\n"
             f"UNEXPECTED_FIELD {path}#/\\u2603: Unexpected envelope field\n"))
@@ -301,7 +301,7 @@ class HumanDiagnosticTests(unittest.TestCase):
         output = self.render(report, "human").decode("cp1252")
         self.assertNotIn("\x1b", output)
         self.assertNotIn("\nPASS", output)
-        self.assertTrue(output.startswith("Findings validation: FAIL (evidence resolution increment)\n"))
+        self.assertTrue(output.startswith("Findings validation: FAIL (relationship integrity increment)\n"))
         self.assertTrue(output.endswith(
             f"UNEXPECTED_FIELD {path}#/x\\nPASS\\u001b[2J: Unexpected envelope field\n"
             f"UNEXPECTED_FIELD {path}#/zzz: Unexpected envelope field\n"))
