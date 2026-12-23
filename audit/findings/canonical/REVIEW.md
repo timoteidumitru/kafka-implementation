@@ -400,3 +400,270 @@ UNDECIDED, implementation and runtime NOT_ASSESSED, with all 17 decision
 questions PENDING. Review acceptance grants no application or runtime
 assessment. Integration NOT_STARTED. See the
 [current manifest checkpoint](CONSOLIDATION_MANIFEST.md#p4-authoritative-acceptance).
+
+## S11-CANDIDATE-1
+
+### Permanent reservation
+
+2026-12-22. Allocator and materialisation author Codex (fresh implementation
+author), AI-0.5.6-B.2 S11 wrapper consolidation Step 8-C. Owner authority
+Step 7-D02 as proposed on 22 December 2026, owner-reported Step 8-A/B PASS,
+and supervisor S11-D01 accepting the corrected semantic design following
+independent Step 6-B, supplied in the assignment. Base f39c9e9a56eaf8c6f9a772cb3252f2ab9958ea6d,
+tree b29e4cb42e02c26ce8121622f76e01e3dc1b4898.
+Historical pin e3a585c1967e5a41f3faca80c8f178e0b8f8045f, raw and canonical 1.0.0.
+
+The P4 ledger (base blob 83cd53327ae7bc0d67a8af2bc8c5de381883b56f)
+contains 114 issued and reserved identities, zero withdrawals, highest
+CAF-0114. Preflight found 114 unique identities and 50 unique coverage keys,
+both approved raw IDs uncovered, both new paths absent and clean checkout.
+Baseline historical validator PASS, 40 governed inputs VERIFIED, zero
+diagnostics. Both focused snapshot tests ran one test each and passed.
+
+Issued and permanently reserved for S11-CANDIDATE-1 only:
+
+| Identity | Binding |
+|---|---|
+| CAF-0115 | RAW-S11-012 module-level wrapper duplication |
+| CAF-0116 | RAW-S11-013 reported root wrapper visibility shortfall |
+
+116 issued and reserved, zero withdrawn. Retain this reservation on
+interruption. Never reuse or renumber. Scope is records/batch-004.json and
+mappings/S11/batch-002.json with authorised ledger and regression updates.
+Independent candidate review PENDING (reviewer unassigned), supervisor
+candidate verdict PENDING, owner candidate acceptance PENDING.
+
+### S11-IR-005 transition inventory
+
+Author reproducibility evidence, independent candidate review PENDING.
+Parent commit aa50a5be3178292878c98e7806271c192be97f07, tree e4344d947f54b32f0794fecb5586704cab5a25e8.
+Migration commit 7d6db91b3eb87c4fb4f65509667592ec7adfbbee, tree e0d0ccbe0144accec940b53212f83e3ee8cff8bc.
+Accepted base/master reference f39c9e9a56eaf8c6f9a772cb3252f2ab9958ea6d, tree b29e4cb42e02c26ce8121622f76e01e3dc1b4898.
+
+Commands (exact engineering-path process-local safe.directory, optional locks disabled):
+
+- `git --no-optional-locks rev-parse 7d6db91b3eb87c4fb4f65509667592ec7adfbbee^ aa50a5be3178292878c98e7806271c192be97f07^{tree} 7d6db91b3eb87c4fb4f65509667592ec7adfbbee^{tree}` (exit 0, identities above).
+- `git --no-optional-locks ls-tree -r --full-tree aa50a5be3178292878c98e7806271c192be97f07` (exit 0, 137 tracked leaf entries).
+- `git --no-optional-locks ls-tree -r --full-tree 7d6db91b3eb87c4fb4f65509667592ec7adfbbee` (exit 0, 125 tracked leaf entries).
+- `git --no-optional-locks ls-tree -r --full-tree f39c9e9a56eaf8c6f9a772cb3252f2ab9958ea6d` (exit 0, 258 tracked leaf entries).
+
+Complete recursive inventories were compared by exact path and mode/blob;
+wrapper inventory selects the three root names and paths ending in slash
+plus those names. Parent inventory:
+
+| Path | Mode | Blob |
+|---|---|---|
+| eureka-server/.mvn/wrapper/maven-wrapper.properties | 100644 | d58dfb70bab565a697e6854eb012d17e0fd39bd4 |
+| eureka-server/mvnw | 100644 | 19529ddf8c6eaa08c5c75ff80652d21ce4b72f8c |
+| eureka-server/mvnw.cmd | 100644 | 249bdf3822221aa612d1da2605316cabd7b07e50 |
+| inventory-service/.mvn/wrapper/maven-wrapper.properties | 100644 | d58dfb70bab565a697e6854eb012d17e0fd39bd4 |
+| inventory-service/mvnw | 100644 | 19529ddf8c6eaa08c5c75ff80652d21ce4b72f8c |
+| inventory-service/mvnw.cmd | 100644 | 249bdf3822221aa612d1da2605316cabd7b07e50 |
+| notification-service/.mvn/wrapper/maven-wrapper.properties | 100644 | d58dfb70bab565a697e6854eb012d17e0fd39bd4 |
+| notification-service/mvnw | 100644 | 19529ddf8c6eaa08c5c75ff80652d21ce4b72f8c |
+| notification-service/mvnw.cmd | 100644 | 249bdf3822221aa612d1da2605316cabd7b07e50 |
+| order-service/.mvn/wrapper/maven-wrapper.properties | 100644 | d58dfb70bab565a697e6854eb012d17e0fd39bd4 |
+| order-service/mvnw | 100644 | 19529ddf8c6eaa08c5c75ff80652d21ce4b72f8c |
+| order-service/mvnw.cmd | 100644 | 249bdf3822221aa612d1da2605316cabd7b07e50 |
+| payment-service/.mvn/wrapper/maven-wrapper.properties | 100644 | d58dfb70bab565a697e6854eb012d17e0fd39bd4 |
+| payment-service/mvnw | 100644 | 19529ddf8c6eaa08c5c75ff80652d21ce4b72f8c |
+| payment-service/mvnw.cmd | 100644 | 249bdf3822221aa612d1da2605316cabd7b07e50 |
+
+All three root paths below are absent at the parent. Migration and accepted
+base inventories contain exactly these matching wrapper path/mode/blob rows:
+
+| Path | Mode | Blob |
+|---|---|---|
+| .mvn/wrapper/maven-wrapper.properties | 100644 | c0bcafe984fe33005eacbcfabe8b188e0f75afcd |
+| mvnw | 100644 | bd8896bf2217b46faa0291585e01ac1a3441a958 |
+| mvnw.cmd | 100644 | 92450f93273470af42eeee491874afb2039b700a |
+
+All fifteen module-local paths listed above are absent at migration and
+accepted base. Exact equality of the three root path/mode/blob combinations
+passed, including the corrected full root mvnw blob. The original audit
+checkout is unidentified. The transition therefore establishes the scoped
+Git correction between parent and migration, with original audit chronology
+unresolved. Build execution and engineering closure remain unestablished.
+S11-IR-005 transition reference is materialised for independent review;
+independent resolution and acceptance remain PENDING.
+
+### Candidate author verification
+
+2026-12-22. Codex. S11-D01 accepted the corrected semantic design after
+independent Step 6-B, and owner Step 7-D02 authorised this bounded
+materialisation. The author applied the accepted historical finding and
+remediation accounts, qualified named expectations in significance, and
+gap rationales. S11-IR-002/003/007 preserve the distinct duplication and
+visibility observations, the original IMPROVE / INVESTIGATE and FIX,
+None confirmed yet qualifications, and independently assessable
+interpretations. S11-IR-004 uses the corrected full root mvnw blob.
+S11-IR-005 uses the transition inventory above, pending independent review.
+S11-IR-006 retains ME-01 through ME-05 on all four edges, with the
+specified narrow applicability. S11-IR-008 reconciles six comparison
+identities (CAF-0087, CAF-0092, CAF-0109, CAF-0110, CAF-0111, CAF-0112)
+and their incoming raw evidence. Both new identities remain ACTIVE,
+UNDECIDED and implementation/runtime NOT_ASSESSED. Both entries are
+MAPPED, each with two substantive edges, no contextual edge or residual.
+No new links or amendment. Shared transition origins represent one
+technical evidence family. All four selected accounts and both directions,
+decoded quotes, bounds, basis and baseline match. All cited locators
+resolve. Inherited gaps are grounded in
+e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/EVIDENCE_GAPS.md#L7-L11.
+Raw retrieval addresses at that pin are audit/findings/raw/S11/batch-001.json
+#/occurrences/11 and #/occurrences/12.
+
+| Candidate path | Working bytes | SHA-256 |
+|---|---:|---|
+| audit/findings/canonical/records/batch-004.json | 7415 | 43543e24d811a48f05928a206d710caf4693ff4f022026b998390b099d405848 |
+| audit/findings/canonical/mappings/S11/batch-002.json | 12436 | ce15c7a3cf1edd3b9a53fbc0580c645088e99cde1ce7792176fc469f7b1acd54 |
+| tools/findings/tests/test_validation.py | 23615 | 56405acb4bab7ebbe5d1b98dda0a5a34bc1fbaad7af50afd25271b42b39696c6 |
+| tools/findings/tests/test_relationships.py | 17184 | 5e8fa1abbc5ed64a0e923e002d9372f2d1207f512dd4753771afff4601844b1c |
+
+Baseline: `python -B tools/findings/validate.py --verify-history` exit 0,
+PASS, 40 governed inputs VERIFIED, zero diagnostics. Each focused
+`python -B -m unittest discover -s tools/findings/tests -k FILTER` run
+(test_repository_fixture_from_other_directory and test_accepted_population)
+executed one test and passed before data creation. RED after data creation:
+each ran one test, exit 1, eight predicted population subtest failures,
+zero errors or skips. Independent full inventory matched all reviewed
+principal and additional population dimensions, with all 16 previously
+existing canonical JSON files identical to base. GREEN changed only reviewed
+snapshot values. Both focused runs then passed (one test each, exit 0).
+`python -B -m unittest discover -s tools/findings/tests -v` exit 0:
+167 tests, 166 passed, 0 failures, 0 errors, 1 skip
+(test_historical.HistoricalTests.test_symlink, symbolic links unavailable,
+errno 22, winerror 1314). Hosted zero-skip verification pending.
+
+`python -B tools/findings/validate.py` in standard and --verify-history,
+human and --format json modes all exited 0, PASS, zero diagnostics.
+Standard preservation NOT_RUN, historical preservation VERIFIED (40 inputs).
+Repeated JSON raw stdout matched byte-for-byte within each mode.
+
+| Mode | Output bytes | SHA-256 of stdout |
+|---|---:|---|
+| Standard JSON | 2946 | 3b0314eb5604cb043ff8c04c181dcf4da9c5a76f8802eacbb7c5083788c96502 |
+| Historical JSON | 3117 | 66f356720bf21223574c0644e2de58054e5eb84c6f2fbff537f035dc9d283b27 |
+
+Human stdout SHA-256 standard aa00b2d04c361089a44cfef47a036785b8b60f10a043f89d7daa49e646ad460f,
+historical f06f4f7e85bc3b68c054d7788152f359a6d420fa7ccdfda4d7fff95bc9a38dc0.
+One preflight display attempt encountered CP1252 encoding of the audit
+triangle glyph. Repeated using ASCII-escaped output, exit 0.
+
+Independent review PENDING, supervisor candidate verdict PENDING, owner
+candidate acceptance PENDING. No author closure of S11-IR-005.
+Review scope is the two additions, four append-only documentation entries
+and two snapshot-test changes, with the complete accepted base preserved.
+Candidate integration outstanding.
+
+## S11-CANDIDATE-1 acceptance finalisation
+
+2026-12-22, AI-0.5.6-B.2 Step 12-A, original implementation author Codex.
+This subsequent checkpoint records the supplied Step 11 review, Step 11-R1
+owner execution and dated decisions S11-D04, S11-D05 and Step 12-D01.
+The [original review key](#s11-candidate-1), [transition inventory](#s11-ir-005-transition-inventory),
+reservation history and Step 8-C author evidence remain intact. Step 7-D02
+was APPROVED; S11-D01 was ACCEPTED WITH RETAINED MATERIALISATION PREREQUISITE.
+Independent candidate technical and semantic scope: VERIFIED as reported
+in Step 11. Original independent reviewer outcome:
+INDEPENDENT_CANDIDATE_REVIEW_BLOCKED. Full fixture-dependent execution was
+prevented by the reviewer's read-only sandbox (S11-STEP11-V01).
+The reviewer reported zero candidate content defects. Owner execution and
+supervisor adjudication subsequently resolved the execution dependency.
+See the [supplied decisions](../SUPERVISOR_REVIEW.md#s11-step-12-a-acceptance-decisions).
+
+### Original independently reviewed inventory
+
+The following fingerprints identify the original eight-file candidate
+accepted by the supervisor and owner, before Step 12-A documentation
+appends. All eight working and Git-normalised fingerprints and Git blob
+conversion checks matched in Step 11, before and after Step 11-R1 and in
+Step 12-A preflight. The four documentation fingerprints describe their
+original prefixes. No finalised document self-hash is asserted.
+
+| State | Path | Working bytes | Working SHA-256 | Git bytes | Git SHA-256 |
+|---|---|---:|---|---:|---|
+| ?? | audit/findings/canonical/records/batch-004.json | 7415 | 43543e24d811a48f05928a206d710caf4693ff4f022026b998390b099d405848 | 7415 | 43543e24d811a48f05928a206d710caf4693ff4f022026b998390b099d405848 |
+| ?? | audit/findings/canonical/mappings/S11/batch-002.json | 12436 | ce15c7a3cf1edd3b9a53fbc0580c645088e99cde1ce7792176fc469f7b1acd54 | 12436 | ce15c7a3cf1edd3b9a53fbc0580c645088e99cde1ce7792176fc469f7b1acd54 |
+| M | audit/findings/canonical/REVIEW.md | 34737 | 3e1dbd8ce30427a1d0f650e337276945e2fa07da564bc271dc9b2bdf6bf214e2 | 34737 | 3e1dbd8ce30427a1d0f650e337276945e2fa07da564bc271dc9b2bdf6bf214e2 |
+| M | audit/findings/canonical/CONSOLIDATION_MANIFEST.md | 28559 | c2d6a9d9edf3e8796c4db19b1772337920980c5a3362d541e372e5246dab1540 | 28559 | c2d6a9d9edf3e8796c4db19b1772337920980c5a3362d541e372e5246dab1540 |
+| M | audit/findings/PROGRESS.md | 11420 | f1ab7082a9e9a23c1766254d5c45ea69325da1e4eca5217712fcd648bebd459a | 11258 | 642315033c3bf1c5a97b77f1633656994e8025f5e8faa0ab03f16ae23524c66b |
+| M | audit/findings/SUPERVISOR_REVIEW.md | 69709 | afd13f3fce1a484552a4c37d1d0ddba455f0bac5d8a63e5412b75b6765abe485 | 69020 | 8a74f599f3b7fbe109d571abcffab738afa0adaccc2b12c73a6e8cdf38cb0815 |
+| M | tools/findings/tests/test_validation.py | 23615 | 56405acb4bab7ebbe5d1b98dda0a5a34bc1fbaad7af50afd25271b42b39696c6 | 23118 | c2e8b48fcf28d7b5f3650d728a66158e53407da7715faf3c44b2efff53e9d3a4 |
+| M | tools/findings/tests/test_relationships.py | 17184 | 5e8fa1abbc5ed64a0e923e002d9372f2d1207f512dd4753771afff4601844b1c | 16827 | 94929047a7211688101b3953f6dab7366f15d29563b885e92acfb07e676ddcc7 |
+
+### Independent Step 11 technical and semantic evidence
+
+As supplied by the supervisor, on 2026-12-22 the independent reviewer
+verified exact inventory (six modified and two untracked files), empty
+staging, four existing documentation prefixes and preservation of all
+16 existing canonical JSON files. Both additions met canonical encoding
+rules. Only authorised snapshot expectations changed and no structural
+or historical assertion was weakened.
+
+Reservation history and identity bindings, semantic conformity with the
+accepted corrected proposal, all four selectors and substantive support
+for all four historical accounts, six targeted identity comparisons,
+all 153 evidence edges by forward/reverse multiset reconciliation, all
+final provenance, origin and governance locators, and S11-IR-005 transition
+evidence were independently verified. Population arithmetic reconciled.
+One focused population test succeeded and all six read-only validator
+invocations passed with historical preservation VERIFIED for 40 governed
+inputs. Final candidate fingerprints were preserved. The fixture-dependent
+focused test and complete regression were left unexecuted in that session
+due to the active read-only sandbox.
+
+### Step 11-R1 owner-controlled regression recovery
+
+Supplied repository-owner evidence dated 2026-12-22, Python 3.13.5,
+executed against the exact reviewed candidate. Before and after execution:
+8/8 working fingerprints, 8/8 Git-normalised fingerprints and 8/8 Git
+blob correspondences matched, exact approved inventory preserved, staging
+empty, protected master clean and preserved. No commits.
+
+| Execution | Discovered | Passed | Failures | Errors | Skips | Exit |
+|---|---:|---:|---:|---:|---:|---:|
+| test_accepted_population | 1 | 1 | 0 | 0 | 0 | 0 |
+| test_repository_fixture_from_other_directory | 1 | 1 | 0 | 0 | 0 | 0 |
+| Complete toolkit regression | 167 | 166 | 0 | 0 | 1 | 0 |
+
+Sole skip: test_historical.HistoricalTests.test_symlink, symbolic links
+unavailable, errno 22, winerror 1314. Hosted verification requires zero skips.
+Owner full regression log SHA-256:
+bec13ee8647f5b2e2f78818c4bc717557e2a426222585c295531c6cf3c105cb8.
+Both JSON modes were executed twice, identical within mode and matching
+independent review fingerprints. Zero diagnostics, PASS, historical
+preservation VERIFIED.
+
+| Owner regression stdout | SHA-256 |
+|---|---|
+| Standard JSON | 3b0314eb5604cb043ff8c04c181dcf4da9c5a76f8802eacbb7c5083788c96502 |
+| Historical JSON | 66f356720bf21223574c0644e2de58054e5eb84c6f2fbff537f035dc9d283b27 |
+
+### Subsequent acceptance and remaining gates
+
+On 2026-12-22 supervisor S11-D04 adjudicated Step 11-R1 PASS, ACCEPTED
+WITH DOCUMENTED WINDOWS PLATFORM LIMITATION and closed S11-STEP11-V01.
+Supervisor S11-D05: ACCEPTED
+(ACCEPTED_WITH_DOCUMENTED_NON_BLOCKING_LIMITATIONS) for the original
+S11-CANDIDATE-1 bytes. Repository-owner Step 12-D01: APPROVED, explicitly
+accepting those reviewed fingerprints and Step 11-R1 evidence and
+authorising only bounded documentation finalisation and independent
+verification of the finalised snapshot.
+
+Supervisor dispositions S11-IR-001, S11-IR-002, S11-IR-003, S11-IR-004,
+S11-IR-005, S11-IR-006, S11-IR-007 and S11-IR-008: CLOSED.
+S11-STEP11-V01: CLOSED through owner Step 11-R1 and supervisor S11-D04.
+Eight original findings and one additional execution limitation closed,
+zero outstanding local blocking findings. No broader engineering closure
+follows. B1-F02, B1-F03 and ME-01 through ME-05 retain their wider scope.
+
+Accepted local coverage advances to 52/1669 and 116 identities. The
+integrated base remains 50/1669 and 114 identities. All data and test bytes
+are frozen. Independent finalisation verification PENDING. Owner staging,
+commit, publication, mandatory remote CI and integration PENDING.
+Hosted Findings toolkit verify must pass its full regression with zero
+skips, standard/historical validation, JSON contract and determinism checks
+and final cleanliness checks; mandatory Maven verify must satisfy the
+configured integration policy. Owner-controlled integration remains subject
+to repository governance. No additional publication or integration authority
+is granted by this entry.

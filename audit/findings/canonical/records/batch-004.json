@@ -1,0 +1,84 @@
+{
+  "schemaVersion": "1.0.0",
+  "review": "S11-CANDIDATE-1",
+  "records": [
+    {
+      "id": "CAF-0115",
+      "kind": "DEFICIENCY",
+      "assertion": "The repository and build audit identified multiple module-level Maven wrappers under IMPROVE / INVESTIGATE.",
+      "components": [
+        "BUILD"
+      ],
+      "concern": "BUILD",
+      "scope": "Repository-owned Maven wrapper scripts and distribution configuration maintained in multiple module-local installations. The concern covers duplicated wrapper ownership and maintenance, excluding reactor modularity, dependency declarations and build execution results.",
+      "significance": "Coordinated, maintainable ownership of common Maven wrapper tooling is the audit-level expectation inferred from identifying multiple module-level wrappers under IMPROVE / INVESTIGATE. Multiple installations expose common tooling to additional coordination and maintenance responsibilities.\n\nCoordinated, maintainable ownership of repository Maven wrapper tooling, interpreted from the audit's treatment of multiple module-level wrappers as an improvement and investigation concern. Historical approval of a specific wrapper ownership policy is unestablished.",
+      "historical": [
+        {
+          "baseline": "Repository and build audit baseline (date and revision unspecified in section) / S11 IMPROVE / INVESTIGATE L28",
+          "basis": "FINDING",
+          "account": "The repository and build audit reported multiple module-level Maven wrappers under IMPROVE / INVESTIGATE. The original audit date and inspected checkout are unspecified. The audit subsequently recorded FIX, None confirmed yet."
+        },
+        {
+          "baseline": "7d6db91b3eb87c4fb4f65509667592ec7adfbbee, 29 September 2026 / recorded S11 wrapper migration",
+          "basis": "REMEDIATION",
+          "account": "The extraction register records migration to the root Maven wrapper. Inspection of the referenced commit establishes that five module-local wrapper installations were removed and one root installation was established. The relationship between the original audit checkout and the commit parent remains unspecified. Migration execution success and engineering closure remain unestablished."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "governance": [
+        "f39c9e9a56eaf8c6f9a772cb3252f2ab9958ea6d:AGENTS.md#L143-L145",
+        "f39c9e9a56eaf8c6f9a772cb3252f2ab9958ea6d:AGENTS.md#L157-L161",
+        "f39c9e9a56eaf8c6f9a772cb3252f2ab9958ea6d:AGENTS.md#L188-L199"
+      ],
+      "lifecycle": "ACTIVE",
+      "mechanism": "The reported multiple module-level wrappers constitute duplicated wrapper ownership. Each separately maintained installation can require coordinated script and configuration updates.",
+      "consequence": "Multiple wrapper installations create exposure to repeated maintenance and possible inconsistent future updates. These are engineering consequences of the reported arrangement.",
+      "uncertainty": "The original audit date and inspected checkout are unspecified. Its IMPROVE / INVESTIGATE section is followed by FIX, None confirmed yet. The original source establishes neither an approved wrapper ownership policy nor an observed maintenance incident or configuration divergence. Identical corresponding wrapper blobs at the independently inspected migration parent establish duplication at that revision."
+    },
+    {
+      "id": "CAF-0116",
+      "kind": "DEFICIENCY",
+      "assertion": "The repository and build audit reported that no root Maven wrapper was visible.",
+      "components": [
+        "BUILD"
+      ],
+      "concern": "BUILD",
+      "scope": "The historical audit's observation concerning visibility of a repository-root Maven wrapper entry point for the multi-module reactor. The extraction register interpreted that observation as absence from the source snapshot. Actual availability at the unidentified original checkout remains uncertain. Duplicate module ownership, reactor configuration, dependency versions and execution success are independently assessable.",
+      "significance": "Availability of a common repository-root Maven wrapper entry point is the audit-level build invocation expectation inferred from identifying the visibility concern under IMPROVE / INVESTIGATE. Such an entry point provides a common location for contributors and automation to invoke the configured Maven distribution.\n\nAvailability of a common, discoverable repository-root Maven wrapper invocation entry point, interpreted from the audit's identification of the visibility concern under IMPROVE / INVESTIGATE.",
+      "historical": [
+        {
+          "baseline": "Repository and build audit baseline (date and revision unspecified in section) / S11 IMPROVE / INVESTIGATE L30",
+          "basis": "FINDING",
+          "account": "The repository and build audit reported that no root Maven wrapper was visible under IMPROVE / INVESTIGATE. The extraction register interpreted this as absence from the source snapshot. The original audit date and inspected checkout are unspecified. The audit subsequently recorded FIX, None confirmed yet."
+        },
+        {
+          "baseline": "7d6db91b3eb87c4fb4f65509667592ec7adfbbee, 29 September 2026 / recorded S11 wrapper migration",
+          "basis": "REMEDIATION",
+          "account": "The extraction register records the root wrapper migration as superseding the observation. The referenced commit establishes creation of root `mvnw`, `mvnw.cmd` and wrapper properties files. This documents the scoped correction, with exact chronology relative to the original audit checkout unresolved. Successful reactor execution and CI execution remain outside the account."
+        }
+      ],
+      "implementation": {
+        "state": "NOT_ASSESSED"
+      },
+      "runtime": {
+        "state": "NOT_ASSESSED"
+      },
+      "disposition": "UNDECIDED",
+      "governance": [
+        "f39c9e9a56eaf8c6f9a772cb3252f2ab9958ea6d:AGENTS.md#L143-L145",
+        "f39c9e9a56eaf8c6f9a772cb3252f2ab9958ea6d:AGENTS.md#L157-L161",
+        "f39c9e9a56eaf8c6f9a772cb3252f2ab9958ea6d:AGENTS.md#L188-L199"
+      ],
+      "lifecycle": "ACTIVE",
+      "mechanism": "The audit reported that no root Maven wrapper was visible. The extraction register interpreted the reported visibility shortfall as absence from the source snapshot. If the wrapper files were actually absent, the repository-root wrapper invocation arrangement would require an alternative Maven invocation path.",
+      "consequence": "Actual absence of a repository-root Maven wrapper would require an alternative Maven invocation arrangement. This creates conditional exposure to inconsistent invocation conventions or dependence on an alternative Maven installation.",
+      "uncertainty": "The source reports a visibility observation, and the original audit date and inspected checkout are unspecified. Its IMPROVE / INVESTIGATE section is followed by FIX, None confirmed yet. Independently inspected Git evidence establishes actual root wrapper absence at the migration parent, whose correspondence to the original audit checkout remains unestablished. No historical failed command, approved wrapper policy or build execution result is documented by this observation."
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "schemaVersion": "1.0.0",
+  "review": "S11-CANDIDATE-1",
+  "coverage": [
+    {
+      "rawId": "RAW-S11-012",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 0,
+            "end": 50,
+            "quote": "Multiple module-level Maven wrappers were present."
+          },
+          "role": "SUPPORTS",
+          "rationale": "The selected statement directly establishes the audit-reported multiple module-level Maven wrappers. The original source places that observation under IMPROVE / INVESTIGATE and subsequently records FIX, None confirmed yet. The maintainability expectation and possible consequences of maintaining multiple installations are engineering interpretations expressed at record level. The original audit checkout, observed maintenance incidents and actual configuration drift remain unestablished.\n\nME-01 and ME-02 constrain reconstruction of the wider assessment and original investigation scope. ME-03 limits historical approval claims, ME-04 limits present issue or Project disposition claims, and ME-05 limits historical execution and operational evidence. These inherited limitations preserve the historical evidence boundary.",
+          "scope": "Historical reporting of multiple module-level Maven wrappers as an improvement and investigation concern, with an unspecified observed checkout and the original qualification that no fix was confirmed. The proposition directly supported at historical position 0 concerns the reported duplication.",
+          "accountIndex": 0,
+          "baseline": "Repository and build audit baseline (date and revision unspecified in section) / S11 IMPROVE / INVESTIGATE L28",
+          "basis": "FINDING",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/repository&build.md#L25-L28",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/repository&build.md#L38-L39",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L185"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0115"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/documentedStatus",
+            "start": 9,
+            "end": 55,
+            "quote": "7d6db91 records migration to the root wrapper."
+          },
+          "role": "DOCUMENTS_REMEDIATION",
+          "rationale": "The selected extraction statement records migration to the root Maven wrapper. Inspection of the referenced commit and its parent establishes removal of five module-local wrapper installations and creation of the root installation. The specific elimination of duplicated ownership is derived from that inspected transition, supporting INDIRECT strength and DERIVED dependence. The original S11 audit checkout remains unspecified, and the transition establishes a scoped recorded correction without establishing displacement of a dated original audit account.\n\nME-01 and ME-02 constrain wider historical reconciliation and correspondence to the original investigation scope. ME-03 limits architectural approval and implementation authorisation claims, ME-04 limits current issue or Project disposition claims, and ME-05 limits execution evidence and operational completion claims. The inspected immutable Git path, mode, blob and transition facts remain directly verifiable within their pinned revision boundaries.",
+          "scope": "Recorded correction of duplicated module-local wrapper ownership through removal of five tracked installations and establishment of one root installation. Build execution success, dependency convergence, image freshness and engineering completion require separate evidence.",
+          "accountIndex": 1,
+          "baseline": "7d6db91b3eb87c4fb4f65509667592ec7adfbbee, 29 September 2026 / recorded S11 wrapper migration",
+          "basis": "REMEDIATION",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L185",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L220",
+            "audit/findings/canonical/REVIEW.md#s11-ir-005-transition-inventory"
+          ],
+          "strength": "INDIRECT",
+          "dependence": "DERIVED",
+          "origins": [
+            "audit/findings/canonical/REVIEW.md#s11-ir-005-transition-inventory"
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "scopeOfChange": "Relative to parent revision aa50a5be3178292878c98e7806271c192be97f07, migration revision 7d6db91b3eb87c4fb4f65509667592ec7adfbbee removed five tracked module-local wrapper installations and established a single root installation. The undated original audit baseline remains unidentified. The displaced scope is the duplicate wrapper arrangement evidenced at the Git parent. Reactor structure, build execution and dependency management remain independently assessable.",
+          "target": "CAF-0115"
+        }
+      ],
+      "rationale": "MAPPED preserves the directly reported multiple module-level wrappers, their original IMPROVE / INVESTIGATE assessment and FIX, None confirmed yet qualification, and the subsequently recorded wrapper migration. Separate finding and remediation edges preserve the original historical position and the scoped correction. Maintenance exposure is represented as engineering interpretation, while actual incidents, divergence and the precise original audit checkout remain unknown. RAW-S11-013 remains related context concerning a separately assessable root invocation property."
+    },
+    {
+      "rawId": "RAW-S11-013",
+      "disposition": "MAPPED",
+      "edges": [
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/originalText",
+            "start": 0,
+            "end": 55,
+            "quote": "Root Maven wrapper was absent from the source snapshot."
+          },
+          "role": "SUPPORTS",
+          "rationale": "The selected extraction statement directly documents the historical finding as interpreted by the extraction register. The original audit reports that no root Maven wrapper was visible under IMPROVE / INVESTIGATE and subsequently records FIX, None confirmed yet. Historical position 0 preserves the distinction between the original visibility observation and the extraction interpretation of absence. Alternative invocation requirements are conditional engineering consequences of actual absence. Git-confirmed absence at the migration parent belongs to the separately evidenced transition comparison.\n\nME-01 and ME-02 constrain reconstruction of the wider assessment and original investigation scope. ME-03 limits historical approval claims, ME-04 limits present issue or Project disposition claims, and ME-05 limits historical execution and operational evidence. These inherited limitations preserve the historical evidence boundary.",
+          "scope": "Historical reporting of root Maven wrapper visibility and the extraction register's interpretation as absence from the source snapshot. The original audit checkout and actual root wrapper availability at that checkout remain unspecified. The account establishes the reported observation and its qualification, with build execution outside its scope.",
+          "accountIndex": 0,
+          "baseline": "Repository and build audit baseline (date and revision unspecified in section) / S11 IMPROVE / INVESTIGATE L30",
+          "basis": "FINDING",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/repository&build.md#L25-L30",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/repository&build.md#L38-L39",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L186"
+          ],
+          "strength": "DIRECT",
+          "dependence": "ORIGINAL",
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "target": "CAF-0116"
+        },
+        {
+          "selector": {
+            "type": "TEXT",
+            "pointer": "/documentedStatus",
+            "start": 9,
+            "end": 66,
+            "quote": "Superseded by recorded root wrapper migration at 7d6db91."
+          },
+          "role": "DOCUMENTS_REMEDIATION",
+          "rationale": "The selected extraction statement directly records the root wrapper migration as the correction associated with the historical observation. The referenced commit independently establishes creation of root Maven wrapper scripts and configuration. DIRECT strength applies to the narrow recorded correction, and DERIVED dependence reflects the extraction reference's origin in the Git transition. The extraction register's word Superseded is preserved as reported history. The unspecified original audit checkout prevents establishing the chronological displacement required for the canonical SUPERSEDES role.\n\nME-01 and ME-02 constrain wider historical reconciliation and correspondence to the original investigation scope. ME-03 limits architectural approval and implementation authorisation claims, ME-04 limits current issue or Project disposition claims, and ME-05 limits execution evidence and operational completion claims. The inspected immutable Git path, mode, blob and transition facts remain directly verifiable within their pinned revision boundaries.",
+          "scope": "Recorded correction through creation of repository-root Maven wrapper scripts and configuration. The actual absence-to-presence transition is established between the Git parent and migration revisions. Actual availability at the original unidentified audit checkout, build execution and CI success remain outside the supported proposition.",
+          "accountIndex": 1,
+          "baseline": "7d6db91b3eb87c4fb4f65509667592ec7adfbbee, 29 September 2026 / recorded S11 wrapper migration",
+          "basis": "REMEDIATION",
+          "provenance": [
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L186",
+            "e3a585c1967e5a41f3faca80c8f178e0b8f8045f:audit/findings/evidence/B1-continuation-01.txt#L220",
+            "7d6db91b3eb87c4fb4f65509667592ec7adfbbee:.mvn/wrapper/maven-wrapper.properties#L1-L3",
+            "audit/findings/canonical/REVIEW.md#s11-ir-005-transition-inventory"
+          ],
+          "strength": "DIRECT",
+          "dependence": "DERIVED",
+          "origins": [
+            "audit/findings/canonical/REVIEW.md#s11-ir-005-transition-inventory",
+            "7d6db91b3eb87c4fb4f65509667592ec7adfbbee:.mvn/wrapper/maven-wrapper.properties#L1-L3"
+          ],
+          "gaps": [
+            "ME-01",
+            "ME-02",
+            "ME-03",
+            "ME-04",
+            "ME-05"
+          ],
+          "scopeOfChange": "Relative to parent revision aa50a5be3178292878c98e7806271c192be97f07, migration revision 7d6db91b3eb87c4fb4f65509667592ec7adfbbee created root mvnw, mvnw.cmd and wrapper properties files. The original audit baseline remains unspecified. The demonstrated correction concerns the tracked root invocation files absent from the Git parent. Successful reactor execution, CI execution and other build properties remain independently assessable.",
+          "target": "CAF-0116"
+        }
+      ],
+      "rationale": "MAPPED preserves the original audit's report that no root Maven wrapper was visible, the extraction register's interpretation as absence from the source snapshot, the IMPROVE / INVESTIGATE and FIX, None confirmed yet qualifications, and the recorded root wrapper migration. Actual absence is independently established at the Git parent, while correspondence to the original unidentified audit checkout remains unknown. The consequences of actual absence are conditional engineering interpretations. CSA-36 and S12 remain related build and deployment context outside this coverage change. The recorded supersession wording is retained through scoped remediation evidence."
+    }
+  ]
+}

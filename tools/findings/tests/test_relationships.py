@@ -276,16 +276,16 @@ class RelationshipTests(unittest.TestCase):
         self.assertEqual(code, 0, report["diagnostics"])
         self.assertEqual(report["historical_verification"]["status"], "NOT_RUN")
         expected = {
-            "canonical_identities": 114, "active_identities": 114,
-            "historical_accounts": 143, "evidence_mapping_edges": 149,
+            "canonical_identities": 116, "active_identities": 116,
+            "historical_accounts": 147, "evidence_mapping_edges": 153,
             "canonical_relationships": 21, "evidence_supersession_edges": 0,
             "explicit_supersession_pairs": 4,
             "relationship_types": {
                 "OVERLAPS": 12, "QUALIFIES": 7, "DEPENDS_ON": 1, "SUPERSEDES": 1,
                 "CONTRADICTS": 0, "MERGED_INTO": 0, "SPLIT_INTO": 0},
-            "historical_raw_occurrences": 1669, "coverage_entries": 50,
-            "historical_occurrences_outside_coverage": 1619,
-            "authoritative_record_batches": 3, "authoritative_mapping_batches": 12,
+            "historical_raw_occurrences": 1669, "coverage_entries": 52,
+            "historical_occurrences_outside_coverage": 1617,
+            "authoritative_record_batches": 4, "authoritative_mapping_batches": 13,
             "authoritative_amendment_files": 0,
         }
         for name, count in expected.items():

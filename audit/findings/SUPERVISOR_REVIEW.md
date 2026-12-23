@@ -662,3 +662,67 @@ integration, wider consolidation, current implementation assessment and
 application remediation require separate authority. Candidate-specific
 mandatory remote CI and repository-owner publication and integration decisions
 remain outstanding.
+
+## S11 semantic design and candidate authority
+
+2026-12-22, author-recorded continuation from the supplied AI-0.5.6-B.2
+S11 Step 8-C assignment. PR #17 integrated the accepted pilot at
+1711a4688efd61bcd576ebe6bd13d5615cc0b1e8; PR #18 integrated the toolkit at
+f39c9e9a56eaf8c6f9a772cb3252f2ab9958ea6d. The earlier pre-integration
+checkpoints above retain their historical meaning. Current accepted and
+integrated population is 114 identities and 50 historical coverage entries.
+
+The assignment supplies supervisor S11-D01 acceptance of the corrected
+semantic design after independent Step 6-B and owner approval of Step
+7-D02 as proposed on 22 December 2026, with Step 8-A/B reported PASS by
+the owner. This author records those supplied decisions with their
+semantic and materialisation scope. The resulting local candidate
+[S11-CANDIDATE-1](canonical/REVIEW.md#s11-candidate-1) has 116 identities,
+52 coverage entries and four new mapping edges. Author verification
+results and fingerprints are recorded in that ledger. Independent
+candidate review PENDING (reviewer unassigned), supervisor candidate
+verdict PENDING, owner candidate acceptance PENDING. S11-IR-005 transition
+inventory awaits independent review. Candidate integration and hosted
+zero-skip verification remain outstanding. No new engineering assessment,
+approval or disposition. B1-F02, B1-F03 full-population obligations,
+ME-01 through ME-05, unresolved RAW-S03-081 and historical limitations
+remain applicable.
+
+## S11 Step 12-A acceptance decisions
+
+2026-12-22. Codex, original implementation author, records the supervisor
+and owner decisions supplied with Step 12-A. The independently reviewed
+original eight-file candidate is identified by the
+[original inventory](canonical/REVIEW.md#original-independently-reviewed-inventory).
+Step 11 original outcome INDEPENDENT_CANDIDATE_REVIEW_BLOCKED is retained.
+Independent technical and semantic verification reported zero content
+defects; read-only sandbox restrictions prevented fixture-dependent regression
+(S11-STEP11-V01). See the
+[independent scope](canonical/REVIEW.md#independent-step-11-technical-and-semantic-evidence)
+and separate [owner execution](canonical/REVIEW.md#step-11-r1-owner-controlled-regression-recovery).
+
+- S11-D04: PASS, ACCEPTED WITH DOCUMENTED WINDOWS PLATFORM LIMITATION.
+  The supervisor accepted Step 11-R1 owner regression recovery against
+  the exact reviewed bytes (167 discovered, 166 passed, zero failures,
+  zero errors, one Windows symbolic-link privilege skip, exit 0).
+  S11-STEP11-V01 CLOSED. Hosted zero-skip verification remains mandatory.
+- S11-D05: ACCEPTED_WITH_DOCUMENTED_NON_BLOCKING_LIMITATIONS. The
+  supervisor accepted S11-CANDIDATE-1 with the documented Windows
+  platform limitation and remaining governed finalisation and hosted
+  verification obligations.
+- Step 12-D01: APPROVED. The repository owner explicitly accepted the
+  original eight-file candidate at its independently reviewed fingerprints
+  and verified Step 11-R1 evidence, authorising bounded documentation
+  finalisation and independent verification of the finalised snapshot.
+
+The supplied supervisor dispositions close S11-IR-001 through S11-IR-008
+(all eight), and S11-STEP11-V01 through S11-D04 (one additional execution
+limitation). Zero outstanding local blocking findings. The accepted
+local population is 116 identities and 52/1669 coverage; integrated
+population remains 114 identities and 50/1669 coverage. B.1 and toolkit
+foundation remain integrated; B.2 remains IN_PROGRESS. Wider B1-F02,
+B1-F03 and ME-01 through ME-05 obligations and existing historical
+limitations stand. Independent finalisation verification PENDING.
+Owner staging, commit, publication, mandatory remote CI (including hosted
+zero-skip verification) and integration remain PENDING and separately
+controlled. No further acceptance authority is granted by the author.

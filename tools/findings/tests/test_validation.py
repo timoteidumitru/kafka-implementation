@@ -229,12 +229,12 @@ class PopulationTests(unittest.TestCase):
 
 EXPECTED = {
     "historical_source_groups": 12, "historical_raw_batches": 12,
-    "historical_raw_occurrences": 1669, "coverage_entries": 50,
-    "canonical_identities": 114, "authoritative_record_batches": 3,
-    "authoritative_mapping_batches": 12, "authoritative_amendment_files": 0,
-    "authoritative_json_files": 15, "historical_pilot_fragments_json": 1,
-    "all_canonical_json_files": 16, "historical_occurrences_outside_coverage": 1619,
-    "coverage_dispositions": {"MAPPED": 47, "UNRESOLVED": 1,
+    "historical_raw_occurrences": 1669, "coverage_entries": 52,
+    "canonical_identities": 116, "authoritative_record_batches": 4,
+    "authoritative_mapping_batches": 13, "authoritative_amendment_files": 0,
+    "authoritative_json_files": 17, "historical_pilot_fragments_json": 1,
+    "all_canonical_json_files": 18, "historical_occurrences_outside_coverage": 1617,
+    "coverage_dispositions": {"MAPPED": 49, "UNRESOLVED": 1,
                               "NO_STANDALONE_CONCERN": 2, "PARTIALLY_MAPPED": 0,
                               "CONTEXT_ONLY": 0},
 }
