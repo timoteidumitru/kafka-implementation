@@ -134,3 +134,58 @@ controlled staging under separate authority, followed by repository-owner
 publication approval, mandatory remote CI and controlled integration.
 Wider consolidation, current implementation assessment and application
 remediation remain outside this acceptance authority.
+
+## B.2 S11 wrapper consolidation candidate
+
+2026-12-22, AI-0.5.6-B.2 Step 8-C. PR #17 integrated the authoritative
+pilot (1711a4688efd61bcd576ebe6bd13d5615cc0b1e8); PR #18 integrated the
+toolkit (f39c9e9a56eaf8c6f9a772cb3252f2ab9958ea6d). These supersede the
+historical pre-integration checkpoints. Accepted and integrated population
+is 114 identities and 50/1669 historical coverage (47 MAPPED, one
+UNRESOLVED, two NO_STANDALONE_CONCERN).
+
+Owner Step 7-D02 authorised bounded materialisation following supervisor
+S11-D01 acceptance of corrected semantic design and owner-reported Step
+8-A/B PASS. Codex permanently reserved CAF-0115 and CAF-0116 (116 issued
+and reserved, zero withdrawn). [S11-CANDIDATE-1](canonical/REVIEW.md#s11-candidate-1)
+adds two identities and two MAPPED entries, 116/52 local candidate, 1617
+outside candidate coverage (12 S11). Author checks passed with the known
+Windows symlink skip; independent review, supervisor candidate verdict and
+owner candidate acceptance PENDING. Candidate integration outstanding.
+See the [candidate accounting](canonical/CONSOLIDATION_MANIFEST.md#s11-candidate-1-continuation).
+
+B.1 COMPLETE_AND_INTEGRATED, B.2 IN_PROGRESS. B1-F02 and B1-F03 obligations
+continue across the full population. ME-01 through ME-05 remain OPEN.
+RAW-S03-081 remains UNRESOLVED; earlier targetless entries and Draft 1
+comparison limitation stand. No advances to engineering or runtime
+assessment. Next action is independent candidate review, including the
+S11-IR-005 transition evidence. Hosted zero-skip verification pending.
+
+## B.2 S11 accepted local candidate
+
+2026-12-22, AI-0.5.6-B.2 Step 12-A. [Acceptance finalisation](canonical/REVIEW.md#s11-candidate-1-acceptance-finalisation)
+records the independent technical and semantic verification, original
+blocked execution outcome, owner Step 11-R1 regression and supervisor
+S11-D04/S11-D05 and owner Step 12-D01 decisions. Eight original findings
+S11-IR-001 through S11-IR-008 and additional execution limitation
+S11-STEP11-V01 are CLOSED by the supplied supervisor adjudications.
+Outstanding local blocking findings: zero.
+
+Accepted local population is now 116 active identities (29 deficiencies),
+147 historical accounts, 153 mapping edges (150 substantive), 52/1669
+coverage entries (49 MAPPED), 1617 outside coverage, 12 S11 remaining,
+21 canonical relationships, four explicit supersession pairs, zero
+amendments, 17 authoritative JSON and 18 total canonical JSON files.
+Integrated master remains 114 identities, 143 historical accounts,
+50/1669 coverage, 1619 outside coverage and 14 S11 remaining.
+Full accounting and additional dimensions are in the
+[manifest](canonical/CONSOLIDATION_MANIFEST.md#s11-candidate-1-accepted-local-checkpoint).
+
+B.1 COMPLETE_AND_INTEGRATED, toolkit foundation integrated, B.2 IN_PROGRESS.
+Local S11 acceptance preserves the documented Windows skip and requires
+hosted zero-skip verification. Implementation and runtime remain NOT_ASSESSED
+and the underlying wrapper engineering concerns remain historically scoped.
+B1-F02, B1-F03 and ME-01 through ME-05 wider obligations continue,
+RAW-S03-081 remains UNRESOLVED and historical limitations remain applicable.
+Independent finalisation verification PENDING. Owner staging and commit,
+publication, mandatory remote CI and integration PENDING.

@@ -424,3 +424,98 @@ No next raw ID authorised. Owner publication approval, mandatory remote CI
 and controlled integration remain separate. After pilot integration, a
 reusable validator and accelerated consolidation workflow may be proposed
 under new authority.
+
+## S11-CANDIDATE-1 continuation
+
+2026-12-22. AI-0.5.6-B.2 S11 wrapper consolidation Step 8-C, author Codex.
+PR #17 integrated the authoritative pilot at
+1711a4688efd61bcd576ebe6bd13d5615cc0b1e8. PR #18 integrated the toolkit at
+f39c9e9a56eaf8c6f9a772cb3252f2ab9958ea6d, the current base.
+These supersede the historical pre-integration checkpoints. Accepted and
+integrated population remains 114 identities and 50 coverage entries.
+Historical input pin and contract 1.0.0 stand. Step 7-D02 authorises
+the local candidate following S11-D01 semantic design acceptance and
+owner-reported Step 8-A/B PASS. See [reservation and author checks](REVIEW.md#s11-candidate-1).
+
+| Population | Accepted/integrated | Local candidate |
+|---|---:|---:|
+| Issued and reserved | 114 | 116 |
+| Withdrawn | 0 | 0 |
+| Canonical identities (all active) | 114 | 116 |
+| Historical coverage | 50 | 52 |
+| Outside coverage | 1619 | 1617 |
+| S11 outside coverage | 14 | 12 |
+| MAPPED | 47 | 49 |
+| UNRESOLVED | 1 | 1 |
+| NO_STANDALONE_CONCERN | 2 | 2 |
+| PARTIALLY_MAPPED / CONTEXT_ONLY | 0 / 0 | 0 / 0 |
+| Historical accounts | 143 | 147 |
+| Mapping edges | 149 | 153 |
+| Canonical relationships | 21 | 21 |
+| Explicit supersession pairs | 4 | 4 |
+| Evidence supersession edges | 0 | 0 |
+| Record / mapping batches | 3 / 12 | 4 / 13 |
+| Amendments | 0 | 0 |
+| Authoritative JSON / all canonical JSON | 15 / 16 | 17 / 18 |
+
+Only RAW-S11-012 and RAW-S11-013 are processed in this candidate, with
+CAF-0115 and CAF-0116 respectively. The 1,669 historical occurrences
+across 12 groups and 12 raw batches are preserved. All 116 candidate
+identities remain ACTIVE, UNDECIDED, implementation and runtime
+NOT_ASSESSED. The 17 decision questions remain PENDING. No new links,
+residuals or engineering dispositions.
+
+RAW-S03-081 remains UNRESOLVED, RAW-S12-001 and RAW-S12-576 targetless.
+B1-F02 and B1-F03 full-population obligations, ME-01 through ME-05 and
+the Draft 1 comparison limitation remain open/applicable as recorded above.
+B.1 COMPLETE_AND_INTEGRATED; B.2 IN_PROGRESS. Next boundary is independent
+candidate review, including the S11-IR-005 transition inventory, then
+separate supervisor verdict and owner acceptance. Hosted verification,
+publication and integration remain outstanding.
+
+## S11-CANDIDATE-1 accepted local checkpoint
+
+2026-12-22, AI-0.5.6-B.2 Step 12-A. Following independent Step 11
+technical and semantic verification and the separately executed owner
+Step 11-R1 regression, supervisor S11-D04 accepted regression recovery,
+S11-D05 accepted the original candidate with documented non-blocking
+limitations, and owner Step 12-D01 APPROVED the reviewed original
+eight-file candidate and bounded documentation finalisation.
+See [acceptance ledger](REVIEW.md#s11-candidate-1-acceptance-finalisation).
+This advances the acceptance state of the preceding continuation.
+The 116 permanent reservations (zero withdrawals) and the two new
+authoritative data files remain unchanged.
+
+| Population | Integrated base | Accepted local |
+|---|---:|---:|
+| Historical occurrences | 1669 | 1669 |
+| Canonical identities | 114 | 116 |
+| Active identities | 114 | 116 |
+| Deficiencies | 27 | 29 |
+| Historical accounts | 143 | 147 |
+| Evidence mapping edges | 149 | 153 |
+| Substantive edges | 146 | 150 |
+| Coverage entries | 50 | 52 |
+| MAPPED | 47 | 49 |
+| Outside coverage | 1619 | 1617 |
+| S11 remaining | 14 | 12 |
+| Canonical relationships | 21 | 21 |
+| Explicit supersession pairs | 4 | 4 |
+| Amendment files | 0 | 0 |
+| Authoritative JSON files | 15 | 17 |
+| All canonical JSON files | 16 | 18 |
+
+All additional dimensions in [candidate accounting](#s11-candidate-1-continuation)
+and the reviewed [author verification](REVIEW.md#candidate-author-verification)
+remain applicable. Both new records remain ACTIVE, UNDECIDED, implementation
+and runtime NOT_ASSESSED. No operational resolution is established for either
+wrapper concern. RAW-S03-081 remains UNRESOLVED, the two targetless entries
+remain, and the Draft 1 comparison limitation, B1-F02/B1-F03 and ME-01
+through ME-05 remain applicable.
+
+B.1 COMPLETE_AND_INTEGRATED, toolkit foundation integrated (PR #18),
+wider B.2 IN_PROGRESS. S11 local candidate ACCEPTED with documented
+Windows symbolic-link limitation. Independent finalisation verification
+PENDING, owner staging and commit PENDING, publication PENDING, mandatory
+remote CI PENDING (including hosted zero-skip verification), integration
+PENDING. Integrated master remains at f39c9e9a56eaf8c6f9a772cb3252f2ab9958ea6d.
